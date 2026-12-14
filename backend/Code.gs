@@ -40,7 +40,6 @@ function doPost(e) {
     }
     d.fecha_servidor = new Date().toISOString();
     hoja.appendRow(columnas.map(function (c) { return limpiar(c === 'fecha' ? (d.fecha || d.fecha_servidor) : d[c]); }));
-    if (d.tipo === 'revocacion') avisar(d);
     return salida({ ok: true });
   } catch (err) {
     return salida({ ok: false, error: String(err) });
@@ -60,16 +59,6 @@ function limpiar(v) {
   let s = String(v).slice(0, LARGO_MAX);
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return s;
-}
-
-// Envía un correo al dueño de la hoja cuando alguien revoca su autorización (plazo legal: 15 días hábiles).
-function avisar(d) {
-  try {
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-      'OCIM: solicitud de revocatoria de datos personales',
-      'Titular: ' + d.nombres + ' ' + d.apellidos + ' <' + d.correo + '>\nFecha: ' + d.fecha +
-      '\n\nDebe suprimir sus filas de la hoja Registros y responder en máximo 15 días hábiles (Ley 1581 de 2012, art. 15).');
-  } catch (e) { /* sin permiso de correo: queda en la hoja Revocaciones */ }
 }
 
 function salida(o) {

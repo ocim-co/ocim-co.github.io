@@ -25,7 +25,7 @@ los datos quedan en el navegador de cada visitante y se envían la próxima vez 
 | Registros | Una fila por registro o actualización, con la prueba de la autorización (fecha y versión de la cláusula). |
 | Accesos | Una fila por sesión de cada persona registrada. |
 | Retroalimentacion | Valoraciones (Útil, Más o menos, Poco útil) y observaciones por sección, con columnas `estado` y `respuesta` para su gestión. |
-| Revocaciones | Solicitudes de revocatoria. Le llega un correo; debe suprimir las filas del titular y responder en máximo 15 días hábiles. |
+| Revocaciones | Solicitudes de revocatoria. Revísela cada semana: debe suprimir las filas del titular y responder en máximo 15 días hábiles. |
 
 ## Antes de publicar
 
