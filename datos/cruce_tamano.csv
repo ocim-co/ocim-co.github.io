@@ -1,0 +1,33 @@
+encuesta,tamano_ingresos,tamano_empleo,empresas
+Manufactura,Grande,Grande,523
+Manufactura,Mediana,Grande,317
+Manufactura,Micro,Grande,1
+Manufactura,Pequeña,Grande,9
+Manufactura,Grande,Mediana,137
+Manufactura,Mediana,Mediana,1001
+Manufactura,Micro,Mediana,12
+Manufactura,Pequeña,Mediana,583
+Manufactura,Grande,Micro,0
+Manufactura,Mediana,Micro,5
+Manufactura,Micro,Micro,920
+Manufactura,Pequeña,Micro,249
+Manufactura,Grande,Pequeña,10
+Manufactura,Mediana,Pequeña,222
+Manufactura,Micro,Pequeña,682
+Manufactura,Pequeña,Pequeña,2127
+Servicios y comercio,Grande,Grande,1575
+Servicios y comercio,Mediana,Grande,262
+Servicios y comercio,Micro,Grande,23
+Servicios y comercio,Pequeña,Grande,46
+Servicios y comercio,Grande,Mediana,592
+Servicios y comercio,Mediana,Mediana,2260
+Servicios y comercio,Micro,Mediana,154
+Servicios y comercio,Pequeña,Mediana,481
+Servicios y comercio,Grande,Micro,11
+Servicios y comercio,Mediana,Micro,50
+Servicios y comercio,Micro,Micro,256
+Servicios y comercio,Pequeña,Micro,260
+Servicios y comercio,Grande,Pequeña,104
+Servicios y comercio,Mediana,Pequeña,966
+Servicios y comercio,Micro,Pequeña,293
+Servicios y comercio,Pequeña,Pequeña,1479

@@ -1,0 +1,11 @@
+columna,descripcion
+encuesta,"Total, Manufactura (EDIT X, 2019-2020) o Servicios y comercio (EDITS VIII, 2020-2021)"
+nivel,"Nivel tecnológico OCDE (Galindo-Rueda y Verger, 2016): Todos, Alta, Media-alta, Media, Media-baja, Baja, Sin clasificar"
+tamano,"Tamaño por ingresos (Decreto 957 de 2019): MiPymes, Micro, Pequeña, Mediana, Grande"
+seccion,Bloque temático; ver diccionario_secciones.csv
+indicador,"Nombre del indicador (en secciones cruzadas, el modo o grupo de empresas)"
+grupo,Subgrupo o categoría del indicador; vacío si no aplica
+valor,Valor del indicador; vacío si se suprimió por confidencialidad
+unidad,"%, empresas, índice 0-100 o miles de millones COP corrientes"
+base_n,Número de empresas encuestadas sobre el que se calcula el valor
+calidad,ok; baja confiabilidad (menos de 30 empresas); suprimido (menos de 5 empresas)

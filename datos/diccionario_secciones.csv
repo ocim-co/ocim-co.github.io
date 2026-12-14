@@ -1,0 +1,33 @@
+seccion,descripcion
+resumen,"Totales: número de empresas, porcentaje innovador, inversión en ACTI, etc."
+tipologia,"Tipología de innovación del DANE (estricta, amplia, potencial, con intención, no innovadora)."
+modo,"Distribución de empresas por modo de innovación (STI, DUI, Mixto, solo adquisición, sin ACTI)."
+resultados,Tipos de innovación del Manual de Oslo logrados.
+empresas_actividad,Porcentaje de empresas que invirtió en cada actividad de ACTI.
+ideas,Fuentes de ideas para innovar (solo empresas con innovación o ACTI).
+cooperacion,Actores con los que cooperó para ACTI.
+apoyo,Entidades del sistema de CTeI que apoyaron a la empresa.
+pi,Propiedad intelectual y certificaciones.
+practicas,"Prácticas STI y DUI que definen los modos (grupo = STI, DUI interno, DUI con usuarios, DUI externo)."
+intensidad,Índices de intensidad DUI y STI (0-100).
+intensidad_por_modo,Índices de intensidad por modo.
+limite_edit,Indicadores sobre lo que la EDIT no observa del DUI.
+inversion,"Inversión en cada actividad de ACTI, suma de los dos años de la encuesta."
+impactos,Impactos de la innovación calificados como altos (solo innovadoras).
+impactos_modo,"Impactos altos según modo (indicador = modo, grupo = impacto)."
+obstaculos,Obstáculos de importancia alta.
+kth,"Indicadores del perfil de madurez KTH ampliado (grupo = dimensión TRL, MRL, RRL, CRL, BRL, IPRL, TMRL, FRL)."
+kth_indice,Índice 0-100 de cada dimensión de madurez.
+madurez,Escalera de madurez tipo TRL y trayectorias.
+diseno_grupo,Reparto de empresas en grupos de diseño e I+D.
+diseno,"Resultados, fuentes y protección por grupo de diseño e I+D (indicador = grupo, grupo = resultado)."
+resultado_por_modo,"Resultados de innovación por modo (indicador = modo, grupo = resultado)."
+pol_apoyo_modo,"Apoyo de cada entidad por modo, entre MiPymes con ACTI (indicador = modo, grupo = entidad)."
+pol_alineacion,"Distribución por modo de las MiPymes con ACTI y de las que reciben apoyo (indicador = población, grupo = modo)."
+pol_obst_modo,"Obstáculos altos por modo (indicador = modo, grupo = obstáculo)."
+pol_inv_modo,"Composición de la inversión en ACTI por modo (indicador = modo, grupo = tipo de gasto)."
+pol_fin_modo,"Fuentes de financiación por modo, entre las que invierten."
+pol_coop,"Cooperación por tipo de actor, total y por modo."
+pol_intens,"Resultados según tramo de intensidad DUI, entre empresas sin prácticas STI (indicador = tramo, grupo = resultado)."
+madres,"Resultados con y sin capacidad en cada dimensión de madurez (indicador = dimensión, grupo = capacidad|resultado)."
+madmodo,"Índice de madurez por modo, sin las variables que definen los modos (indicador = modo, grupo = dimensión)."

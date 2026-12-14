@@ -1,0 +1,25 @@
+# Observatorio Colombiano de Innovación en MiPymes · Datos abiertos
+
+Indicadores sobre cómo innovan las MiPymes colombianas (modos STI, DUI y Mixto), qué actividades de CTeI realizan y qué resultados obtienen, calculados con los microdatos de la EDIT X (manufactura 2019-2020) y la EDITS VIII (servicios y comercio 2020-2021) del DANE.
+
+Universidad de la Costa · CREATIO · Versión 2026-12-11 · Licencia CC BY 4.0
+
+## Archivos
+
+| Archivo | Contenido |
+| --- | --- |
+| `indicadores_edit.csv` | Todos los indicadores del tablero, en formato largo (54.866 filas). |
+| `sectores_mipyme.csv` | Modos y resultados por división CIIU, divisiones con 30 o más MiPymes. |
+| `cruce_tamano.csv` | Empresas según tamaño por ingresos y por empleo. |
+| `contexto_otras_fuentes.csv` | Cifras publicadas por otras fuentes (EMICRON, TIC, Enterprise Surveys, ANIF). |
+| `diccionario_columnas.csv` | Qué significa cada columna de `indicadores_edit.csv`. |
+| `diccionario_secciones.csv` | Qué contiene cada sección temática. |
+| `METODOLOGIA.md` | Nota técnica: cobertura, tamaño, modos, calidad y limitaciones. |
+| `codigo/` | Scripts que reproducen los indicadores a partir de los microdatos del DANE. |
+| `CITATION.cff`, `LICENSE.md` | Cita y licencia. |
+
+## Antes de usar
+
+- Son empresas encuestadas sin factores de expansión: no representan a todas las MiPymes del país ni a los micronegocios.
+- Revise la columna `calidad`: los valores con menos de 30 empresas son poco confiables y los de menos de 5 se suprimieron.
+- Los datos son de 2019-2021, años de pandemia.

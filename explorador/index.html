@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de datos · Observatorio Colombiano de Innovación en MiPymes</title>
+<meta name="description" content="Explore cómo innovan las MiPymes colombianas: modos STI, DUI y mixto, actividades de CTeI, resultados, obstáculos y apoyo público, con datos de la EDIT del DANE.">
+<link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/ocim.css">
+<style>
+.ox{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px;margin:0 auto}
+.ox h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.ox h2{font-size:var(--cds-font-size-heading);margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
+.ox h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ox p{line-height:1.5}
+.ox-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.ox-lead{font-size:var(--cds-font-size-body);margin:var(--cds-gap-md) 0}
+.ox-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);margin:var(--cds-gap-md) 0;padding-bottom:var(--cds-gap-xs)}
+.ox-tab{font:inherit;font-size:var(--cds-font-size-caption);background:none;border:1px solid transparent;border-radius:var(--cds-radius);padding:6px 10px;color:var(--color-fg-muted);cursor:pointer}
+.ox-tab[aria-selected="true"]{background:var(--color-panel);border-color:var(--color-border-line);color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ox-filtros{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:end;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);margin-bottom:var(--cds-gap-md)}
+.ox-filtros label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ox-grupo{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex:1 1 220px}
+.ox-input{font:inherit;font-size:var(--cds-font-size-body);padding:6px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-width:200px}
+.ox-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--cds-gap-md)}
+.ox-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ox-que{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ox-leer summary{cursor:pointer;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ox-leer p{font-size:var(--cds-font-size-caption);margin:6px 0 0}
+.ox-chart{position:relative;min-height:120px}
+.ox-concl{margin:0;padding:var(--cds-pad-sm) var(--cds-pad-md);border-left:3px solid var(--color-ok);background:var(--color-bg);border-radius:0 var(--cds-radius) var(--cds-radius) 0;font-size:var(--cds-font-size-caption)}
+.ox-pauta{border-left-color:var(--color-warn)}
+.ox-etq{font-weight:var(--cds-font-weight-medium);margin-right:4px}
+.ox-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-sm);margin:var(--cds-gap-md) 0}
+.ox-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.ox-kpi b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.ox-kpi span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ox-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-sm)}
+.ox-paso{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.ox-paso p{margin:4px 0 0;font-size:var(--cds-font-size-caption)}
+.ox-hall{counter-reset:h;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ox-hall li{counter-increment:h;position:relative;padding:var(--cds-pad-md) var(--cds-pad-md) var(--cds-pad-md) 44px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ox-hall li::before{content:counter(h);position:absolute;left:14px;top:12px;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:var(--color-fg-muted)}
+.ox-hall a{font-size:var(--cds-font-size-caption)}
+.ox-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ox-aviso{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md)}
+.ox-bars{display:flex;flex-direction:column;gap:6px}
+.ox-row{display:grid;grid-template-columns:minmax(90px,38%) 1fr 64px;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.ox-row.ox-sel .ox-lab{font-weight:var(--cds-font-weight-medium)}
+.ox-lab{overflow-wrap:anywhere}
+.ox-track{height:14px;background:var(--color-bg);border-radius:3px;position:relative;overflow:hidden}
+.ox-fill{height:100%;border-radius:3px}
+.ox-val{text-align:right;font-variant-numeric:tabular-nums}
+.ox-oculto{color:var(--color-fg-muted);font-style:italic}
+.ox-stack{display:flex;height:22px;border-radius:3px;overflow:hidden;background:var(--color-bg)}
+.ox-stack div{height:100%}
+.ox-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.ox-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ox-base{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:6px 0 0}
+.ox-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);max-width:260px;z-index:5}
+.ox-tw{overflow-x:auto}
+.ox table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.ox th{text-align:left;font-weight:var(--cds-font-weight-medium);border-bottom:1px solid var(--color-border-line);padding:6px;vertical-align:bottom}
+.ox td{border-bottom:1px solid var(--color-border-line);padding:6px;vertical-align:top}
+.ox td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ox-cols{display:flex;align-items:end;gap:4px;height:140px}
+.ox-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;font-size:10px;color:var(--color-fg-muted);min-width:0}
+.ox-col div{width:100%;border-radius:3px 3px 0 0}
+.ox-col b{font-weight:400;color:var(--color-fg)}
+.ox-foot{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+@media print{.ox-sec[hidden]{display:block!important;break-before:page}.ox-tabs,.ox-filtros{display:none}}
+</style>
+<link rel="stylesheet" href="../assets/css/explorador.css">
+</head>
+<body>
+<header data-ocim="barra" data-activo="explorador"></header>
+<main class="ex-main">
+<p id="carga" class="ex-carga" role="status">Cargando los datos del observatorio…</p>
+<div class="ox">
+<header id="cabecera" class="ex-cab">
+  <h1>Cómo innovan las MiPymes colombianas</h1>
+  <p class="ox-sub">Observatorio Colombiano de Innovación en MiPymes · Universidad de la Costa · CREATIO · Datos: DANE (EDIT X 2019-2020 y EDITS VIII 2020-2021), DNP, OMPI y otras fuentes · Licencia CC BY 4.0</p>
+  <p class="ox-lead">De cada 100 MiPymes encuestadas, <b class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=modo&amp;indicador=Sin ACTI identificable" data-fmt="ent">—</b> no hicieron ninguna actividad de ciencia, tecnología e innovación. Entre las que sí, la mayoría aprende en la práctica y no investigando, pero el apoyo público llega sobre todo a las que investigan.</p>
+</header>
+
+<nav class="ox-tabs" role="tablist" aria-label="Secciones del explorador">
+  <button class="ox-tab" role="tab" data-tab="inicio" aria-selected="true">Empiece aquí</button>
+  <button class="ox-tab" role="tab" data-tab="cuantas" aria-selected="false">1. ¿Cuántas innovan?</button>
+  <button class="ox-tab" role="tab" data-tab="como" aria-selected="false">2. ¿Cómo innovan?</button>
+  <button class="ox-tab" role="tab" data-tab="dui" aria-selected="false">Foco: modo DUI</button>
+  <button class="ox-tab" role="tab" data-tab="logran" aria-selected="false">3. ¿Qué logran?</button>
+  <button class="ox-tab" role="tab" data-tab="frena" aria-selected="false">4. ¿Qué las frena?</button>
+  <button class="ox-tab" role="tab" data-tab="apoyo" aria-selected="false">5. ¿Llega el apoyo público?</button>
+  <button class="ox-tab" role="tab" data-tab="territorio" aria-selected="false">6. Territorio y universo</button>
+  <button class="ox-tab" role="tab" data-tab="region" aria-selected="false">7. América Latina</button>
+  <button class="ox-tab" role="tab" data-tab="explorar" aria-selected="false">Buscar datos</button>
+  <button class="ox-tab" role="tab" data-tab="metodo" aria-selected="false">Método y glosario</button>
+</nav>
+
+<div class="ox-filtros" id="filtros" hidden>
+  <label>Sector
+    <select class="dash-select" id="f-enc" aria-label="Sector">
+      <option value="Total">Manufactura, servicios y comercio</option>
+      <option value="Manufactura">Manufactura (EDIT X)</option>
+      <option value="Servicios y comercio">Servicios y comercio (EDITS VIII)</option>
+    </select>
+  </label>
+  <label>Intensidad tecnológica (OCDE)
+    <select class="dash-select" id="f-niv" aria-label="Intensidad tecnológica">
+      <option value="Todos">Todas</option>
+      <option value="Alta">Alta</option>
+      <option value="Media-alta">Media-alta</option>
+      <option value="Media">Media</option>
+      <option value="Media-baja">Media-baja</option>
+      <option value="Baja">Baja</option>
+      <option value="Sin clasificar">Sin clasificar</option>
+    </select>
+  </label>
+  <label>Tamaño (por ingresos)
+    <select class="dash-select" id="f-tam" aria-label="Tamaño">
+      <option value="MiPymes">Todas las MiPymes</option>
+      <option value="Micro">Micro</option>
+      <option value="Pequeña">Pequeña</option>
+      <option value="Mediana">Mediana</option>
+      <option value="Grande">Grande (para comparar)</option>
+    </select>
+  </label>
+  <p class="ox-grupo" id="grupo">Grupo elegido: <span data-draw="grupo" data-source="ind">—</span></p>
+</div>
+
+<!-- ============ INICIO ============ -->
+<section class="ox-sec" id="inicio" data-sec="inicio">
+  <div class="ox-kpis">
+    <div class="ox-kpi" id="kpi-empresas"><b data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=resumen&amp;indicador=Empresas" data-fmt="int">—</b><span>MiPymes analizadas en la EDIT</span></div>
+    <div class="ox-kpi" id="kpi-sinacti"><b data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=modo&amp;indicador=Sin ACTI identificable" data-fmt="pct">—</b><span>sin ninguna actividad de CTeI</span></div>
+    <div class="ox-kpi" id="kpi-dui"><b data-draw="dato" data-source="imim" data-field="peso_dui_en_acti" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes" data-fmt="pct">—</b><span>de las que hacen CTeI aprenden en modo DUI o mixto</span></div>
+    <div class="ox-kpi" id="kpi-imim"><b data-draw="dato" data-source="imim" data-field="imim" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes" data-fmt="dec">—</b><span>Índice de Modos de Innovación MiPyme (0 a 100)</span></div>
+  </div>
+
+  <h2 id="lectura">Antes de mirar los datos: tres ideas</h2>
+  <div class="ox-pasos">
+    <div class="ox-paso"><h3>ACTI</h3><p>Actividades de ciencia, tecnología e innovación: investigar (I+D), comprar maquinaria o software para innovar, diseñar, capacitar al personal, contratar asesoría o mejorar cómo se vende. Es el esfuerzo; la innovación es el resultado.</p></div>
+    <div class="ox-paso"><h3>Modo STI: innovar investigando</h3><p>La empresa hace I+D, tiene personal de investigación, coopera con universidades o centros, o patenta. Es el modo que miden casi todas las políticas.</p></div>
+    <div class="ox-paso"><h3>Modo DUI: innovar haciendo, usando e interactuando</h3><p>La empresa aprende de su propia operación, de sus clientes y de sus proveedores: capacita, diseña, ajusta procesos. Exige práctica en al menos dos de tres frentes (interno, con usuarios, externo).</p></div>
+    <div class="ox-paso"><h3>Mixto y solo adquisición</h3><p>Mixto combina ambos modos y suele dar los mejores resultados. Solo adquisición es comprar tecnología sin las prácticas anteriores.</p></div>
+  </div>
+
+  <h2 id="hallazgos">Lo que encontramos</h2>
+  <ol class="ox-hall">
+    <li id="h1"><b>Innovar todavía no es lo habitual.</b> El <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=modo&amp;indicador=Sin ACTI identificable" data-fmt="pct">—</span> de las MiPymes no hizo ninguna actividad de CTeI identificable en el periodo. <a href="#cuantas" data-ir="cuantas">Ver sección 1</a></li>
+    <li id="h2"><b>Las que innovan aprenden haciendo.</b> El <span class="ox-num" data-draw="dato" data-source="imim" data-field="peso_dui_en_acti" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes" data-fmt="pct">—</span> de las MiPymes con ACTI está en modo DUI o mixto, mientras que solo el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=empresas_actividad&amp;indicador=I+D interna" data-fmt="pct">—</span> del total hace I+D interna. <a href="#como" data-ir="como">Ver sección 2</a></li>
+    <li id="h3"><b>Las ideas nacen dentro de la empresa y con los clientes, casi nunca en la universidad.</b> Los directivos son fuente de ideas para el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=ideas&amp;indicador=Directivos" data-fmt="pct">—</span> y los clientes para el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=ideas&amp;indicador=Clientes" data-fmt="pct">—</span>; las universidades, para el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=ideas&amp;indicador=Universidades" data-fmt="pct">—</span>. <a href="#como" data-ir="como">Ver sección 2</a></li>
+    <li id="h4"><b>Más tamaño, más innovación, pero el modo no cambia hasta llegar a grande.</b> El índice IMIM va de <span class="ox-num" data-draw="dato" data-source="imim" data-field="imim" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=Micro" data-fmt="dec">—</span> en las micro a <span class="ox-num" data-draw="dato" data-source="imim" data-field="imim" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=Grande" data-fmt="dec">—</span> en las grandes. <a href="#logran" data-ir="logran">Ver sección 3</a></li>
+    <li id="h5"><b>El apoyo público no llega a quien más innova en modo DUI.</b> Las MiPymes DUI son el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=pol_alineacion&amp;indicador=MiPymes con ACTI&amp;grupo=DUI" data-fmt="pct">—</span> de las que hacen ACTI, pero solo el <span class="ox-num" data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=pol_alineacion&amp;indicador=Reciben recursos públicos para ACTI&amp;grupo=DUI" data-fmt="pct">—</span> de las que reciben recursos públicos. <a href="#apoyo" data-ir="apoyo">Ver sección 5</a></li>
+    <li id="h6"><b>Los instrumentos con más dinero son los menos alineados.</b> La convocatoria 54 de regalías obtiene <span class="ox-num" data-draw="dato" data-source="conv" data-field="alineacion_dui_0_100" data-where="instrumento=Convocatoria 54 SGR, capacidades científico-tecnológicas" data-fmt="int">—</span> de 100 en alineación con el modo DUI; SENAINNOVA, <span class="ox-num" data-draw="dato" data-source="conv" data-field="alineacion_dui_0_100" data-where="instrumento=SENAINNOVA (seguridad alimentaria)" data-fmt="int">—</span>. <a href="#apoyo" data-ir="apoyo">Ver sección 5</a></li>
+    <li id="h7"><b>Las cifras hablan de la MiPyme formal y establecida.</b> La EDIT cubre el <span class="ox-num" data-draw="dato" data-source="univ" data-field="valor" data-where="tema=Cobertura de la EDIT&amp;segmento=Micro" data-fmt="dec2">—</span> % de las microempresas del Registro Estadístico de Empresas y el <span class="ox-num" data-draw="dato" data-source="univ" data-field="valor" data-where="tema=Cobertura de la EDIT&amp;segmento=Mediana" data-fmt="dec">—</span> % de las medianas. <a href="#territorio" data-ir="territorio">Ver sección 6</a></li>
+  </ol>
+  <p class="ox-aviso" id="alcance">Alcance: la EDIT es un censo de las empresas de las encuestas anuales del DANE (manufactura con 10 o más ocupados o producción sobre un umbral; servicios y comercio sobre umbrales de ingresos o personal). No tiene factores de expansión: las cifras describen a esas empresas, no a todas las del país. Los datos son de 2019 a 2021. Solo cerca de un tercio de las empresas responde el capítulo de fuentes de ideas y cooperación, así que el modo DUI está subobservado y sus cifras son un piso. Las barras con menos de 30 empresas se ocultan.</p>
+  <div data-retro="explorador-inicio" data-retro-titulo="Empiece aquí"></div>
+</section>
+
+<!-- ============ 1 CUÁNTAS ============ -->
+<section class="ox-sec" id="cuantas" data-sec="cuantas" hidden>
+  <h2>1. ¿Cuántas empresas innovan?</h2>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-tipologia">
+      <h3>Tipología de innovación del DANE</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas en cada categoría oficial, de la innovadora en sentido estricto a la no innovadora.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Estricta: logró un producto nuevo para el mercado internacional. Amplia: innovó para la empresa o el mercado nacional. Potencial: tenía un proyecto en curso o abandonado. Con intención: no innovó pero planea hacerlo. Las barras suman 100 %.</p></details>
+      <div class="ox-chart" data-draw="ch-tipologia" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-tipologia">—</span></p>
+    </article>
+    <article class="ox-card" id="g-modo">
+      <h3>¿De qué modo hacen CTeI?</h3>
+      <p class="ox-que">Qué muestra: el reparto de las empresas entre los modos STI, DUI, mixto, solo adquisición y sin actividad identificable.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Cada empresa está en un solo grupo y las barras suman 100 %. Si el grupo «sin ACTI» es muy grande, mire las otras barras como la parte de las empresas que sí se mueve. La DUI se subestima porque la EDIT no le pregunta a todas las empresas por sus fuentes de ideas.</p></details>
+      <div class="ox-chart" data-draw="ch-modo" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-modo">—</span></p>
+    </article>
+  </div>
+  <div data-retro="explorador-cuantas" data-retro-titulo="1. ¿Cuántas empresas innovan?"></div>
+</section>
+
+<!-- ============ 2 CÓMO ============ -->
+<section class="ox-sec" id="como" data-sec="como" hidden>
+  <h2>2. ¿Cómo innovan?</h2>
+  <div class="ox-leg" id="leyenda-modos"><span><i data-color="0"></i>STI (investigación)</span><span><i data-color="1"></i>DUI (práctica e interacción)</span><span><i data-color="2"></i>Adquisición de tecnología</span><span><i data-color="3"></i>Otro</span></div>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-actividades">
+      <h3>¿En qué actividades invierten?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas que invirtió en cada actividad de CTeI, coloreada según el modo al que pertenece.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Una empresa puede invertir en varias actividades, así que las barras no suman 100 %. Compare el largo de las barras de investigación con las de práctica y adquisición.</p></details>
+      <div class="ox-chart" data-draw="ch-actividades" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-actividades">—</span></p>
+    </article>
+    <article class="ox-card" id="g-ideas">
+      <h3>¿De dónde salen las ideas para innovar?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas que señaló cada fuente de ideas como importante.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Solo responden las empresas con innovación o con ACTI, pero el porcentaje se calcula sobre todas las del grupo, para que sea comparable. Las fuentes internas, clientes y proveedores son señales DUI; universidades y centros, señales STI.</p></details>
+      <div class="ox-chart" data-draw="ch-ideas" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-ideas">—</span></p>
+    </article>
+    <article class="ox-card" id="g-coop">
+      <h3>¿Con quién cooperan?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas que cooperó con cada tipo de actor para sus actividades de CTeI.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>La cooperación es poco frecuente en general. Que una barra sea corta no significa que el actor no importe: puede ser el tipo de cooperación que más falta.</p></details>
+      <div class="ox-chart" data-draw="ch-coop" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-coop">—</span></p>
+    </article>
+  </div>
+  <div data-retro="explorador-como" data-retro-titulo="2. ¿Cómo innovan?"></div>
+</section>
+
+<!-- ============ FOCO DUI ============ -->
+<section class="ox-sec" id="dui" data-sec="dui" hidden>
+  <h2>Foco: ¿quiénes innovan en modo DUI?</h2>
+  <p class="ox-lead">El modo DUI (hacer, usar e interactuar) es la forma de innovar de la empresa que aprende de su operación, de sus clientes y de sus proveedores, sin laboratorio ni investigadores. Esta sección responde qué tipo de MiPymes innovan así, qué hacen y qué logran, y qué otros factores señala la literatura científica.</p>
+  <p class="ox-aviso" id="dui-alcance">Lea estas cifras como un piso. La EDIT solo pregunta por fuentes de ideas y cooperación a las empresas que ya innovaron o hicieron ACTI, así que muchas empresas que aprenden con sus clientes o proveedores no alcanzan a clasificarse como DUI. Los gráficos usan el sector, la intensidad tecnológica y el tamaño elegidos arriba, salvo donde se indica.</p>
+
+  <div class="ox-kpis">
+    <div class="ox-kpi" id="kpi-dui-pct"><b data-draw="d-dui-pct" data-source="ind" data-field="valor">—</b><span>de las empresas del grupo innova en modo DUI puro</span></div>
+    <div class="ox-kpi" id="kpi-dui-acti"><b data-draw="d-dui-acti" data-source="imim" data-field="peso_dui_en_acti">—</b><span>de las que hacen CTeI aprenden en modo DUI o mixto</span></div>
+    <div class="ox-kpi" id="kpi-dui-latente"><b data-draw="d-dui-lat" data-source="ind" data-field="valor">—</b><span>de las empresas «sin ACTI» ya tiene prácticas DUI en un frente (DUI latente)</span></div>
+  </div>
+
+  <div class="ox-leg" id="leyenda-dui"><span><i data-color="2"></i>DUI</span><span><i data-color="0"></i>Mixto STI+DUI</span><span><i data-color="1"></i>STI</span><span><i data-color="3"></i>Solo adquisición</span><span><i data-color="9"></i>Sin ACTI identificable</span></div>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-dui-tamano">
+      <h3>¿De qué tamaño son las empresas DUI?</h3>
+      <p class="ox-que">Qué muestra: cómo se reparten entre los modos las micro, pequeñas, medianas y grandes empresas del sector e intensidad elegidos.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Cada barra suma 100 %. Mire el tramo naranja (DUI) y el verde (mixto) de cada tamaño. La barra resaltada es el tamaño elegido arriba; las grandes se muestran para comparar.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-tamano" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-tamano">—</span></p>
+    </article>
+    <article class="ox-card" id="g-dui-nivel">
+      <h3>¿Depende de la intensidad tecnológica del sector?</h3>
+      <p class="ox-que">Qué muestra: el reparto por modo según la intensidad tecnológica del sector (taxonomía OCDE), para el sector y tamaño elegidos.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Si el modo DUI fuera cosa de sectores «atrasados», el naranja crecería en las barras de intensidad baja. Compare también el verde: el modo mixto sí suele crecer con la intensidad tecnológica.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-nivel" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-nivel">—</span></p>
+    </article>
+    <article class="ox-card" id="g-dui-sector">
+      <h3>¿En qué actividades económicas hay más empresas DUI?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de MiPymes de cada actividad (CIIU a dos dígitos) que innova en modo DUI.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Este gráfico usa solo el filtro de sector (manufactura o servicios y comercio) y cuenta todas las MiPymes, sin separar por tamaño ni intensidad. Solo aparecen actividades con 30 o más MiPymes. Pase el cursor para ver la base y el peso del modo mixto.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-sector" data-source="sect"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-sector">—</span></p>
+    </article>
+    <article class="ox-card" id="g-dui-inversion">
+      <h3>¿En qué gastan las empresas DUI cuando innovan?</h3>
+      <p class="ox-que">Qué muestra: cómo se reparte la inversión en ACTI de cada modo entre investigación, compra de tecnología y actividades de aprendizaje.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Cada barra suma 100 % del dinero invertido por las empresas de ese modo que invirtieron. El azul es I+D y propiedad intelectual, el gris es maquinaria, TIC y edificaciones, y el naranja es diseño, capacitación, consultoría, organización y mercadeo.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-inv" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-inv">—</span></p>
+    </article>
+    <article class="ox-card" id="g-dui-logros">
+      <h3>¿Qué logran las empresas DUI frente a las demás?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas de cada modo que obtuvo cada resultado de innovación.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Compare las barras naranjas (DUI) con las verdes (mixto) y las azules (STI). Por definición, una empresa DUI no tiene patentes: si patentara sería mixta. Las barras con menos de 30 empresas se ocultan.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-logros" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-logros">—</span></p>
+    </article>
+    <article class="ox-card" id="g-dui-practicas">
+      <h3>¿Qué prácticas de aprendizaje son más comunes?</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas del grupo con cada práctica DUI, en sus tres frentes: interno, con usuarios y externo.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Una empresa es DUI cuando tiene al menos una práctica en dos de los tres frentes. Las prácticas internas las responde toda empresa; las de usuarios y las externas, solo la que respondió el capítulo de fuentes de ideas, por eso salen más bajas.</p></details>
+      <div class="ox-chart" data-draw="ch-dui-prac" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-prac">—</span></p>
+    </article>
+  </div>
+
+  <p class="ox-aviso" id="dui-pendiente">En preparación: exportación, tipo de propietario, gerencia fundadora o familiar, prácticas gerenciales (capítulo VIII de la EDIT) y región del personal de ACTI de las empresas DUI. Requieren volver a procesar los microdatos del DANE y se agregarán a esta sección.</p>
+
+  <h2 id="dui-literatura">¿Qué más explica el modo DUI? Lo que dice la literatura</h2>
+  <p class="ox-que">Factores que la investigación reciente asocia con el aprendizaje DUI en las MiPymes, y hasta dónde la EDIT permite medirlos en Colombia.</p>
+  <div class="ox-tw"><table id="t-dui-lit">
+    <thead><tr><th>Factor</th><th>Qué dice la evidencia</th><th>Fuente</th><th>¿Lo mide la EDIT?</th></tr></thead>
+    <tbody>
+      <tr><td>Organización del trabajo que aprende</td><td>Las pymes con trabajo en equipo, autonomía para planear las tareas, intercambio de conocimiento y formación en el puesto (cerca de un tercio en 30 países) lanzan más productos y procesos nuevos. En pymes alemanas, la cultura de comunicación abierta y el intercambio entre áreas están entre los mejores predictores de innovación de producto.</td><td>Potter (2019), OECD SME and Entrepreneurship Papers, <a href="https://doi.org/10.1787/11732c0c-en">doi:10.1787/11732c0c-en</a>; Reher, Runst, Thomä y Bizer (2024), ifh Working Paper 45/2024</td><td>En parte: grupos interdisciplinarios como fuente de ideas y cambios organizativos. No mide autonomía, reuniones ni cultura de comunicación.</td></tr>
+      <tr><td>Capacidad de absorción sin I+D</td><td>Las empresas DUI absorben conocimiento por rutas propias (experiencia, técnicos, proveedores), distintas de las que estudia la literatura centrada en la I+D.</td><td>Weidner, Som y Horvat (2023), <i>Technovation</i> 121, <a href="https://doi.org/10.1016/j.technovation.2022.102635">doi:10.1016/j.technovation.2022.102635</a></td><td>En parte: personal de ACTI con educación superior (IV6), formación financiada (IV7) y consultores contratados (IV5).</td></tr>
+      <tr><td>Clientes exigentes y productos a la medida</td><td>Tener clientes competentes, pedirles retroalimentación activamente y personalizar productos predicen la innovación de producto, sobre todo en regiones rezagadas.</td><td>Reher et al. (2024), ifh Working Paper 45/2024</td><td>En parte: clientes como fuente de ideas y cooperación con clientes. No mide personalización ni retroalimentación.</td></tr>
+      <tr><td>Adopción de tecnología nueva y digitalización</td><td>Introducir tecnología nueva es el predictor más estable de innovación de proceso y organizacional en pymes. La difusión digital eleva la innovación de las pymes, y la capacidad de absorción modera ese efecto en producto.</td><td>Reher et al. (2024); Hassan, Meisner, Krause, Bzhalava y Moog (2024), <i>Small Business Economics</i> 62(4), <a href="https://doi.org/10.1007/s11187-023-00826-7">doi:10.1007/s11187-023-00826-7</a></td><td>En parte: inversión en maquinaria y en TIC para innovar. El grado de uso digital está en otra encuesta del DANE (TIC en empresas).</td></tr>
+      <tr><td>Prácticas gerenciales estructuradas</td><td>Las metas, el seguimiento con indicadores y los incentivos explican más del 20 % de las diferencias de productividad entre plantas, tanto como la I+D o las TIC.</td><td>Bloom et al. (2019), <i>American Economic Review</i> 109(5), <a href="https://doi.org/10.1257/aer.20170491">doi:10.1257/aer.20170491</a></td><td>Sí, en manufactura: capítulo VIII de la EDIT X (indicadores, metas, bonos, ascensos, propietario y gerencia).</td></tr>
+      <tr><td>Aprender exportando</td><td>En pymes británicas de alta tecnología, exportar ayuda a innovar después, aunque no vuelve a la empresa más intensiva en innovación.</td><td>Love y Ganotakis (2013), <i>International Business Review</i> 22(1), 1-17, <a href="https://doi.org/10.1016/j.ibusrev.2012.01.006">doi:10.1016/j.ibusrev.2012.01.006</a></td><td>Sí: exportaciones del último año (I3).</td></tr>
+      <tr><td>Contexto regional e instituciones informales</td><td>La innovación DUI depende más que la STI de redes informales y estructuras de apoyo especializadas en la región. En regiones rezagadas el DUI pesa más, sobre todo el aprendizaje dentro de la empresa.</td><td>Friedrich y Kagel (2025), <i>European Planning Studies</i> 33(2), <a href="https://doi.org/10.1080/09654313.2024.2430240">doi:10.1080/09654313.2024.2430240</a>; Reher et al. (2024)</td><td>Débil: la EDIT anonimizada no trae el departamento de la empresa, solo dónde está su personal de ACTI. Se complementa con el IDIC.</td></tr>
+      <tr><td>Combinar DUI y STI</td><td>El DUI interno impulsa productos nuevos para el mercado y se sustituye en parte con la I+D. El efecto de cada modo cambia con el tamaño: las micro y pequeñas aprovechan bien la I+D interna y las medianas combinan más.</td><td>Haus-Reve, Fitjar y Rodríguez-Pose (2023), <i>Industry and Innovation</i> 30(8), 1008-1028; Parrilli y Radicic (2021), <i>European Planning Studies</i> 29(2), <a href="https://doi.org/10.1080/09654313.2020.1754343">doi:10.1080/09654313.2020.1754343</a></td><td>Sí: modo mixto e índices de intensidad.</td></tr>
+      <tr><td>Proteger lo que se aprende</td><td>En Colombia, la competencia desleal percibida debilita la novedad de la innovación en ambos modos. Para las empresas DUI lo que más pesa es la exposición de la información, no las patentes.</td><td>Orjuela-Ramírez, Zuluaga y Urbano (2024), <i>Innovation and Development</i> 14(3), <a href="https://doi.org/10.1080/2157930X.2023.2194071">doi:10.1080/2157930X.2023.2194071</a></td><td>Sí: obstáculos de competencia desleal e imitación, secreto industrial y marcas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="ox-que" id="dui-colombia">Evidencia con la misma encuesta: con la EDITS VIII (2.782 empresas de servicios), el modo DUI tiene un efecto positivo en la innovación incremental y organizacional, y el STI uno inverso (Robayo-Acuña, Chams-Anturi y Ruíz-Castro, 2025, <i>Journal of Innovation and Entrepreneurship</i> 14, <a href="https://doi.org/10.1186/s13731-025-00559-9">doi:10.1186/s13731-025-00559-9</a>). La medición de tres dimensiones que usa el observatorio sigue a Alhusen et al. (2021, <i>Research Policy</i> 50(4)).</p>
+
+  <p class="ox-concl" id="dui-sintesis"><span class="ox-etq">En síntesis</span>La MiPyme DUI colombiana no es un tipo raro ni atrasado: aparece en todos los tamaños y en todos los niveles tecnológicos, compra tecnología y aprende a usarla con su gente y sus clientes, y logra sobre todo mejoras de proceso, organización y mercadeo. Le falta el último paso: casi no investiga ni coopera con el sistema científico, y por eso rara vez llega a productos nuevos para el mercado.</p>
+  <p class="ox-concl ox-pauta" id="dui-pauta"><span class="ox-etq">Pauta para la política</span>Medir el DUI en la próxima EDIT con preguntas para todas las empresas (organización del trabajo, retroalimentación de clientes, adopción digital); financiar como innovación la formación en el puesto, el diseño y la integración de tecnología comprada; y crear puentes pequeños entre empresas DUI y centros tecnológicos para que pasen al modo mixto.</p>
+  <div data-retro="explorador-dui" data-retro-titulo="Foco: ¿quiénes innovan en modo DUI?"></div>
+</section>
+
+<!-- ============ 3 LOGRAN ============ -->
+<section class="ox-sec" id="logran" data-sec="logran" hidden>
+  <h2>3. ¿Qué logran?</h2>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-resultados">
+      <h3>Tipos de innovación logrados</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas que logró cada tipo de innovación del Manual de Oslo.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>«Para la empresa» significa que el producto o proceso era nuevo para ella, aunque ya existiera en el mercado. Lo nuevo para el mercado nacional o internacional es lo más exigente.</p></details>
+      <div class="ox-chart" data-draw="ch-resultados" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-resultados">—</span></p>
+    </article>
+    <article class="ox-card" id="g-imim">
+      <h3>Índice de Modos de Innovación MiPyme (IMIM) por tamaño</h3>
+      <p class="ox-que">Qué muestra: un puntaje de 0 a 100 que resume cuántas empresas hacen CTeI, con qué intensidad en cada modo y cuánto los combinan.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>El IMIM es el promedio de cuatro componentes: amplitud (empresas con alguna ACTI), intensidad DUI, intensidad STI y combinación (parte de las empresas con ACTI que es mixta). Este gráfico usa el sector y la intensidad tecnológica elegidos, y resalta el tamaño elegido.</p></details>
+      <div class="ox-chart" data-draw="ch-imim" data-source="imim"></div>
+      <div class="ox-tw"><table id="t-imim" data-source="imim" data-row-key="encuesta,nivel,tamano">
+        <thead><tr><th data-field="tamano">Tamaño</th><th data-field="amplitud">Amplitud</th><th data-field="intensidad_dui">Int. DUI</th><th data-field="intensidad_sti">Int. STI</th><th data-field="combinacion">Combinación</th><th data-field="modo_predominante">Modo predominante</th></tr></thead>
+        <tbody data-draw="tb-imim"></tbody>
+      </table></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-imim">—</span></p>
+    </article>
+  </div>
+  <div data-retro="explorador-logran" data-retro-titulo="3. ¿Qué logran?"></div>
+</section>
+
+<!-- ============ 4 FRENA ============ -->
+<section class="ox-sec" id="frena" data-sec="frena" hidden>
+  <h2>4. ¿Qué las frena?</h2>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-obstaculos">
+      <h3>Obstáculos de importancia alta</h3>
+      <p class="ox-que">Qué muestra: el porcentaje de empresas que calificó cada obstáculo como de importancia alta.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Responden las empresas que hicieron o intentaron actividades de innovación (la base aparece debajo). Los obstáculos de dinero, de mercado y de capacidades piden respuestas de política distintas.</p></details>
+      <div class="ox-chart" data-draw="ch-obstaculos" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-obstaculos">—</span></p>
+    </article>
+  </div>
+  <div data-retro="explorador-frena" data-retro-titulo="4. ¿Qué las frena?"></div>
+</section>
+
+<!-- ============ 5 APOYO ============ -->
+<section class="ox-sec" id="apoyo" data-sec="apoyo" hidden>
+  <h2>5. ¿Llega el apoyo público a quien innova?</h2>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-alineacion">
+      <h3>¿A qué modo llega el apoyo?</h3>
+      <p class="ox-que">Qué muestra: cómo se reparten por modo las MiPymes que hacen ACTI y cómo se reparten las que reciben apoyo público.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Si el apoyo fuera neutral, cada barra se parecería a la primera. Cuando un color crece en las barras de apoyo, ese modo recibe más de lo que le correspondería por su peso.</p></details>
+      <div class="ox-chart" data-draw="ch-alineacion" data-source="ind"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-alineacion">—</span></p>
+    </article>
+    <article class="ox-card" id="g-conv">
+      <h3>Instrumentos vigentes: ¿qué tan alineados están con el modo DUI?</h3>
+      <p class="ox-que">Qué muestra: la calificación del observatorio (0 a 100) de ocho instrumentos según los tres objetivos de política para el modo DUI de Thomä y Bizer (2026).</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Alineación: suma de tres objetivos (aprendizaje dentro de la empresa, conocimiento con usuarios y proveedores, puentes entre DUI y STI), de 0 a 3 cada uno. El color dice qué tan accesible es para una MiPyme. Es una primera versión y debe pasar por revisión de pares.</p></details>
+      <div class="ox-chart" data-draw="ch-conv" data-source="conv"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-conv">—</span></p>
+    </article>
+  </div>
+  <h2 id="detalle-conv">Detalle de la calificación</h2>
+  <div class="ox-tw"><table id="t-conv" data-source="conv" data-row-key="instrumento">
+    <thead><tr><th data-field="instrumento">Instrumento</th><th data-field="entidad">Entidad</th><th data-field="alineacion_dui_0_100">Alineación DUI</th><th data-field="requisitos_sti_0_3">Requisitos STI (0-3)</th><th data-field="accesibilidad_mipyme_0_3">Accesibilidad MiPyme (0-3)</th><th data-field="lectura">Lectura</th></tr></thead>
+    <tbody data-draw="tb-conv"></tbody>
+  </table></div>
+  <p class="ox-concl ox-pauta" id="pauta-apoyo"><span class="ox-etq">Pauta para la política</span>Reservar una parte de cada convocatoria grande para proyectos de aprendizaje en la empresa sin exigir alianza con una universidad como requisito de entrada, reconocer la capacitación, el diseño y el trabajo con clientes como gasto elegible, y crear vouchers pequeños que sirvan de puente entre una MiPyme DUI y un centro de desarrollo tecnológico.</p>
+  <div data-retro="explorador-apoyo" data-retro-titulo="5. ¿Llega el apoyo público a quien innova?"></div>
+</section>
+
+<!-- ============ 6 TERRITORIO ============ -->
+<section class="ox-sec" id="territorio" data-sec="territorio" hidden>
+  <h2>6. Territorio y universo de empresas</h2>
+  <div class="ox-grid">
+    <article class="ox-card" id="g-idic">
+      <h3>Índice Departamental de Innovación (IDIC 2024)</h3>
+      <p class="ox-que">Qué muestra: el puntaje de innovación de cada departamento según el DNP (0 a 100).</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Escriba un departamento para resaltarlo. Los departamentos en gris están por debajo del promedio simple de los 33. La EDIT no permite desagregar por departamento con confianza, por eso este índice sirve de contexto.</p></details>
+      <label class="ox-que">Buscar departamento <input class="ox-input" id="q-dep" type="search" placeholder="Ej.: Atlántico" aria-label="Buscar departamento"></label>
+      <div class="ox-chart" data-draw="ch-idic" data-source="idic idic_prom"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-idic">—</span></p>
+    </article>
+    <article class="ox-card" id="g-cobertura">
+      <h3>¿A cuántas empresas del país llega la EDIT?</h3>
+      <p class="ox-que">Qué muestra: las empresas de la EDIT como porcentaje de las empresas activas del Registro Estadístico de Empresas (REE 2024), por tamaño según empleo.</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Una barra corta quiere decir que las cifras de ese tamaño describen a un grupo pequeño y particular. Las microempresas de la EDIT son micro formales con trayectoria, no los millones de micronegocios.</p></details>
+      <div class="ox-chart" data-draw="ch-cobertura" data-source="univ"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-cobertura">—</span></p>
+    </article>
+    <article class="ox-card" id="g-disenos">
+      <h3>Propiedad industrial: diseños industriales solicitados</h3>
+      <p class="ox-que">Qué muestra: los diseños industriales en solicitudes presentadas en Colombia, 2016 a 2025 (OMPI).</p>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>El diseño es una forma de innovación muy cercana al modo DUI. Las patentes, en cambio, son sobre todo de no residentes.</p></details>
+      <div class="ox-chart" data-draw="ch-disenos" data-source="univ"></div>
+      <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-disenos">—</span></p>
+    </article>
+  </div>
+  <div data-retro="explorador-territorio" data-retro-titulo="6. Territorio y universo de empresas"></div>
+</section>
+
+<!-- ============ 7 REGIÓN ============ -->
+<section class="ox-sec" id="region" data-sec="region" hidden>
+  <h2>7. Colombia en América Latina</h2>
+  <p class="ox-aviso">Cada país mide la innovación con su propia encuesta, cobertura y periodo, así que estas cifras orientan pero no se comparan una a una. El observatorio prepara una comparación homogénea con la base LAIS del BID (10 países, 2007-2017), que calcula para todos el mismo modo DUI reducido.</p>
+  <div class="ox-tw"><table id="t-region" data-source="latam" data-row-key="pais">
+    <thead><tr><th data-field="pais">País</th><th data-field="encuesta">Encuesta</th><th data-field="periodo">Periodo</th><th data-field="indicador">Indicador</th><th data-field="valor">Valor (%)</th><th data-field="cobertura">Cobertura</th><th data-field="enlace">Fuente</th></tr></thead>
+    <tbody data-draw="tb-region"></tbody>
+  </table></div>
+  <p class="ox-concl" id="c-region"><span class="ox-etq">Conclusión</span>Con las cautelas del caso, en Chile y Uruguay innova entre una de cada diez y una de cada siete empresas. En las MiPymes de la EDIT la proporción es de una de cada cinco, pero la EDIT solo cubre empresas formales y establecidas, que innovan más que el promedio. Lo que distingue a Colombia no es cuánto innova sino cómo: la evidencia apunta a un predominio del modo DUI que la política aún no reconoce.</p>
+  <div data-retro="explorador-region" data-retro-titulo="7. Colombia en América Latina"></div>
+</section>
+
+<!-- ============ EXPLORAR ============ -->
+<section class="ox-sec" id="explorar" data-sec="explorar" hidden>
+  <h2>Buscar en los datos</h2>
+  <p class="ox-que">Escriba una palabra (por ejemplo «clientes», «patente», «SENA» o «capacitación») y elija un tema. El buscador usa también el sector, la intensidad y el tamaño de arriba. Muestra hasta 200 filas; la tabla completa se descarga desde Fuentes.</p>
+  <div class="ox-filtros" id="busqueda">
+    <label>Palabra clave <input class="ox-input" id="q-texto" type="search" placeholder="Buscar indicador" aria-label="Buscar indicador"></label>
+    <label>Tema <select class="dash-select" id="q-sec" data-draw="sel-sec" data-source="dicc" aria-label="Tema"></select></label>
+    <p class="ox-grupo"><span data-draw="n-busqueda" data-source="ind">—</span></p>
+  </div>
+  <p class="ox-que" data-draw="desc-sec" data-source="dicc">—</p>
+  <div class="ox-tw"><table id="t-buscar" data-source="ind" data-row-key="encuesta,nivel,tamano,seccion,indicador,grupo">
+    <thead><tr><th data-field="seccion">Tema</th><th data-field="indicador">Indicador</th><th data-field="grupo">Grupo</th><th data-field="valor">Valor</th><th data-field="unidad">Unidad</th><th data-field="base_n">Base (empresas)</th><th data-field="calidad">Calidad</th></tr></thead>
+    <tbody data-draw="tb-buscar"></tbody>
+  </table></div>
+  <div data-retro="explorador-explorar" data-retro-titulo="Buscar en los datos"></div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="ox-sec" id="metodo" data-sec="metodo" hidden>
+  <h2>Método y glosario</h2>
+  <details open><summary>Fuentes y cobertura</summary><p>EDIT X (manufactura, 2019-2020, catálogo 868 del DANE) y EDITS VIII (servicios y comercio, 2020-2021, catálogo 867), procesadas desde microdatos por el observatorio. Son censos de los directorios de las encuestas anuales, sin factores de expansión. El tamaño se asigna por ingresos según el Decreto 957 de 2019. El contexto viene del Registro Estadístico de Empresas 2024 (DANE), el IDIC 2024 (DNP), el perfil de Colombia de la OMPI 2025 y los términos de referencia de cada instrumento.</p></details>
+  <details><summary>Cómo se definen los modos</summary><p>STI: al menos una práctica de investigación (I+D interna o externa, personal de I+D, cooperación con universidades o centros, patentes). DUI: prácticas en al menos dos de tres dimensiones (interna, con usuarios, externa), según Reher, Thomä y Bizer (2026). Mixto: ambos. Solo adquisición: compra de maquinaria, equipo o software sin las prácticas anteriores. Las intensidades son índices de 0 a 100.</p></details>
+  <details><summary>Calidad y confidencialidad</summary><p>Se ocultan las barras con menos de 30 empresas y se suprimen los valores con menos de 5. Cada gráfica dice su base. La calificación de instrumentos es del observatorio, con la evidencia y el enlace de cada fila en el archivo de datos.</p></details>
+  <details><summary>Cómo alimentar este explorador</summary><p>Cada bloque de datos es un archivo con columnas fijas que se puede reemplazar desde Fuentes. Cuando el DANE publique una nueva EDIT, se corre el script del observatorio y se sube el nuevo archivo de indicadores con las mismas columnas: todas las gráficas, conclusiones y el buscador se actualizan solos. Para calificar un instrumento nuevo basta con agregar una fila al archivo de calificación; para sumar un país, una fila al de América Latina.</p></details>
+  <details><summary>Glosario</summary><p><b>ACTI:</b> actividades de ciencia, tecnología e innovación. <b>I+D:</b> investigación y desarrollo experimental. <b>STI:</b> ciencia, tecnología e innovación (innovar investigando). <b>DUI:</b> hacer, usar e interactuar (innovar en la práctica). <b>IMIM:</b> Índice de Modos de Innovación MiPyme. <b>REE:</b> Registro Estadístico de Empresas. <b>IDIC:</b> Índice Departamental de Innovación para Colombia. <b>OCDE:</b> la taxonomía de intensidad tecnológica de Galindo-Rueda y Verger (2016).</p></details>
+  <details><summary>Cómo citar</summary><p>Observatorio Colombiano de Innovación en MiPymes (2026). Cómo innovan las MiPymes colombianas: explorador de datos y conclusiones. Universidad de la Costa, CREATIO. Datos bajo licencia CC BY 4.0.</p></details>
+  <div data-retro="explorador-metodo" data-retro-titulo="Método y glosario"></div>
+</section>
+
+<p class="ox-foot" id="pie">Datos del DANE, DNP, OMPI y entidades públicas, procesados por el Observatorio Colombiano de Innovación en MiPymes. Periodo de la EDIT: 2019 a 2021.</p>
+</div>
+</main>
+<footer data-ocim="pie"></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/ocim.js"></script>
+<script src="../assets/js/d3.min.js"></script>
+<script src="../assets/js/dash-shim.js"></script>
+<script src="ox.js"></script>
+<script src="ox2.js"></script>
+<script src="oxdui.js"></script>
+<script>window.addEventListener('hashchange',function(){var t=document.querySelector('[data-tab="'+location.hash.slice(1)+'"]');if(t&&t.getAttribute('aria-selected')!=='true'){t.click();}});</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+fuente,segmento,indicador,valor,unidad,nota,enlace
+EMICRON 2024 (DANE),Micronegocios,Micronegocios estimados,5297252,micronegocios,Total nacional; excluye ocho departamentos de la Orinoquía y Amazonía,https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Usaron teléfono celular,70.9,%,,https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Usaron internet,49.6,%,"100 menos el 50,4% que no lo usó",https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Aceptan transferencias o pagos por internet,38.9,%,,https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Tienen RUT,22.4,%,,https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,"Usaron computador, tableta o portátil",10.9,%,"100 menos el 89,1% que no los usó",https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Registrados en Cámara de Comercio,10.3,%,547.581 de 5.297.252 (cuadro 8),https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+EMICRON 2024 (DANE),Micronegocios,Llevan contabilidad formal,4.7,%,"Libro diario, balance o informes financieros",https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-2024.pdf
+Enterprise Surveys 2023 (Banco Mundial),Establecimientos formales con 5 o más empleados,Gastaron en I+D el último año,14.8,% de la muestra,"Conteo sin ponderar de la muestra (n=919), no es estimación poblacional",https://microdata.worldbank.org/catalog/6436
+Enterprise Surveys 2023 (Banco Mundial),Establecimientos formales con 5 o más empleados,Introdujeron un producto o servicio nuevo en 3 años,12.7,% de la muestra,"Conteo sin ponderar de la muestra (n=919), no es estimación poblacional",https://microdata.worldbank.org/catalog/6436
+Enterprise Surveys 2023 (Banco Mundial),Establecimientos formales con 5 o más empleados,Introdujeron un proceso nuevo o mejorado en 3 años,10.4,% de la muestra,"Conteo sin ponderar de la muestra (n=919), no es estimación poblacional",https://microdata.worldbank.org/catalog/6436
+Gran Encuesta Pyme (ANIF),Pymes,Emprendieron alguna acción de mejoramiento,65,%,"Promedio 2006-2019; pequeñas 67%, medianas 73%",https://www.larepublica.co/analisis/mauricio-santa-maria-2941063/gran-encuesta-pyme-anif-hallazgos-estructurales-2006-2019-2966503
+Gran Encuesta Pyme (ANIF),Pymes,Capacitaron a su personal,39,%,Promedio 2006-2019,https://www.larepublica.co/analisis/mauricio-santa-maria-2941063/gran-encuesta-pyme-anif-hallazgos-estructurales-2006-2019-2966503
+Gran Encuesta Pyme (ANIF),Pymes,Obtuvieron certificaciones de calidad,22,%,Promedio 2006-2019,https://www.larepublica.co/analisis/mauricio-santa-maria-2941063/gran-encuesta-pyme-anif-hallazgos-estructurales-2006-2019-2966503
+Gran Encuesta Pyme (ANIF),Pymes,Lanzaron nuevos productos o servicios,13,%,Promedio 2006-2019,https://www.larepublica.co/analisis/mauricio-santa-maria-2941063/gran-encuesta-pyme-anif-hallazgos-estructurales-2006-2019-2966503
+Encuesta TIC en Empresas 2024 (DANE),Manufactura (EAM),Tienen página web,77.3,%,"Todas las empresas de la EAM, sin desagregar por tamaño",https://www.dane.gov.co/files/operaciones/TICE/bol-TIC-Empresas-2024.pdf
+Encuesta TIC en Empresas 2024 (DANE),Manufactura (EAM),Vendieron por plataforma electrónica,31.1,%,"Todas las empresas de la EAM, sin desagregar por tamaño",https://www.dane.gov.co/files/operaciones/TICE/bol-TIC-Empresas-2024.pdf
+Encuesta TIC en Empresas 2024 (DANE),Comercio (EAC),Tienen página web,65.8,%,"Todas las empresas de la EAC, sin desagregar por tamaño",https://www.dane.gov.co/files/operaciones/TICE/bol-TIC-Empresas-2024.pdf
+Encuesta TIC en Empresas 2024 (DANE),Comercio (EAC),Vendieron por plataforma electrónica,11.0,%,"Todas las empresas de la EAC, sin desagregar por tamaño",https://www.dane.gov.co/files/operaciones/TICE/bol-TIC-Empresas-2024.pdf

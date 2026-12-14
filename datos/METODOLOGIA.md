@@ -1,0 +1,98 @@
+# Metodología del Observatorio Colombiano de Innovación en MiPymes
+
+Versión 1.0 · 11 de diciembre de 2026 · Universidad de la Costa, CREATIO
+
+Este documento explica cómo se calculan los indicadores del tablero y del paquete de datos abiertos. Es la nota técnica que acompaña el depósito con DOI.
+
+## 1. Objeto
+
+El observatorio mide cómo innovan las micro, pequeñas y medianas empresas (MiPymes) colombianas, qué actividades de ciencia, tecnología e innovación (ACTI) realizan y qué resultados obtienen. Su marco es el Manual de Oslo (OCDE y Eurostat, 2018) y la distinción entre dos modos de innovación: STI (ciencia, tecnología e innovación, basado en conocimiento codificado) y DUI (hacer, usar e interactuar, basado en aprendizaje práctico). El fin es orientar la normativa y los instrumentos públicos hacia la forma en que realmente innovan las MiPymes.
+
+## 2. Fuentes
+
+| Encuesta | Sector | Periodo | Empresas | Catálogo DANE |
+| --- | --- | --- | --- | --- |
+| EDIT X | Industria manufacturera | 2019-2020 | 6.798 | [868](https://microdatos.dane.gov.co/index.php/catalog/868) |
+| EDITS VIII | Servicios y comercio | 2020-2021 | 8.812 | [867](https://microdatos.dane.gov.co/index.php/catalog/867) |
+
+Se usan los microdatos anonimizados que publica el DANE. A diciembre de 2026 son las ediciones más recientes publicadas.
+
+## 3. Cobertura y representatividad
+
+La EDIT es una operación censal sobre las empresas del directorio de la Encuesta Anual Manufacturera: empresas con 10 o más personas ocupadas o con producción por encima del umbral que fija esa encuesta ([metodología EDIT, DANE, abril de 2025](https://www.dane.gov.co/files/operaciones/EDIT/met-EDIT-abr2025.pdf)). La EDITS cubre los directorios de las encuestas anuales de servicios y de comercio. Ninguna de las dos tiene factores de expansión.
+
+Consecuencias:
+
+- Cada porcentaje es de empresas encuestadas, no una estimación para todas las empresas del país.
+- Las microempresas por ingresos de este observatorio son formales, registradas y relativamente grandes en ventas. No representan a los 5,3 millones de micronegocios que mide la EMICRON 2024.
+- Manufactura y servicios no cubren los mismos años, y 2020-2021 son años de pandemia.
+
+## 4. Tamaño de empresa
+
+El tamaño se define por ingresos, como manda el Decreto 957 de 2019. Se usan las ventas nacionales más las exportaciones del último año de cada encuesta (2020 en manufactura, 2021 en servicios y comercio; si falta, el año anterior), convertidas a UVT (35.607 pesos en 2020 y 36.308 en 2021).
+
+| Sector | Micro hasta (UVT) | Pequeña hasta (UVT) | Mediana hasta (UVT) |
+| --- | --- | --- | --- |
+| Manufactura | 23.563 | 204.995 | 1.736.565 |
+| Servicios | 32.988 | 131.951 | 483.034 |
+| Comercio (CIIU 45-47) | 44.769 | 431.196 | 2.160.692 |
+
+A electricidad, agua y residuos (CIIU 35-38) se aplican los rangos de manufactura, según el parágrafo 2 del decreto. Las ventas de la encuesta se usan como aproximación a los ingresos por actividades ordinarias. Como comparación, el paquete incluye el cruce con el tamaño por personal ocupado (`cruce_tamano.csv`): cerca del 65 % de las empresas queda en el mismo tamaño con los dos criterios.
+
+## 5. Modos de innovación (versión 2)
+
+### 5.1 Reglas
+
+- **STI:** cumple al menos uno de cuatro indicadores: I+D interna o externa (II1R1, II1R2), personal dedicado a I+D (IV4R6C3), cooperación con universidades, centros de desarrollo tecnológico o centros de investigación (V3R6C1, V3R7C1, V3R8C1), o patentes y modelos de utilidad (VI1R1, VI1R2, VI2R1, VI2R2). Sigue a Jensen, Johnson, Lorenz y Lundvall (2007).
+- **DUI:** tiene al menos una práctica en dos o más de tres dimensiones de aprendizaje: interno, con usuarios y externo (Alhusen et al., 2021; Reher, Thomä y Bizer, 2026). Usa 14 indicadores, detallados en el tablero.
+- **Mixto STI+DUI:** cumple las dos condiciones.
+- **Solo adquisición de tecnología:** no cumple ninguna, pero invirtió en maquinaria y equipo, TIC o edificaciones para innovar.
+- **Sin ACTI identificable:** no cumple ninguna de las anteriores.
+
+Exigir dos dimensiones evita contar como DUI a una empresa con dos prácticas de la misma fuente. La versión 2 reemplaza la regla anterior (dos de ocho prácticas DUI) y cambia de modo a cerca del 3 % de las MiPymes. Los umbrales son una decisión del observatorio y pueden ajustarse.
+
+### 5.2 Intensidad
+
+Además de la clasificación, cada empresa tiene un índice de intensidad de 0 a 100. El DUI es el promedio, entre las tres dimensiones, de la proporción de prácticas cumplidas. El STI es la proporción de siete señales STI, que suman a las cuatro principales las ideas de fuentes científicas, el personal con posgrado y el apoyo de MinCiencias (Alhusen y Bennat, 2020).
+
+### 5.3 Límite principal
+
+El capítulo V de la encuesta (fuentes de ideas y cooperación) solo lo responden las empresas que innovaron o hicieron ACTI, cerca del 32 % de las MiPymes. Para las demás, las dimensiones DUI con usuarios y externa no se observan, así que el DUI está subestimado.
+
+## 6. Otras clasificaciones
+
+- **Nivel tecnológico:** taxonomía de intensidad de I+D de la OCDE (Galindo-Rueda y Verger, 2016), con la CIIU Rev. 4. Cuando solo hay división se usa la clasificación a dos dígitos de la misma fuente. Salud y educación quedan sin clasificar.
+- **Madurez:** escalera tipo TRL construida con evidencia de la encuesta (no es una medición de TRL) y perfil del marco KTH Innovation Readiness Level (TRL, CRL, BRL, IPRL, TMRL, FRL) más manufactura (MRL) y preparación regulatoria (RRL). Cada dimensión es el promedio de indicadores binarios, de 0 a 100.
+- **Diseño y prototipado:** inversión en ingeniería, diseño y otro trabajo creativo (II1R8), cruzada con la I+D.
+
+## 7. Calidad y confidencialidad
+
+- Cada valor trae su base (`base_n`), el número de empresas sobre el que se calcula.
+- Con menos de 30 empresas el valor se marca como de baja confiabilidad, y el tablero lo oculta o lo marca con asterisco.
+- Con menos de 5 empresas el valor se suprime en el paquete abierto, para que no se pueda deducir la respuesta de una empresa.
+- Entre el 2,5 % (manufactura) y el 3,0 % (servicios) de las MiPymes comparten el mismo vector de inversión con otras empresas, por datos de grupo o por la anonimización del DANE. Se mantienen y se señalan en la tabla por actividad.
+- Los resultados son asociaciones, no efectos causales.
+
+## 8. Reproducibilidad
+
+El script `codigo/edit_indicadores.py` toma los archivos de microdatos del DANE y produce todos los indicadores:
+
+```
+python -I edit_indicadores.py <archivo_edit_x.csv> <archivo_edits_viii.sav> indicadores_edit.json
+```
+
+`codigo/modos_v2.py` documenta la regla de modos de la versión 2. Los microdatos no se redistribuyen: se descargan del catálogo del DANE.
+
+## 9. Cómo citar
+
+Universidad de la Costa, CREATIO (2026). *Observatorio Colombiano de Innovación en MiPymes: indicadores de actividades y resultados de CTeI (EDIT X y EDITS VIII)* [conjunto de datos], versión del 11 de diciembre de 2026. Licencia CC BY 4.0.
+
+## 10. Referencias
+
+- Alhusen, H. y Bennat, T. (2020). Combinatorial innovation modes in SMEs: mechanisms integrating STI processes into DUI mode learning and the role of regional innovation policy. *European Planning Studies*.
+- Alhusen, H. et al. (2021). A new measurement conception for the 'Doing-Using-Interacting' mode of innovation. *Research Policy*, 50(4).
+- DANE (2025). Metodología general de la Encuesta de Desarrollo e Innovación Tecnológica (EDIT).
+- Galindo-Rueda, F. y Verger, F. (2016). OECD Taxonomy of Economic Activities Based on R&D Intensity. OECD Science, Technology and Industry Working Papers 2016/04.
+- Jensen, M. B., Johnson, B., Lorenz, E. y Lundvall, B.-Å. (2007). Forms of knowledge and modes of innovation. *Research Policy*, 36(5), 680-693.
+- OCDE y Eurostat (2018). *Manual de Oslo 2018*. 4.ª edición.
+- Antes del depósito, verificar con Scopus los datos completos de Alhusen y Bennat (2020) y de Reher, Thomä y Bizer (2026) y completar Thomä y Bizer (2026), https://doi.org/10.1080/09654313.2026.2749583.

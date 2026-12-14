@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Observatorio Colombiano de Innovación en MiPymes: indicadores de actividades y resultados de CTeI (EDIT X y EDITS VIII)"
+message: "Si usa estos datos, cítelos así."
+type: dataset
+authors:
+  - name: "Universidad de la Costa, CREATIO"
+version: "2026-12-11"
+date-released: "2026-12-11"
+license: CC-BY-4.0
+keywords: [innovación, MiPymes, Colombia, DUI, STI, EDIT, Manual de Oslo]
+references:
+  - type: dataset
+    title: "Encuesta de Desarrollo e Innovación Tecnológica, EDIT X (2019-2020) y EDITS VIII (2020-2021)"
+    authors:
+      - name: "Departamento Administrativo Nacional de Estadística (DANE)"
