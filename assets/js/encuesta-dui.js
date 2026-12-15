@@ -283,8 +283,8 @@
     const s = c.seci;
     if (s.E != null && s.S != null && s.E < UMBRAL && s.S >= UMBRAL) L.push('<b>Documente lo que sabe su gente.</b> Su empresa comparte bien el conocimiento de persona a persona, pero lo convierte poco en guías o procedimientos. Así ese saber depende de pocas personas.');
     else if (!c.espiral) L.push('<b>Complete el ciclo del conocimiento.</b> Uno o más de los cuatro flujos (compartir, documentar, combinar, aplicar) está por debajo de 60. El conocimiento se pierde en ese punto.');
-    if (c.modo === 'DUI') L.push('<b>Sume una base científica.</b> Su empresa aprende en la práctica. La literatura muestra que el modo mixto, que añade I+D o cooperación con universidades, logra innovaciones más novedosas. Un primer paso puede ser un proyecto pequeño con una universidad o un centro de desarrollo tecnológico.');
-    if (c.modo === 'STI') L.push('<b>Aproveche más a sus clientes y a su equipo.</b> Su empresa tiene base científica, pero aprende poco en la práctica. Combinar los dos modos es lo que mejores resultados da.');
+    if (c.modo === 'DUI') L.push('<b>Sume una base científica.</b> Su empresa aprende en la práctica. La literatura asocia el modo mixto, que añade I+D o cooperación con universidades, con innovaciones de mayor novedad. Un primer paso puede ser un proyecto pequeño con una universidad o un centro de desarrollo tecnológico.');
+    if (c.modo === 'STI') L.push('<b>Aproveche más a sus clientes y a su equipo.</b> Su empresa tiene base científica, pero aprende poco en la práctica. La literatura asocia la combinación de ambos modos con mejores resultados.');
     if (c.modo === 'Aprendizaje bajo') L.push('<b>Empiece por lo cercano.</b> Las prácticas de aprendizaje más baratas son escuchar a los clientes y reunir al equipo para proponer mejoras.');
     return L;
   }
@@ -293,7 +293,7 @@
     const textoModo = {
       DUI: 'Su empresa aprende e innova sobre todo en la práctica: haciendo, usando e interactuando. Es el modo más común entre las MiPymes que innovan en Colombia.',
       STI: 'Su empresa innova apoyada en conocimiento científico (I+D, posgrados, universidades o propiedad intelectual), con poco aprendizaje práctico.',
-      Mixto: 'Su empresa combina el aprendizaje práctico con una base científica. Es el modo que mejores resultados de innovación muestra en la literatura.',
+      Mixto: 'Su empresa combina el aprendizaje práctico con una base científica. La literatura lo asocia con mejores resultados de innovación.',
       'Aprendizaje bajo': 'Su empresa todavía tiene pocas prácticas de aprendizaje activas y no tiene base científica para innovar.'
     }[c.modo];
     let ctx = '';
@@ -324,8 +324,8 @@
   function presentacion() {
     const hecha = leer(K_HECHA, null);
     raiz.innerHTML = '<div class="enc-intro">' +
-      '<h2>Qué buscamos medir</h2><p>Cómo aprende e innova su empresa en el día a día: haciendo, usando sus productos con los clientes e interactuando con proveedores, otras empresas y entidades de apoyo. También cómo circula el conocimiento entre las personas, qué base científica tiene su innovación y qué resultados ha logrado. La mayoría de las MiPymes innova así, sin laboratorio ni departamento de I+D, y las encuestas oficiales casi no lo registran.</p>' +
-      '<h2>Para qué</h2><ol><li><b>Para su empresa:</b> al terminar recibe gratis su perfil de aprendizaje e innovación, con recomendaciones y el contexto de su sector.</li><li><b>Para el país:</b> sus respuestas, sumadas a las de otras empresas, son evidencia para que las normas, los incentivos y las convocatorias de ciencia, tecnología e innovación reconozcan y apoyen la forma en que las MiPymes realmente innovan.</li></ol>' +
+      '<h2>Qué buscamos medir</h2><p>Cómo aprende e innova su empresa en el día a día: haciendo, usando sus productos con los clientes e interactuando con proveedores, otras empresas y entidades de apoyo. También cómo circula el conocimiento entre las personas, qué base científica tiene su innovación y qué resultados ha logrado. Según la EDIT, entre las MiPymes con actividades de innovación predomina este aprendizaje práctico, que las encuestas oficiales registran solo en parte.</p>' +
+      '<h2>Para qué</h2><ol><li><b>Para su empresa:</b> al terminar recibe gratis su perfil de aprendizaje e innovación, con recomendaciones y el contexto de su sector.</li><li><b>Para el país:</b> sus respuestas, sumadas a las de otras empresas, aportan evidencia para el diseño y la evaluación de normas, incentivos y convocatorias de ciencia, tecnología e innovación.</li></ol>' +
       '<div class="enc-datos"><div><b>Quién responde</b><span>El propietario, el gerente o alguien que conozca la operación completa.</span></div><div><b>Tiempo</b><span>Unos 17 minutos, en 9 partes. Puede pausar y seguir después en este navegador.</span></div><div><b>Sus datos</b><span>Ley 1581 de 2012. No publicamos respuestas individuales, solo resultados de grupos de al menos 5 empresas. <a href="../privacidad.html">Política de datos</a>.</span></div></div>' +
       '<div class="enc-nav"><span></span>' + (hecha ? '<button type="button" class="btn btn-sec btn-peq" data-ver>Ver mi último informe</button>' : '') + '<button type="button" class="btn btn-pri" data-empezar>' + (est.paso > 0 || Object.keys(est.r).length ? 'Continuar la encuesta' : 'Empezar la encuesta') + '</button></div>' +
       '<details class="enc-base"><summary>Base científica de la encuesta</summary><p>Las dimensiones DUI siguen la propuesta de medición de Alhusen et al. (2021, <i>Research Policy</i>) y la escala corta validada por Reher, Thomä y Bizer (2025) con 429 MiPymes. La clasificación en modos DUI, STI y mixto sigue a Jensen, Johnson, Lorenz y Lundvall (2007) y usa las mismas reglas que el observatorio aplica a la EDIT del DANE. Los flujos de conocimiento siguen el modelo SECI de Nonaka y Takeuchi (1995) y la escala de Lee y Choi (2003). Los resultados de innovación siguen el Manual de Oslo (OCDE y Eurostat, 2018).</p></details></div>';

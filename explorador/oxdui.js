@@ -76,7 +76,7 @@
     const NOM = { Micro: 'microempresas', 'Pequeña': 'pequeñas', Mediana: 'medianas' };
     let txt = 'El modo DUI está en todos los tamaños: va de ' + pct(lo.d) + ' en las ' + NOM[lo.t] + ' a ' + pct(hi.d) + ' en las ' + NOM[hi.t] + '. ';
     txt += hi.t === 'Micro' ? 'Aquí las más pequeñas son las más DUI. ' : hi.t === 'Mediana' ? 'Crece con el tamaño porque una empresa más grande tiene más áreas, clientes y proveedores de los que aprender, pero la micro también aprende en la práctica. ' : 'El punto más alto está en las pequeñas. ';
-    if (g && g.d != null && g.m != null) txt += 'En las grandes el DUI puro es ' + pct(g.d) + ' y el mixto ' + pct(g.m) + ': al crecer, la empresa no abandona el DUI, le suma investigación.';
+    if (g && g.d != null && g.m != null) txt += 'En las grandes el DUI puro es ' + pct(g.d) + ' y el mixto ' + pct(g.m) + ': en las grandes, el aprendizaje práctico tiende a combinarse con investigación.';
     el.textContent = txt;
   });
 
@@ -115,7 +115,7 @@
     const t = r.slice(0, 3), b = r[r.length - 1];
     const nom = (d) => d.label.replace(/ \((M|S)\)$/, '');
     const conDui = r.filter((d) => d.value >= 5).length;
-    el.textContent = 'Las actividades con más MiPymes DUI son ' + t.map((d) => nom(d) + ' (' + pct(d.value) + ')').join(', ') + '. En ' + conDui + ' de las ' + r.length + ' actividades al menos 5 de cada 100 MiPymes son DUI: es un modo extendido, no de un nicho. La menor proporción está en ' + nom(b) + ' (' + pct(b.value) + ')' + (b.mix != null && b.mix > 2 * b.value ? ', donde predomina el modo mixto (' + pct(b.mix) + '): ahí se innova investigando.' : '.');
+    el.textContent = 'Las actividades con más MiPymes DUI son ' + t.map((d) => nom(d) + ' (' + pct(d.value) + ')').join(', ') + '. En ' + conDui + ' de las ' + r.length + ' actividades al menos 5 de cada 100 MiPymes son DUI, lo que indica un modo extendido entre actividades. La menor proporción está en ' + nom(b) + ' (' + pct(b.value) + ')' + (b.mix != null && b.mix > 2 * b.value ? ', donde predomina el modo mixto (' + pct(b.mix) + ').' : '.');
   });
 
   // Inversión por modo
@@ -144,7 +144,7 @@
     const rows = OX.get('pol_inv_modo'); if (!rows || !rows.length) return sinDatos(el);
     const maq = OX.find(rows, 'DUI', INV[1][0]), apr = OX.find(rows, 'DUI', INV[2][0]), id = OX.find(rows, 'DUI', INV[0][0]);
     if (!maq || maq.n < OX.MIN_N) return sinDatos(el);
-    el.textContent = 'De cada 100 pesos que las empresas DUI invierten en ACTI, ' + f0(maq.value) + ' van a maquinaria, TIC y edificaciones, ' + f0(apr ? apr.value : 0) + ' a aprender a usarlas (diseño, capacitación, consultoría, organización y mercadeo) y menos de ' + f0(Math.max(1, Math.ceil(id ? id.value : 0))) + ' a I+D. La empresa DUI típica compra tecnología y la vuelve innovación con su propia gente: el aprendizaje es el valor agregado, pero casi no aparece en la contabilidad.';
+    el.textContent = 'De cada 100 pesos que las empresas DUI invierten en ACTI, ' + f0(maq.value) + ' van a maquinaria, TIC y edificaciones, ' + f0(apr ? apr.value : 0) + ' a aprender a usarlas (diseño, capacitación, consultoría, organización y mercadeo) y menos de ' + f0(Math.max(1, Math.ceil(id ? id.value : 0))) + ' a I+D. En las empresas DUI, la inversión se concentra en tecnología y en las actividades para incorporarla; el gasto en aprendizaje es difícil de registrar contablemente.';
   });
 
   // Resultados por modo
@@ -160,7 +160,7 @@
     const g = (m, x) => { const r = OX.find(rows, m, x); return okv(r) ? r.value : null; };
     const pd = g('DUI', 'Innovó en proceso'), prd = g('DUI', 'Innovó en producto'), prm = g('Mixto STI+DUI', 'Innovó en producto'), nd = g('DUI', 'Producto nuevo para el mercado'), nm = g('Mixto STI+DUI', 'Producto nuevo para el mercado');
     if (pd == null || prd == null) return sinDatos(el);
-    el.textContent = 'La empresa DUI innova sobre todo en procesos (' + pct(pd) + ') y en organización o mercadeo, y menos en productos (' + pct(prd) + (prm != null ? ', frente a ' + pct(prm) + ' de las mixtas' : '') + '). Casi nunca llega a un producto nuevo para el mercado (' + pct(nd) + (nm != null ? ' frente a ' + pct(nm) + ' en el mixto' : '') + '). La literatura explica por qué: sin un vínculo con conocimiento científico, el aprendizaje práctico mejora lo que existe pero rara vez lo reinventa.';
+    el.textContent = 'La empresa DUI innova sobre todo en procesos (' + pct(pd) + ') y en organización o mercadeo, y menos en productos (' + pct(prd) + (prm != null ? ', frente a ' + pct(prm) + ' de las mixtas' : '') + '). La proporción con productos nuevos para el mercado es baja (' + pct(nd) + (nm != null ? ' frente a ' + pct(nm) + ' en el mixto' : '') + '). La literatura asocia este patrón con la menor vinculación con conocimiento científico, que favorece las mejoras incrementales.';
   });
 
   // Prácticas DUI
@@ -174,7 +174,7 @@
     const rows = (OX.get('practicas') || []).filter((d) => /^DUI/.test(d.group) && okv(d)); if (!rows.length) return sinDatos(el);
     const t = rows.slice().sort((a, b) => b.value - a.value);
     const cli = OX.find(rows, 'Ideas de clientes'), cap = OX.find(rows, 'Capacitación o personal en cursos de 40 h o más');
-    el.textContent = 'La práctica más extendida es «' + t[0].label.toLowerCase() + '» (' + pct(t[0].value) + '), seguida de «' + t[1].label.toLowerCase() + '» (' + pct(t[1].value) + '). Los clientes inspiran ideas al ' + (cli ? pct(cli.value) : 's. d.') + ' y la capacitación de 40 horas o más llega al ' + (cap ? pct(cap.value) : 's. d.') + '. El frente interno es el más común; el que más falta es la cooperación formal con clientes y proveedores.';
+    el.textContent = 'La práctica más extendida es «' + t[0].label.toLowerCase() + '» (' + pct(t[0].value) + '), seguida de «' + t[1].label.toLowerCase() + '» (' + pct(t[1].value) + '). Los clientes inspiran ideas al ' + (cli ? pct(cli.value) : 's. d.') + ' y la capacitación de 40 horas o más llega al ' + (cap ? pct(cap.value) : 's. d.') + '. El frente interno es el más común; la cooperación formal con clientes y proveedores es el menos frecuente.';
   });
 
   // Registro en los filtros compartidos

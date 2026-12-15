@@ -11,7 +11,7 @@
     const e = OX.find(r, 'Estricta'), a = OX.find(r, 'Amplia'), no = OX.find(r, 'No innovadora'), po = OX.find(r, 'Potencial'), ci = OX.find(r, 'Con intención');
     if (!okv(a) || !okv(no)) return sinDatos(el);
     const inn = (e && e.value || 0) + a.value, prox = (po && po.value || 0) + (ci && ci.value || 0);
-    el.textContent = 'En ' + G() + ', ' + pct(inn) + ' innovó (casi todo en sentido amplio, es decir, algo nuevo para la propia empresa) y ' + pct(no.value) + ' no innovó. Hay un ' + pct(prox) + ' en la antesala (proyectos en curso o intención de innovar): es la población más fácil de mover con apoyo.';
+    el.textContent = 'En ' + G() + ', ' + pct(inn) + ' innovó (casi todo en sentido amplio, es decir, algo nuevo para la propia empresa) y ' + pct(no.value) + ' no innovó. Hay un ' + pct(prox) + ' con proyectos en curso o intención de innovar, un grupo cercano a la innovación.';
   });
 
   // Modo
@@ -22,7 +22,7 @@
     if (!okv(sin) || !act.length) return sinDatos(el);
     const t = act.sort((a, b) => b.value - a.value)[0]; const tot = act.reduce((s, d) => s + d.value, 0);
     const dui = (OX.find(r, 'DUI') || {}).value || 0, mix = (OX.find(r, 'Mixto STI+DUI') || {}).value || 0;
-    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI aprenden en la práctica.';
+    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI están en modos basados en la práctica (DUI o mixto).';
   });
 
   // 2. Actividades
@@ -31,7 +31,7 @@
     const r = OX.get('empresas_actividad'); if (!r || !r.length) return sinDatos(el);
     const t = top(r, 1)[0]; const id = OX.find(r, 'I+D interna'); const dui = top(r.filter((d) => d.group === 'DUI'), 1)[0];
     if (!t) return sinDatos(el);
-    el.textContent = 'La actividad más extendida es «' + t.label + '» (' + pct(t.value) + '). Entre las de aprendizaje práctico destaca «' + (dui ? dui.label : 's. d.') + '» (' + (dui ? pct(dui.value) : 's. d.') + '), mientras que la I+D interna llega al ' + (okv(id) ? pct(id.value) : 's. d.') + '. La innovación de estas empresas pasa más por comprar y adaptar tecnología que por investigar.';
+    el.textContent = 'La actividad más extendida es «' + t.label + '» (' + pct(t.value) + '). Entre las de aprendizaje práctico destaca «' + (dui ? dui.label : 's. d.') + '» (' + (dui ? pct(dui.value) : 's. d.') + '), mientras que la I+D interna llega al ' + (okv(id) ? pct(id.value) : 's. d.') + '. En este grupo, la adquisición y adaptación de tecnología es más frecuente que la investigación.';
   });
 
   // Ideas
@@ -40,7 +40,7 @@
     const r = OX.get('ideas'); if (!r || !r.length) return sinDatos(el);
     const t = top(r, 3); const u = OX.find(r, 'Universidades'); const cl = OX.find(r, 'Clientes');
     if (!t.length) return sinDatos(el);
-    el.textContent = 'Las tres fuentes de ideas más citadas son ' + t.map((d) => d.label.toLowerCase() + ' (' + pct(d.value) + ')').join(', ') + '. Los clientes inspiran al ' + (okv(cl) ? pct(cl.value) : 's. d.') + ' y las universidades al ' + (okv(u) ? pct(u.value) : 's. d.') + '. El conocimiento que mueve a estas empresas es práctico y cercano al mercado.';
+    el.textContent = 'Las tres fuentes de ideas más citadas son ' + t.map((d) => d.label.toLowerCase() + ' (' + pct(d.value) + ')').join(', ') + '. Los clientes inspiran al ' + (okv(cl) ? pct(cl.value) : 's. d.') + ' y las universidades al ' + (okv(u) ? pct(u.value) : 's. d.') + '. Predominan las fuentes internas y de mercado sobre las científicas.';
   });
 
   // Cooperación
@@ -49,7 +49,7 @@
     const r = OX.get('cooperacion'); if (!r || !r.length) return sinDatos(el);
     const t = top(r, 1)[0]; const sti = r.filter((d) => d.group === 'STI' && okv(d)).reduce((s, d) => Math.max(s, d.value), 0);
     if (!t) return sinDatos(el);
-    el.textContent = 'Cooperar es raro: el socio más frecuente, «' + t.label.toLowerCase() + '», aparece en solo el ' + pct(t.value) + ' de las empresas, y ningún actor del sistema científico pasa del ' + pct(sti) + '. Aquí está el puente que falta entre el modo DUI y el STI.';
+    el.textContent = 'La cooperación es poco frecuente: el socio más citado, «' + t.label.toLowerCase() + '», aparece en solo el ' + pct(t.value) + ' de las empresas, y ningún actor del sistema científico pasa del ' + pct(sti) + '. La baja cooperación con el sistema científico limita el vínculo entre los modos DUI y STI.';
   });
 
   // 3. Resultados
@@ -58,7 +58,7 @@
     const r = OX.get('resultados'); if (!r || !r.length) return sinDatos(el);
     const t = top(r, 1)[0]; const mk = r.filter((d) => /mercado/.test(d.label) && okv(d)).reduce((s, d) => s + d.value, 0);
     if (!t) return sinDatos(el);
-    el.textContent = 'El resultado más común es «' + t.label + '» (' + pct(t.value) + '). Los productos nuevos o mejorados para el mercado nacional o internacional suman apenas ' + pct(mk) + ' (pueden repetirse empresas). Se innova sobre todo hacia adentro: procesos, información y gestión.';
+    el.textContent = 'El resultado más común es «' + t.label + '» (' + pct(t.value) + '). Los productos nuevos o mejorados para el mercado nacional o internacional suman ' + pct(mk) + ' (pueden repetirse empresas). Predominan las innovaciones de procesos, información y gestión.';
   });
 
   // IMIM
@@ -81,7 +81,7 @@
     const rows = imimRows(); if (!rows) { el.textContent = '—'; return; }
     const m = rows.find((r) => r.tamano === 'MiPymes'), g = rows.find((r) => r.tamano === 'Grande'), mi = rows.find((r) => r.tamano === 'Micro');
     if (!m || !g) { el.textContent = 'No hay datos suficientes para este grupo.'; return; }
-    el.textContent = 'Las MiPymes marcan ' + f1(+m.imim) + ' de 100 frente a ' + f1(+g.imim) + ' de las grandes' + (mi ? ' y ' + f1(+mi.imim) + ' de las micro' : '') + '. En las MiPymes la intensidad DUI (' + f1(+m.intensidad_dui) + ') ' + (+m.intensidad_dui > +m.intensidad_sti ? 'supera' : 'no supera') + ' a la STI (' + f1(+m.intensidad_sti) + ') y el modo predominante es «' + m.modo_predominante + '»; las grandes pasan a «' + g.modo_predominante + '». Crecer en innovación, para una MiPyme, empieza por profundizar lo que ya hace en la práctica.';
+    el.textContent = 'Las MiPymes marcan ' + f1(+m.imim) + ' de 100 frente a ' + f1(+g.imim) + ' de las grandes' + (mi ? ' y ' + f1(+mi.imim) + ' de las micro' : '') + '. En las MiPymes la intensidad DUI (' + f1(+m.intensidad_dui) + ') ' + (+m.intensidad_dui > +m.intensidad_sti ? 'supera' : 'no supera') + ' a la STI (' + f1(+m.intensidad_sti) + ') y el modo predominante es «' + m.modo_predominante + '»; las grandes pasan a «' + g.modo_predominante + '».';
   });
 
   // 4. Obstáculos
@@ -90,7 +90,7 @@
     const r = OX.get('obstaculos'); if (!r || !r.length) return sinDatos(el);
     const t = top(r, 3); if (!t.length) return sinDatos(el);
     const inf = OX.find(r, 'Poca información sobre apoyo público');
-    el.textContent = 'Los frenos principales son ' + t.map((d) => d.label.toLowerCase() + ' (' + pct(d.value) + ')').join(', ') + '. El dinero y el mercado pesan más que la falta de capacidades. Además, ' + (okv(inf) ? pct(inf.value) : 's. d.') + ' dice tener poca información sobre el apoyo público.';
+    el.textContent = 'Los obstáculos más citados son ' + t.map((d) => d.label.toLowerCase() + ' (' + pct(d.value) + ')').join(', ') + '. Los obstáculos financieros y de mercado se citan más que los de capacidades. Además, ' + (okv(inf) ? pct(inf.value) : 's. d.') + ' dice tener poca información sobre el apoyo público.';
   });
 
   // 5. Alineación
@@ -117,7 +117,7 @@
     const a = r.find((d) => d.label === 'MiPymes con ACTI' && d.group === 'DUI'), b = r.find((d) => d.label === 'Reciben recursos públicos para ACTI' && d.group === 'DUI');
     const am = r.find((d) => d.label === 'MiPymes con ACTI' && d.group === 'Mixto STI+DUI'), bm = r.find((d) => d.label === 'Reciben recursos públicos para ACTI' && d.group === 'Mixto STI+DUI');
     if (!a || !b || a.value == null || b.value == null || (b.n != null && b.n < OX.MIN_N)) { el.textContent = 'Muy pocas empresas de este grupo reciben recursos públicos para sacar una conclusión.'; return; }
-    el.textContent = 'Las empresas DUI son el ' + pct(a.value) + ' de las que hacen ACTI, pero solo el ' + pct(b.value) + ' de las que reciben recursos públicos. Las mixtas pasan de ' + pct(am && am.value) + ' a ' + pct(bm && bm.value) + '. El apoyo premia a quien ya investiga y deja por fuera a la mayoría que innova en la práctica.';
+    el.textContent = 'Las empresas DUI son el ' + pct(a.value) + ' de las que hacen ACTI, pero solo el ' + pct(b.value) + ' de las que reciben recursos públicos. Las mixtas pasan de ' + pct(am && am.value) + ' a ' + pct(bm && bm.value) + '. La participación del modo mixto en el apoyo es superior a su peso, y la del DUI, inferior.';
   });
 
   // Convocatorias
@@ -135,7 +135,7 @@
     const hi = rows[0], lo = rows[rows.length - 1];
     const sti3 = rows.filter((r) => +r.requisitos_sti_0_3 >= 3), m3 = sti3.length ? d3.mean(sti3, (r) => +r.alineacion_dui_0_100) : null;
     const s0 = rows.filter((r) => +r.requisitos_sti_0_3 <= 1), m0 = s0.length ? d3.mean(s0, (r) => +r.alineacion_dui_0_100) : null;
-    el.textContent = 'El instrumento mejor alineado es «' + hi.instrumento + '» (' + hi.alineacion_dui_0_100 + ') y el menos, «' + lo.instrumento + '» (' + lo.alineacion_dui_0_100 + '). Los que exigen capacidades de investigación promedian ' + (m3 == null ? 's. d.' : f0(m3)) + ' de 100 en alineación, contra ' + (m0 == null ? 's. d.' : f0(m0)) + ' de los que casi no las exigen. Justo los primeros concentran los mayores recursos.';
+    el.textContent = 'El instrumento mejor alineado es «' + hi.instrumento + '» (' + hi.alineacion_dui_0_100 + ') y el menos, «' + lo.instrumento + '» (' + lo.alineacion_dui_0_100 + '). Los que exigen capacidades de investigación promedian ' + (m3 == null ? 's. d.' : f0(m3)) + ' de 100 en alineación, contra ' + (m0 == null ? 's. d.' : f0(m0)) + ' de los que casi no las exigen. Los primeros concentran los mayores recursos.';
   });
   dash.draw('tb-conv', (tb) => {
     tb.replaceChildren(); const d = dash.data('conv'); if (d.status !== 'ok') return;
@@ -174,7 +174,7 @@
   dash.draw('c-cobertura', (el) => {
     const r = univ('Cobertura de la EDIT'); if (!r) { el.textContent = '—'; return; }
     const g = (s) => { const x = r.find((y) => y.segmento === s); return x ? +x.valor : null; };
-    el.textContent = 'La EDIT llega al ' + f1(g('Grande')) + ' % de las grandes empresas y al ' + f1(g('Mediana')) + ' % de las medianas, pero solo al ' + f1(g('Pequeña')) + ' % de las pequeñas y a menos del 0,1 % de las micro. Las conclusiones sobre micro y pequeñas valen para las formales y establecidas; para el resto, el observatorio necesita una encuesta propia.';
+    el.textContent = 'La EDIT llega al ' + f1(g('Grande')) + ' % de las grandes empresas y al ' + f1(g('Mediana')) + ' % de las medianas, pero solo al ' + f1(g('Pequeña')) + ' % de las pequeñas y a menos del 0,1 % de las micro. Las conclusiones sobre micro y pequeñas se refieren a las formales y establecidas; para el resto se requieren otras fuentes, como una encuesta propia.';
   });
   dash.draw('ch-disenos', (el) => {
     if (!OX.ok(el, ['univ'])) return; el.replaceChildren();
@@ -188,7 +188,7 @@
     const ds = r.filter((x) => x.indicador === 'Diseños industriales en solicitudes').sort((a, b) => a.anio - b.anio); if (!ds.length) { el.textContent = 'Sin datos.'; return; }
     const res = r.find((x) => x.indicador === 'Solicitudes de patente en la oficina de Colombia' && x.segmento === 'Residentes'), tot = r.find((x) => x.indicador === 'Solicitudes de patente en la oficina de Colombia' && x.segmento === 'Total');
     const a = ds[0], b = ds[ds.length - 1];
-    el.textContent = 'Los diseños solicitados pasaron de ' + f0(+a.valor) + ' en ' + a.anio + ' a ' + f0(+b.valor) + ' en ' + b.anio + '. En patentes, en cambio, los residentes presentaron ' + (res ? f0(+res.valor) : 's. d.') + ' de ' + (tot ? f0(+tot.valor) : 's. d.') + ' solicitudes en ' + (tot ? tot.anio : '') + ': la propiedad industrial colombiana crece por el diseño, no por la invención patentada.';
+    el.textContent = 'Los diseños solicitados pasaron de ' + f0(+a.valor) + ' en ' + a.anio + ' a ' + f0(+b.valor) + ' en ' + b.anio + '. En patentes, en cambio, los residentes presentaron ' + (res ? f0(+res.valor) : 's. d.') + ' de ' + (tot ? f0(+tot.valor) : 's. d.') + ' solicitudes en ' + (tot ? tot.anio : '') + '. La participación de residentes es mayor en diseños que en patentes.';
   });
 
   // 7. Región

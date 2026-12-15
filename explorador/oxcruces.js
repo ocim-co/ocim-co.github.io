@@ -77,7 +77,7 @@
     concl(el, 'La mayor diferencia está en «' + best.r + '»: ' + pct(best.hi.v) + ' en ' + (NOMCOL[best.hi.c] || best.hi.c).toLowerCase() + ' frente a ' + pct(best.lo.v) + ' en ' + (NOMCOL[best.lo.c] || best.lo.c).toLowerCase() + ' (' + f1(best.gap) + ' puntos). En promedio, lo más frecuente es «' + top.n + '».');
   });
   const SUG = [
-    ['modo', 'resultado_por_modo', '¿Logran más las empresas mixtas?'], ['modo', 'pol_obst_modo', '¿A quién frena más la falta de dinero?'], ['modo', 'pol_apoyo_modo', '¿Qué apoyos usa cada modo?'],
+    ['modo', 'resultado_por_modo', '¿Logran más las empresas mixtas?'], ['modo', 'pol_obst_modo', '¿Qué modo cita más la falta de recursos?'], ['modo', 'pol_apoyo_modo', '¿Qué apoyos usa cada modo?'],
     ['tamano', 'ideas', '¿De dónde sacan ideas las micro y las medianas?'], ['nivel', 'modo', '¿Innovan distinto los sectores de alta tecnología?'], ['encuesta', 'obstaculos', '¿Manufactura o servicios: quién enfrenta más obstáculos?']];
   function montar() {
     if (!$('cx-dim')) return;
@@ -131,7 +131,7 @@
   });
   dash.draw('c-gii', (el) => {
     const g = dash.data('gii'); if (g.status !== 'ok') { el.textContent = '—'; return; } const c = g.data.find((r) => r.pais === 'Colombia');
-    concl(el, 'Colombia es 7.ª de 17 en la región y ' + c.gii_2026_posicion + '.ª del mundo. Está igual en insumos (' + c.insumos_posicion + '.º) que en productos (' + c.productos_posicion + '.º): no convierte mejor que sus vecinos sus capacidades en resultados. Brasil y México, en cambio, obtienen más productos de los que sus insumos harían esperar.');
+    concl(el, 'Colombia es 7.ª de 17 en la región y ' + c.gii_2026_posicion + '.ª del mundo. Está igual en insumos (' + c.insumos_posicion + '.º) que en productos (' + c.productos_posicion + '.º), lo que indica una relación equilibrada entre capacidades y resultados. Brasil y México obtienen mejores posiciones en productos que en insumos.');
   });
 
   dash.draw('ch-es', (el) => {
@@ -154,7 +154,7 @@
     const orden = pa.slice().sort((a, b) => b.v - a.v); const pos = c23 && c23.v != null ? orden.findIndex((r) => r === c23) + 1 : null;
     let t = 'En Colombia, el ' + (c23 && c23.v != null ? pct(c23.v) : 's. d.') + ' de las empresas ' + NOMIND[rg.ind] + ' (2023), frente al ' + (lac && lac.v != null ? pct(lac.v) : 's. d.') + ' del promedio regional' + (pos ? '; ocupa el lugar ' + pos + ' de ' + orden.length + ' observaciones' : '') + '.';
     if (c17 && c17.v != null) t += ' En 2017 la cifra era ' + pct(c17.v) + '.';
-    if (rg.ind === 'producto' || rg.ind === 'proceso') t += ' La caída de 2023 también aparece en México y Paraguay: puede deberse a un cambio de cuestionario y se debe confirmar con la próxima ronda.';
+    if (rg.ind === 'producto' || rg.ind === 'proceso') t += ' La caída de 2023 también aparece en México y Paraguay; puede deberse a un cambio de cuestionario y debe confirmarse con la próxima ronda.';
     concl(el, t);
   });
 
@@ -175,7 +175,7 @@
   });
   dash.draw('c-brecha', (el) => {
     const d = dash.data('es'); if (d.status !== 'ok') { el.textContent = '—'; return; } const c = d.data.find((r) => r.pais === 'Colombia' && r.anio === '2017');
-    concl(el, 'En Colombia la distancia entre grandes y pequeñas era de ' + f1(c.producto_grandes - c.producto_pequenas) + ' puntos en 2017, mayor que en el promedio regional. Las grandes colombianas innovaban muy por encima de la región y las pequeñas también superaban el promedio, pero con menos ventaja. Cerrar la brecha interna entre tamaños es el terreno de una política para MiPymes.');
+    concl(el, 'En Colombia la distancia entre grandes y pequeñas era de ' + f1(c.producto_grandes - c.producto_pequenas) + ' puntos en 2017, mayor que en el promedio regional. Las grandes colombianas se ubicaban muy por encima de la región y las pequeñas también superaban el promedio, con menor diferencia. La brecha entre tamaños es un indicador relevante para la política de MiPymes.');
   });
 
   dash.draw('ch-perfil', (el) => {
@@ -196,7 +196,7 @@
   });
   dash.draw('c-perfil', (el) => {
     const d = dash.data('es'); if (d.status !== 'ok') { el.textContent = '—'; return; }
-    concl(el, 'Las pequeñas empresas colombianas están conectadas (sitio web) al nivel de la región, pero quedan por debajo en innovación de producto, de proceso y en I+D. La digitalización básica no se está traduciendo en innovación: es una puerta abierta para programas de adopción y mejora.');
+    concl(el, 'Las pequeñas empresas colombianas tienen una presencia digital (sitio web) similar a la de la región y valores inferiores en innovación de producto, de proceso y en I+D (medición de 2023, que debe leerse con cautela). En estos datos, la digitalización básica no se acompaña de mayor innovación.');
   });
 
   function montarRegion() {
