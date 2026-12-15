@@ -4,7 +4,7 @@
    navegador del visitante y se envían la próxima vez que entre, cuando el endpoint ya exista. */
 window.OCIM_CONFIG = {
   // URL de la aplicación web de Google Apps Script (termina en /exec).
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbzDBk3H7KjN9A7Xm1mrBnmL89QGZLza1xDRlEH_1RS-aSFET1MGtxQXqFa0WYgUm8AgHg/exec',
 
   // Responsable del tratamiento de los datos personales (Ley 1581 de 2012).
   responsable: 'Corporación Universidad de la Costa (CUC)',
