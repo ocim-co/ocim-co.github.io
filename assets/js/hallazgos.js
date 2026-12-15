@@ -53,9 +53,9 @@
   function paises(el, ES) {
     const d = ES.filter((r) => !/promedio/.test(r.pais)).map((r) => ({ n: r.pais + (r.pais === 'Colombia' ? ' ' + r.anio : ''), v: +r.producto_pequenas, col: r.pais === 'Colombia' })).sort((a, b) => b.v - a.v);
     const lac = +ES.find((r) => /^América Latina/.test(r.pais)).producto_pequenas;
-    const W = 980, H = 250, b = 74, x = d3.scaleBand().domain(d.map((r) => r.n)).range([70, W - 10]).padding(.22), y = d3.scaleLinear().domain([0, 100]).range([H - b, 16]);
+    const W = 980, H = 250, b = 74, x = d3.scaleBand().domain(d.map((r) => r.n)).range([90, W - 10]).padding(.22), y = d3.scaleLinear().domain([0, 100]).range([H - b, 16]);
     const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', d.map((r) => r.n + ' ' + pct(r.v)).join('; '));
-    svg.append('line').attr('x1', 70).attr('x2', W - 10).attr('y1', y(lac)).attr('y2', y(lac)).attr('stroke', '#16263D').attr('stroke-dasharray', '4 4');
+    svg.append('line').attr('x1', 90).attr('x2', W - 10).attr('y1', y(lac)).attr('y2', y(lac)).attr('stroke', '#16263D').attr('stroke-dasharray', '4 4');
     svg.append('text').attr('x', W - 10).attr('y', y(lac) - 6).attr('text-anchor', 'end').attr('class', 'mh-ley').text('Promedio de América Latina y el Caribe: ' + pct(lac));
     const g = svg.selectAll('g.p').data(d).join('g').attr('class', 'p');
     g.append('rect').attr('x', (r) => x(r.n)).attr('width', x.bandwidth()).attr('rx', 4).attr('fill', (r) => r.col ? '#27AE60' : '#C9D3E1').attr('y', H - b).attr('height', 0)

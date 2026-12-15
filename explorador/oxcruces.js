@@ -136,7 +136,7 @@
     const all = filasES(); const lac = all.find((r) => /^América Latina/.test(r.p)); const mundo = all.find((r) => /^Todos/.test(r.p));
     const d = all.filter((r) => !/promedio/.test(r.p) && r.v != null).map((r) => ({ n: r.p + (r.p === 'Colombia' ? ' ' + r.a : ''), v: r.v, col: r.p === 'Colombia' })).sort((a, b) => b.v - a.v);
     if (!d.length) { el.textContent = 'Este indicador no está disponible para ese tamaño.'; return; }
-    const W = 900, H = 300, b = 80, x = d3.scaleBand().domain(d.map((r) => r.n)).range([70, W - 10]).padding(.2), y = d3.scaleLinear().domain([0, Math.max(100 * (rg.ind === 'producto' || rg.ind === 'proceso' || rg.ind === 'web' ? 1 : 0.6), d3.max(d, (r) => r.v) * 1.1)]).range([H - b, 14]);
+    const W = 900, H = 300, b = 80, x = d3.scaleBand().domain(d.map((r) => r.n)).range([90, W - 10]).padding(.2), y = d3.scaleLinear().domain([0, Math.max(100 * (rg.ind === 'producto' || rg.ind === 'proceso' || rg.ind === 'web' ? 1 : 0.6), d3.max(d, (r) => r.v) * 1.1)]).range([H - b, 14]);
     const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('width', '100%').attr('role', 'img').attr('aria-label', d.map((r) => r.n + ' ' + pct(r.v)).join('; '));
     y.ticks(5).forEach((t) => { svg.append('line').attr('x1', 36).attr('x2', W - 10).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', '#EEF0EB'); svg.append('text').attr('x', 30).attr('y', y(t) + 4).attr('text-anchor', 'end').attr('class', 'cx-fila').text(t); });
     svg.selectAll('rect.b').data(d).join('rect').attr('class', 'b').attr('x', (r) => x(r.n)).attr('width', x.bandwidth()).attr('rx', 4).attr('fill', (r) => (r.col ? COLOMBIA : '#B8C4D4')).attr('y', (r) => y(r.v)).attr('height', (r) => H - b - y(r.v)).append('title').text((r) => r.n + ': ' + pct(r.v));
@@ -172,7 +172,7 @@
   });
   dash.draw('c-brecha', (el) => {
     const d = dash.data('es'); if (d.status !== 'ok') { el.textContent = '—'; return; } const c = d.data.find((r) => r.pais === 'Colombia' && r.anio === '2017');
-    concl(el, 'En Colombia la distancia entre grandes y pequeñas era de ' + f1(c.producto_grandes - c.producto_pequenas) + ' puntos en 2017, mayor que en el promedio regional. Las grandes colombianas innovaban por encima de la región; las pequeñas, apenas en el promedio. Cerrar esa brecha es el terreno de una política para MiPymes.');
+    concl(el, 'En Colombia la distancia entre grandes y pequeñas era de ' + f1(c.producto_grandes - c.producto_pequenas) + ' puntos en 2017, mayor que en el promedio regional. Las grandes colombianas innovaban muy por encima de la región y las pequeñas también superaban el promedio, pero con menos ventaja. Cerrar la brecha interna entre tamaños es el terreno de una política para MiPymes.');
   });
 
   dash.draw('ch-perfil', (el) => {

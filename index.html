@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#16263D">
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261215d">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261215e">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -197,12 +197,12 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261215d"></script>
-<script src="assets/js/ocim.js?v=20261215d"></script>
-<script src="assets/js/iconos.js?v=20261215d"></script>
+<script src="assets/js/config.js?v=20261215e"></script>
+<script src="assets/js/ocim.js?v=20261215e"></script>
+<script src="assets/js/iconos.js?v=20261215e"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261215d"></script>
-<script src="assets/js/hallazgos.js?v=20261215d"></script>
+<script src="assets/js/inicio.js?v=20261215e"></script>
+<script src="assets/js/hallazgos.js?v=20261215e"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();
