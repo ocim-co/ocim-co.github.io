@@ -9,6 +9,8 @@
     idic: 'datos/idic_2024_departamentos.csv',
     univ: 'datos/universo_y_propiedad_industrial.csv',
     latam: 'datos/tasas_publicadas.csv',
+    es: 'datos/latam_enterprise_surveys.csv',
+    gii: 'datos/latam_gii_2026.csv',
     dicc: 'datos/diccionario_secciones.csv',
     sect: 'datos/sectores_mipyme.csv'
   };

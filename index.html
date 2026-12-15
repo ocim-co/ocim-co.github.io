@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#16263D">
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261215b">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261215d">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -26,18 +26,17 @@
       <p class="lead">La mayoría de las pequeñas empresas que innovan no lo hacen en un laboratorio: aprenden haciendo, usando e interactuando con sus clientes y proveedores. El observatorio mide esa forma de innovar para que la política de ciencia, tecnología e innovación la reconozca.</p>
       <div class="acciones">
         <a class="btn btn-pri" href="explorador/#inicio">Explorar los datos</a>
-        <a class="btn btn-sec" href="#hallazgos">Ver los hallazgos</a>
+        <a class="btn btn-sec" href="#hallazgos">Ver los diez hallazgos</a>
       </div>
     </div>
     <div class="heroe-lente" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <defs><clipPath id="cl-a"><circle cx="155" cy="200" r="118"/></clipPath></defs>
-        <circle cx="245" cy="200" r="118" fill="#27AE60" clip-path="url(#cl-a)"/>
-        <circle cx="155" cy="200" r="118" fill="none" stroke="#F28C28" stroke-width="30"/>
-        <circle cx="245" cy="200" r="118" fill="none" stroke="#2E86DE" stroke-width="30"/>
-      </svg>
+      <svg viewBox="0 0 420 300"><path d="M210 49.7A113 113 0 0 1 210 250.3A113 113 0 0 1 210 49.7Z" fill="#27AE60"/><circle cx="158" cy="150" r="130" fill="none" stroke="#F28C28" stroke-width="34"/><circle cx="262" cy="150" r="130" fill="none" stroke="#2E86DE" stroke-width="34"/></svg>
     </div>
   </div>
+</section>
+
+<section class="franja-aliados" aria-label="Instituciones">
+  <div class="contenedor"><span>Una iniciativa de</span><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener"><img src="assets/img/cuc.png" alt="Universidad de la Costa" class="fa-cuc"></a><img src="assets/img/creatio.png" alt="CREATIO, Centro de Innovación y Productividad" class="fa-creatio"></div>
 </section>
 
 <section class="cifras" aria-label="Cifras clave">
@@ -46,6 +45,18 @@
     <div class="cifra" style="--c:#7C8AA0"><b id="k-sinacti">77,5 %</b><span>no realizó ninguna actividad de ciencia, tecnología e innovación</span></div>
     <div class="cifra" style="--c:#F28C28"><b id="k-dui">73,3 %</b><span>de las que sí innovan aprende en la práctica (modo DUI o mixto)</span></div>
     <div class="cifra" style="--c:#2E86DE"><b id="k-publico">0,9 %</b><span>usó recursos públicos para sus actividades de innovación</span></div>
+  </div>
+</section>
+
+<!-- Hallazgos clave -->
+<section class="seccion alt" id="hallazgos">
+  <div class="contenedor">
+    <div class="seccion-cab">
+      <span class="kicker">Diez hallazgos</span>
+      <h2>Lo que hoy sabemos de cómo innovan las MiPymes</h2>
+      <p>Cada hallazgo trae su cifra, su gráfico y su conclusión. Díganos si está de acuerdo: su valoración nos ayuda a afinar los análisis.</p>
+    </div>
+    <div class="mh-grid" id="hallazgos-clave"></div>
   </div>
 </section>
 
@@ -66,10 +77,10 @@
 </section>
 
 <!-- Hallazgos con gráficos -->
-<section class="seccion alt" id="hallazgos">
+<section class="seccion" id="graficos">
   <div class="contenedor">
     <div class="seccion-cab">
-      <span class="kicker">Lo que muestran los datos</span>
+      <span class="kicker">En detalle</span>
       <h2>Las MiPymes innovan en la práctica, pero el apoyo va a quien investiga</h2>
       <p>Cifras calculadas por el observatorio con los microdatos de la EDIT X (manufactura, 2019-2020) y la EDITS VIII (servicios y comercio, 2020-2021) del DANE.</p>
     </div>
@@ -118,14 +129,15 @@
       <p>Filtre por sector, intensidad tecnológica y tamaño. Cada gráfico trae una conclusión automática y la base de empresas que la respalda.</p>
     </div>
     <div class="preguntas">
-      <a class="pregunta" href="explorador/#cuantas" style="--c:#16263D"><span class="num">1</span><b>¿Cuántas innovan?</b><span>Tipología del DANE y modos de innovación.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#como" style="--c:#2E86DE"><span class="num">2</span><b>¿Cómo innovan?</b><span>Actividades, fuentes de ideas y cooperación.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#dui" style="--c:#F28C28"><span class="num">★</span><b>Foco: modo DUI</b><span>Quiénes aprenden en la práctica y qué logran.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#logran" style="--c:#27AE60"><span class="num">3</span><b>¿Qué logran?</b><span>Resultados de innovación e índice IMIM.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#frena" style="--c:#7C8AA0"><span class="num">4</span><b>¿Qué las frena?</b><span>Obstáculos de dinero, mercado y capacidades.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#apoyo" style="--c:#2E86DE"><span class="num">5</span><b>¿Llega el apoyo?</b><span>Alineación de apoyos y convocatorias.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#territorio" style="--c:#27AE60"><span class="num">6</span><b>Territorio</b><span>IDIC departamental, cobertura y diseños.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#region" style="--c:#F28C28"><span class="num">7</span><b>América Latina</b><span>Colombia frente a la región.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#cuantas" style="--c:#16263D"><span class="ico-preg" data-icono="cuantas"></span><span class="num">1</span><b>¿Cuántas innovan?</b><span>Tipología del DANE y modos de innovación.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#como" style="--c:#2E86DE"><span class="ico-preg" data-icono="como"></span><span class="num">2</span><b>¿Cómo innovan?</b><span>Actividades, fuentes de ideas y cooperación.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#dui" style="--c:#F28C28"><span class="ico-preg" data-icono="dui"></span><span class="num">★</span><b>Foco: modo DUI</b><span>Quiénes aprenden en la práctica y qué logran.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#logran" style="--c:#27AE60"><span class="ico-preg" data-icono="logran"></span><span class="num">3</span><b>¿Qué logran?</b><span>Resultados de innovación e índice IMIM.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#frena" style="--c:#7C8AA0"><span class="ico-preg" data-icono="frena"></span><span class="num">4</span><b>¿Qué las frena?</b><span>Obstáculos de dinero, mercado y capacidades.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#apoyo" style="--c:#2E86DE"><span class="ico-preg" data-icono="apoyo"></span><span class="num">5</span><b>¿Llega el apoyo?</b><span>Alineación de apoyos y convocatorias.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#territorio" style="--c:#27AE60"><span class="ico-preg" data-icono="territorio"></span><span class="num">6</span><b>Territorio</b><span>IDIC departamental, cobertura y diseños.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#region" style="--c:#F28C28"><span class="ico-preg" data-icono="region"></span><span class="num">7</span><b>América Latina</b><span>Colombia frente a la región.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#cruces" style="--c:#16263D"><span class="ico-preg" data-icono="cruces"></span><span class="num">+</span><b>Cruces de datos</b><span>Combine modo, tamaño, sector e intensidad.</span><span class="ir">Abrir →</span></a>
     </div>
   </div>
 </section>
@@ -146,6 +158,8 @@
       <li><a href="datos/calificacion_convocatorias.csv" download>Calificación de convocatorias de CTeI <small>CSV</small></a></li>
       <li><a href="datos/idic_2024_departamentos.csv" download>IDIC 2024 por departamento (DNP) <small>CSV</small></a></li>
       <li><a href="datos/universo_y_propiedad_industrial.csv" download>Universo de empresas y propiedad industrial <small>CSV</small></a></li>
+      <li><a href="datos/latam_enterprise_surveys.csv" download>Innovación en empresas de América Latina (Banco Mundial) <small>CSV</small></a></li>
+      <li><a href="datos/latam_gii_2026.csv" download>Índice Global de Innovación 2026, América Latina <small>CSV</small></a></li>
       <li><a href="datos/diccionario_secciones.csv" download>Diccionario de temas <small>CSV</small></a></li>
       <li><a href="datos/METODOLOGIA.md">Nota metodológica <small>Texto</small></a></li>
     </ul>
@@ -164,6 +178,7 @@
       <p><b>Propósito.</b> Producir evidencia sobre cómo innovan las MiPymes colombianas (sus modos de innovación, sus actividades de ciencia, tecnología e innovación y sus resultados) para que las normas, la legislación y las convocatorias se orienten hacia la forma en que realmente innovamos.</p>
       <p><b>Qué hacemos.</b> Procesamos encuestas oficiales, construimos índices propios como el IMIM, calificamos los instrumentos públicos de CTeI y publicamos todo en abierto.</p>
       <p><b>Participe.</b> Al final de cada sección encontrará un espacio para dejar sus observaciones. Las leemos todas y las usamos para mejorar los análisis.</p>
+      <div class="tarjeta-contacto" id="contacto"></div>
     </div>
   </div>
   <div class="contenedor">
@@ -174,7 +189,7 @@
 <section class="seccion" style="padding-top:0">
   <div class="contenedor">
     <div class="franja-cta">
-      <div><h2>Empiece a explorar</h2><p>Siete preguntas, un foco en el modo DUI y un buscador con más de 54.000 indicadores.</p></div>
+      <div><h2>Empiece a explorar</h2><p>Siete preguntas, un foco en el modo DUI, cruces de datos, la comparación con América Latina y un buscador con más de 54.000 indicadores.</p></div>
       <a class="btn btn-pri" href="explorador/#inicio">Abrir el explorador</a>
     </div>
   </div>
@@ -182,9 +197,15 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261215b"></script>
-<script src="assets/js/ocim.js?v=20261215b"></script>
+<script src="assets/js/config.js?v=20261215d"></script>
+<script src="assets/js/ocim.js?v=20261215d"></script>
+<script src="assets/js/iconos.js?v=20261215d"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js"></script>
+<script src="assets/js/inicio.js?v=20261215d"></script>
+<script src="assets/js/hallazgos.js?v=20261215d"></script>
+<script>
+(function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
+el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();
+</script>
 </body>
 </html>

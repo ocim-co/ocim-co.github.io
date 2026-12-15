@@ -6,7 +6,9 @@
   const RAIZ = document.documentElement.getAttribute('data-raiz') || '';
   const K_REG = 'ocim.registro', K_COLA = 'ocim.cola', K_SES = 'ocim.sesion';
 
-  const LOGO = (pupila) => '<svg viewBox="0 0 100 100" role="img" aria-label="Logo del Observatorio Colombiano de Innovación en MiPymes"><circle cx="36" cy="50" r="28" fill="none" stroke="#F28C28" stroke-width="8"/><circle cx="64" cy="50" r="28" fill="none" stroke="#2E86DE" stroke-width="8"/><path d="M50 25.75 A28 28 0 0 1 50 74.25 A28 28 0 0 1 50 25.75Z" fill="#27AE60"/><circle cx="50" cy="50" r="6" fill="' + (pupila || '#FFFFFF') + '"/></svg>';
+  const LOGO = () => '<svg viewBox="0 0 420 300" role="img" aria-label="Logo del Observatorio Colombiano de Innovación en MiPymes"><path d="M210 49.7A113 113 0 0 1 210 250.3A113 113 0 0 1 210 49.7Z" fill="#27AE60"/><circle cx="158" cy="150" r="130" fill="none" stroke="#F28C28" stroke-width="34"/><circle cx="262" cy="150" r="130" fill="none" stroke="#2E86DE" stroke-width="34"/></svg>';
+  const ALIADOS = (blanco) => '<span class="aliados"><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener" title="Universidad de la Costa"><img src="' + RAIZ + 'assets/img/cuc' + (blanco ? '-blanco' : '') + '.png" alt="Universidad de la Costa" class="al-cuc"></a><span class="al-sep" aria-hidden="true"></span><img src="' + RAIZ + 'assets/img/creatio' + (blanco ? '-blanco' : '') + '.png" alt="CREATIO, Centro de Innovación y Productividad" class="al-creatio"></span>';
+  window.OCIM_ALIADOS = ALIADOS;
   window.OCIM_LOGO = LOGO;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const leer = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -15,7 +17,7 @@
   /* ---------------- Encabezado y pie ---------------- */
   function barra(activo) {
     const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['acerca', 'index.html#acerca', 'Acerca']];
-    return '<div class="contenedor"><a class="marca" href="' + RAIZ + 'index.html">' + LOGO('#F5F6F2') + '<span class="marca-n"><small>Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
+    return '<div class="contenedor"><a class="marca" href="' + RAIZ + 'index.html">' + LOGO() + '<span class="marca-n"><small>Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' + ALIADOS(false) +
       '<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button><nav class="menu" id="menu" aria-label="Principal">' +
       L.map(([id, href, t]) => '<a href="' + RAIZ + href + '"' + (id === activo ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
       '<a class="boton" href="' + RAIZ + 'explorador/#inicio">Explorar datos</a></nav></div>';
@@ -31,8 +33,8 @@
       [].concat(k.correos || []).map((x) => '<li><a href="mailto:' + esc(x) + '">' + esc(x) + '</a></li>').join('') + tel + '</ul></div>';
   }
   function pie() {
-    return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO('#16263D') + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
-      '<p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, para que la política de ciencia, tecnología e innovación reconozca su forma real de innovar.</p></div>' +
+    return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO() + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
+      '<div class="pie-aliados">' + ALIADOS(true) + '</div><p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, para que la política de ciencia, tecnología e innovación reconozca su forma real de innovar.</p></div>' +
       '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li></ul></div>' +
       '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
@@ -102,7 +104,7 @@
     const previo = leer(K_REG, {}) || {};
     const fondo = document.createElement('div'); fondo.className = 'reg-fondo';
     fondo.innerHTML = '<div class="reg-caja" role="dialog" aria-modal="true" aria-labelledby="reg-t">' +
-      '<div class="reg-cab">' + LOGO('#16263D') + '<div><h2 id="reg-t">' + (edicion ? 'Sus datos de registro' : 'Bienvenido al Observatorio') + '</h2><p>Observatorio Colombiano de Innovación en MiPymes · Universidad de la Costa · CREATIO</p></div></div>' +
+      '<div class="reg-cab">' + LOGO() + '<div><h2 id="reg-t">' + (edicion ? 'Sus datos de registro' : 'Bienvenido al Observatorio') + '</h2><p>Observatorio Colombiano de Innovación en MiPymes · Universidad de la Costa · CREATIO</p></div></div>' +
       '<div class="reg-cuerpo"><p>' + (edicion ? 'Puede corregir sus datos. Al guardarlos, enviaremos la actualización al observatorio.' : 'La consulta es gratuita. Para saber quién usa el observatorio y poder responder sus observaciones, le pedimos registrarse una sola vez en este navegador.') + '</p>' +
       '<form novalidate><div class="campos">' + CAMPOS.map(([id, lab, type, ac]) => '<div class="campo"><label for="r-' + id + '">' + lab + ' <span class="req" aria-hidden="true">*</span></label><input id="r-' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '" required maxlength="120" value="' + esc(previo[id] || '') + '" aria-describedby="e-' + id + '"><span class="error" id="e-' + id + '"></span></div>').join('') + '</div>' +
       '<div class="trampa" aria-hidden="true"><label>No llenar <input name="website" tabindex="-1" autocomplete="off"></label></div>' +
@@ -145,7 +147,7 @@
     const r = leer(K_REG, null);
     if (!r) { alertaSuave('No hay datos de registro guardados en este navegador.'); return; }
     const fondo = document.createElement('div'); fondo.className = 'reg-fondo';
-    fondo.innerHTML = '<div class="reg-caja" role="dialog" aria-modal="true" aria-labelledby="rv-t"><div class="reg-cab">' + LOGO('#16263D') + '<div><h2 id="rv-t">Revocar la autorización</h2><p>Ley 1581 de 2012, artículo 8, literal e</p></div></div><div class="reg-cuerpo"><p>Enviaremos al observatorio su solicitud de revocar la autorización y suprimir sus datos (' + esc(r.correo) + '). Se borrarán también de este navegador y ya no podrá consultar el observatorio sin registrarse de nuevo.</p><div class="reg-pie"><span></span><span style="display:flex;gap:10px"><button class="btn btn-sec btn-peq" data-no>Cancelar</button><button class="btn btn-osc btn-peq" data-si>Revocar y suprimir</button></span></div></div></div>';
+    fondo.innerHTML = '<div class="reg-caja" role="dialog" aria-modal="true" aria-labelledby="rv-t"><div class="reg-cab">' + LOGO() + '<div><h2 id="rv-t">Revocar la autorización</h2><p>Ley 1581 de 2012, artículo 8, literal e</p></div></div><div class="reg-cuerpo"><p>Enviaremos al observatorio su solicitud de revocar la autorización y suprimir sus datos (' + esc(r.correo) + '). Se borrarán también de este navegador y ya no podrá consultar el observatorio sin registrarse de nuevo.</p><div class="reg-pie"><span></span><span style="display:flex;gap:10px"><button class="btn btn-sec btn-peq" data-no>Cancelar</button><button class="btn btn-osc btn-peq" data-si>Revocar y suprimir</button></span></div></div></div>';
     document.body.appendChild(fondo);
     fondo.querySelector('[data-no]').onclick = () => fondo.remove();
     fondo.querySelector('[data-si]').onclick = () => {

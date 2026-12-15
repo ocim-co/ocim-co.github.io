@@ -11,7 +11,7 @@
 .ox .ex-cab .ox-num{color:var(--dui)}
 @media (max-width:640px){.ox .ex-cab{padding:32px 24px;margin:0 -24px}}
 
-.ox-tabs{position:sticky;top:68px;z-index:20;background:rgba(245,246,242,.94);backdrop-filter:blur(8px);margin:22px -24px 18px;padding:10px 24px;border-bottom:1px solid var(--linea);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.ox-tabs{position:sticky;top:78px;z-index:20;background:rgba(245,246,242,.94);backdrop-filter:blur(8px);margin:22px -24px 18px;padding:10px 24px;border-bottom:1px solid var(--linea);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .ox-tab{white-space:nowrap;font-weight:600;font-size:.9rem;border-radius:999px;padding:8px 14px;border:1.5px solid transparent;color:var(--texto-2)}
 .ox-tab:hover{background:#E8EBE4;color:var(--tinta)}
 .ox-tab[aria-selected="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
@@ -49,3 +49,38 @@
 .ox th{background:#F0F2ED;font-weight:700}
 .ox-foot{text-align:center}
 .ox .retro{margin-top:28px}
+
+/* ---- Pestañas con íconos ---- */
+.ox-tab{display:inline-flex;align-items:center;gap:7px}
+.ox-tab .ico{width:18px;height:18px}
+.ox-tab[data-tab="cruces"]{color:var(--tinta)}
+/* ---- Hub de preguntas ---- */
+.ox-hub-t{margin-top:6px}
+.ox-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:14px 0 30px}
+.ox-hub-c{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px 18px 16px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ox-hub-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ox-hub-c:hover{transform:translateY(-3px);box-shadow:var(--sombra);color:var(--tinta)}
+.ox-hub-i{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.ox-hub-i .ico{width:28px;height:28px}
+.ox-hub-n{position:absolute;right:16px;top:12px;font-weight:900;font-size:1.6rem;color:color-mix(in srgb,var(--c) 30%,#fff)}
+.ox-hub-c b{font-size:1.1rem;margin-top:4px}
+.ox-hub-d{font-size:.9rem;color:var(--texto-2)}
+.ox-hub-ir{margin-top:auto;padding-top:6px;font-weight:700;font-size:.88rem;color:var(--sti-t)}
+/* ---- Cruces y región ---- */
+.ox-ancho{grid-column:1/-1}
+.ox-filtros-in{box-shadow:none;background:#F5F6F2;border:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px}
+.ox-filtros-in label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.cx-col{font-size:13px;font-weight:800;font-family:inherit}
+.cx-fila{font-size:12.5px;fill:#3A4458;font-family:inherit}
+.cx-val{font-size:12.5px;font-weight:700;fill:#16263D;font-family:inherit}
+.ox-chart{overflow-x:auto}
+.ox-sub-t{font-size:1.2rem;margin:26px 0 10px}
+.ox-sugeridos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ox-sug{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;color:var(--tinta);cursor:pointer}
+.ox-sug:hover{border-color:var(--tinta);box-shadow:var(--sombra)}
+.ox-sug .ico{color:var(--sti)}
+#rg-kpis .ox-kpi{display:flex;flex-direction:column;gap:6px;border-top-color:var(--mix)}
+#rg-kpis .ox-kpi b{font-family:inherit;font-weight:900;font-size:2rem}
+.ox-fuente{font-size:.82rem;color:var(--texto-2)}
+.ox-tab>span[data-icono]{display:inline-flex;flex:none}
+.ox-tab .ico{width:18px;height:18px;min-width:18px}

@@ -7,7 +7,7 @@
 <meta name="description" content="Explore cómo innovan las MiPymes colombianas: modos STI, DUI y mixto, actividades de CTeI, resultados, obstáculos y apoyo público, con datos de la EDIT del DANE.">
 <link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/ocim.css?v=20261215b">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261215d">
 <style>
 .ox{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px;margin:0 auto}
 .ox h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
@@ -71,7 +71,7 @@
 .ox-foot{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 @media print{.ox-sec[hidden]{display:block!important;break-before:page}.ox-tabs,.ox-filtros{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/css/explorador.css">
+<link rel="stylesheet" href="../assets/css/explorador.css?v=20261215d">
 </head>
 <body>
 <header data-ocim="barra" data-activo="explorador"></header>
@@ -85,17 +85,18 @@
 </header>
 
 <nav class="ox-tabs" role="tablist" aria-label="Secciones del explorador">
-  <button class="ox-tab" role="tab" data-tab="inicio" aria-selected="true">Empiece aquí</button>
-  <button class="ox-tab" role="tab" data-tab="cuantas" aria-selected="false">1. ¿Cuántas innovan?</button>
-  <button class="ox-tab" role="tab" data-tab="como" aria-selected="false">2. ¿Cómo innovan?</button>
-  <button class="ox-tab" role="tab" data-tab="dui" aria-selected="false">Foco: modo DUI</button>
-  <button class="ox-tab" role="tab" data-tab="logran" aria-selected="false">3. ¿Qué logran?</button>
-  <button class="ox-tab" role="tab" data-tab="frena" aria-selected="false">4. ¿Qué las frena?</button>
-  <button class="ox-tab" role="tab" data-tab="apoyo" aria-selected="false">5. ¿Llega el apoyo público?</button>
-  <button class="ox-tab" role="tab" data-tab="territorio" aria-selected="false">6. Territorio y universo</button>
-  <button class="ox-tab" role="tab" data-tab="region" aria-selected="false">7. América Latina</button>
-  <button class="ox-tab" role="tab" data-tab="explorar" aria-selected="false">Buscar datos</button>
-  <button class="ox-tab" role="tab" data-tab="metodo" aria-selected="false">Método y glosario</button>
+  <button class="ox-tab" role="tab" data-tab="inicio" aria-selected="true"><span data-icono="inicio"></span>Empiece aquí</button>
+  <button class="ox-tab" role="tab" data-tab="cuantas" aria-selected="false"><span data-icono="cuantas"></span>¿Cuántas innovan?</button>
+  <button class="ox-tab" role="tab" data-tab="como" aria-selected="false"><span data-icono="como"></span>¿Cómo innovan?</button>
+  <button class="ox-tab" role="tab" data-tab="dui" aria-selected="false"><span data-icono="dui"></span>Foco: modo DUI</button>
+  <button class="ox-tab" role="tab" data-tab="logran" aria-selected="false"><span data-icono="logran"></span>¿Qué logran?</button>
+  <button class="ox-tab" role="tab" data-tab="frena" aria-selected="false"><span data-icono="frena"></span>¿Qué las frena?</button>
+  <button class="ox-tab" role="tab" data-tab="apoyo" aria-selected="false"><span data-icono="apoyo"></span>¿Llega el apoyo?</button>
+  <button class="ox-tab" role="tab" data-tab="territorio" aria-selected="false"><span data-icono="territorio"></span>Territorio</button>
+  <button class="ox-tab" role="tab" data-tab="region" aria-selected="false"><span data-icono="region"></span>América Latina</button>
+  <button class="ox-tab" role="tab" data-tab="cruces" aria-selected="false"><span data-icono="cruces"></span>Cruces de datos</button>
+  <button class="ox-tab" role="tab" data-tab="explorar" aria-selected="false"><span data-icono="buscar"></span>Buscar datos</button>
+  <button class="ox-tab" role="tab" data-tab="metodo" aria-selected="false"><span data-icono="metodo"></span>Método</button>
 </nav>
 
 <div class="ox-filtros" id="filtros" hidden>
@@ -131,6 +132,19 @@
 
 <!-- ============ INICIO ============ -->
 <section class="ox-sec" id="inicio" data-sec="inicio">
+  <h2 class="ox-hub-t">¿Qué quiere saber?</h2>
+  <p class="ox-que">Elija una pregunta. Cada una abre gráficos con su conclusión y la base de empresas que la respalda.</p>
+  <div class="ox-hub">
+    <a class="ox-hub-c" href="#cuantas" data-ir="cuantas" style="--c:#16263D"><span class="ox-hub-i" data-icono="cuantas"></span><span class="ox-hub-n">1</span><b>¿Cuántas innovan?</b><span class="ox-hub-d">Tipología del DANE y modos de innovación por tamaño y sector.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#como" data-ir="como" style="--c:#2E86DE"><span class="ox-hub-i" data-icono="como"></span><span class="ox-hub-n">2</span><b>¿Cómo innovan?</b><span class="ox-hub-d">Actividades, fuentes de ideas y cooperación.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#dui" data-ir="dui" style="--c:#F28C28"><span class="ox-hub-i" data-icono="dui"></span><span class="ox-hub-n">★</span><b>Foco: modo DUI</b><span class="ox-hub-d">Quiénes aprenden en la práctica y qué logran.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#logran" data-ir="logran" style="--c:#27AE60"><span class="ox-hub-i" data-icono="logran"></span><span class="ox-hub-n">3</span><b>¿Qué logran?</b><span class="ox-hub-d">Resultados de innovación e índice IMIM.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#frena" data-ir="frena" style="--c:#7C8AA0"><span class="ox-hub-i" data-icono="frena"></span><span class="ox-hub-n">4</span><b>¿Qué las frena?</b><span class="ox-hub-d">Obstáculos de dinero, mercado y capacidades.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#apoyo" data-ir="apoyo" style="--c:#2E86DE"><span class="ox-hub-i" data-icono="apoyo"></span><span class="ox-hub-n">5</span><b>¿Llega el apoyo público?</b><span class="ox-hub-d">A quién llegan los recursos y qué tan alineadas están las convocatorias.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#territorio" data-ir="territorio" style="--c:#27AE60"><span class="ox-hub-i" data-icono="territorio"></span><span class="ox-hub-n">6</span><b>Territorio y universo</b><span class="ox-hub-d">IDIC departamental, cobertura de la EDIT y propiedad industrial.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#region" data-ir="region" style="--c:#F28C28"><span class="ox-hub-i" data-icono="region"></span><span class="ox-hub-n">7</span><b>Colombia en América Latina</b><span class="ox-hub-d">Ranking regional, innovación por país y brechas por tamaño.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+    <a class="ox-hub-c" href="#cruces" data-ir="cruces" style="--c:#16263D"><span class="ox-hub-i" data-icono="cruces"></span><span class="ox-hub-n">+</span><b>Cruces de datos</b><span class="ox-hub-d">Combine modo, tamaño, intensidad tecnológica y sector en un mapa de calor.</span><span class="ox-hub-ir">Ver respuesta →</span></a>
+  </div>
   <div class="ox-kpis">
     <div class="ox-kpi" id="kpi-empresas"><b data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=resumen&amp;indicador=Empresas" data-fmt="int">—</b><span>MiPymes analizadas en la EDIT</span></div>
     <div class="ox-kpi" id="kpi-sinacti"><b data-draw="dato" data-source="ind" data-field="valor" data-where="encuesta=Total&amp;nivel=Todos&amp;tamano=MiPymes&amp;seccion=modo&amp;indicador=Sin ACTI identificable" data-fmt="pct">—</b><span>sin ninguna actividad de CTeI</span></div>
@@ -397,13 +411,90 @@
 <!-- ============ 7 REGIÓN ============ -->
 <section class="ox-sec" id="region" data-sec="region" hidden>
   <h2>7. Colombia en América Latina</h2>
-  <p class="ox-aviso">Cada país mide la innovación con su propia encuesta, cobertura y periodo, así que estas cifras orientan pero no se comparan una a una. El observatorio prepara una comparación homogénea con la base LAIS del BID (10 países, 2007-2017), que calcula para todos el mismo modo DUI reducido.</p>
+  <p class="ox-que">Comparamos a Colombia con la región con dos fuentes que miden a todos los países con el mismo método: el Índice Global de Innovación 2026 de la OMPI (17 economías latinoamericanas) y las Encuestas de Empresas del Banco Mundial, que preguntan lo mismo a empresas formales de 5 o más empleados en cada país.</p>
+  <div class="ox-kpis" id="rg-kpis" data-draw="rg-kpis" data-source="gii"></div>
+
+  <div class="ox-grid">
+    <article class="ox-card ox-ancho" id="g-gii">
+      <h3>¿Dónde está Colombia en el Índice Global de Innovación 2026?</h3>
+      <p class="ox-que">Posición mundial de cada economía latinoamericana entre 139 (menor es mejor). Las marcas muestran la posición en insumos (instituciones, capital humano, infraestructura, mercados, empresas) y en productos (conocimiento, tecnología y creatividad).</p>
+      <div class="ox-chart" data-draw="ch-gii" data-source="gii"></div>
+      <p class="ox-concl" data-draw="c-gii" data-source="gii">—</p>
+    </article>
+
+    <article class="ox-card ox-ancho" id="g-es">
+      <h3>Innovación en las empresas, país por país</h3>
+      <p class="ox-que">Elija el indicador y el tamaño de empresa. Última encuesta de cada país; Colombia aparece con 2017 y 2023. La línea punteada es el promedio de América Latina y el Caribe.</p>
+      <div class="ox-filtros ox-filtros-in">
+        <label>Indicador <select class="dash-select" id="rg-ind">
+          <option value="producto">Introdujo un producto o servicio nuevo</option>
+          <option value="proceso">Introdujo una innovación de proceso</option>
+          <option value="producto_nuevo_mercado">Su producto nuevo es nuevo para el mercado</option>
+          <option value="id">Invierte en I+D (medianas y grandes)</option>
+          <option value="certificacion">Tiene certificación de calidad internacional</option>
+          <option value="web">Tiene sitio web propio</option>
+        </select></label>
+        <label>Tamaño <select class="dash-select" id="rg-tam">
+          <option value="pequenas">Pequeñas (5 a 19 empleados)</option>
+          <option value="medianas">Medianas (20 a 99)</option>
+          <option value="grandes">Grandes (100 o más)</option>
+          <option value="total">Todas</option>
+        </select></label>
+      </div>
+      <div class="ox-chart" data-draw="ch-es" data-source="es"></div>
+      <p class="ox-concl" data-draw="c-es" data-source="es">—</p>
+    </article>
+
+    <article class="ox-card" id="g-brecha">
+      <h3>La brecha por tamaño: Colombia frente a la región</h3>
+      <p class="ox-que">Porcentaje de empresas que introdujo un producto nuevo, por tamaño. Colombia en 2017 (misma metodología que la mayoría de países) y promedio regional.</p>
+      <div class="ox-chart" data-draw="ch-brecha" data-source="es"></div>
+      <p class="ox-concl" data-draw="c-brecha" data-source="es">—</p>
+    </article>
+
+    <article class="ox-card" id="g-perfil">
+      <h3>Perfil de Colombia frente al promedio regional</h3>
+      <p class="ox-que">Pequeñas empresas (medianas para I+D). Barras: Colombia 2023; marca negra: promedio de América Latina y el Caribe.</p>
+      <div class="ox-chart" data-draw="ch-perfil" data-source="es"></div>
+      <p class="ox-concl" data-draw="c-perfil" data-source="es">—</p>
+    </article>
+  </div>
+
+  <h3 class="ox-sub-t">Encuestas nacionales de innovación</h3>
+  <p class="ox-aviso">Cada país mide la innovación con su propia encuesta, cobertura y periodo, así que estas cifras orientan pero no se comparan una a una. El observatorio prepara una comparación de modos STI y DUI con la base LAIS del BID (10 países, 2007-2017).</p>
   <div class="ox-tw"><table id="t-region" data-source="latam" data-row-key="pais">
     <thead><tr><th data-field="pais">País</th><th data-field="encuesta">Encuesta</th><th data-field="periodo">Periodo</th><th data-field="indicador">Indicador</th><th data-field="valor">Valor (%)</th><th data-field="cobertura">Cobertura</th><th data-field="enlace">Fuente</th></tr></thead>
     <tbody data-draw="tb-region"></tbody>
   </table></div>
-  <p class="ox-concl" id="c-region"><span class="ox-etq">Conclusión</span>Con las cautelas del caso, en Chile y Uruguay innova entre una de cada diez y una de cada siete empresas. En las MiPymes de la EDIT la proporción es de una de cada cinco, pero la EDIT solo cubre empresas formales y establecidas, que innovan más que el promedio. Lo que distingue a Colombia no es cuánto innova sino cómo: la evidencia apunta a un predominio del modo DUI que la política aún no reconoce.</p>
+  <p class="ox-concl" id="c-region"><span class="ox-etq">Conclusión general</span>Colombia está a mitad de tabla en la región: séptima en el Índice Global de Innovación y con resultados de innovación que no compensan sus insumos. En las pequeñas empresas, el país estaba por encima del promedio regional en 2017, pero la medición de 2023 lo ubica entre los últimos. Lo que distingue a Colombia no es solo cuánto innova sino cómo: el predominio del modo DUI que muestra la EDIT pide políticas que reconozcan esa forma de innovar.</p>
+  <p class="ox-fuente">Fuentes: OMPI, Índice Global de Innovación 2026 (ranking regional de América Latina). Banco Mundial, Enterprise Surveys, tema Innovación y tecnología (consulta de diciembre de 2026). Datos descargables en la portada.</p>
   <div data-retro="explorador-region" data-retro-titulo="7. Colombia en América Latina"></div>
+</section>
+
+<!-- ============ CRUCES ============ -->
+<section class="ox-sec" id="cruces" data-sec="cruces" hidden>
+  <h2>Cruces de datos</h2>
+  <p class="ox-que">Arme su propio cruce: elija qué comparar (columnas) y el tema (filas). Cada celda es el porcentaje de empresas de esa columna; cuanto más oscura, más alto. Las celdas con menos de 30 empresas se ocultan.</p>
+  <div class="ox-filtros ox-filtros-in">
+    <label>Comparar por <select class="dash-select" id="cx-dim">
+      <option value="modo">Modo de innovación (STI, DUI, mixto)</option>
+      <option value="tamano">Tamaño de la empresa</option>
+      <option value="nivel">Intensidad tecnológica (OCDE)</option>
+      <option value="encuesta">Sector: manufactura frente a servicios y comercio</option>
+    </select></label>
+    <label>Tema <select class="dash-select" id="cx-tema"></select></label>
+    <label id="cx-tam-l">Tamaño <select class="dash-select" id="cx-tam">
+      <option value="MiPymes">Todas las MiPymes</option><option value="Micro">Micro</option><option value="Pequeña">Pequeña</option><option value="Mediana">Mediana</option><option value="Grande">Grande</option>
+    </select></label>
+  </div>
+  <article class="ox-card ox-ancho">
+    <h3 data-draw="cx-titulo" data-source="ind">—</h3>
+    <div class="ox-chart" data-draw="cx-mapa" data-source="ind"></div>
+    <p class="ox-concl" data-draw="cx-concl" data-source="ind">—</p>
+  </article>
+  <h3 class="ox-sub-t">Cruces sugeridos</h3>
+  <div class="ox-sugeridos" id="cx-sug"></div>
+  <div data-retro="explorador-cruces" data-retro-titulo="Cruces de datos"></div>
 </section>
 
 <!-- ============ EXPLORAR ============ -->
@@ -439,13 +530,15 @@
 </div>
 </main>
 <footer data-ocim="pie"></footer>
-<script src="../assets/js/config.js?v=20261215b"></script>
-<script src="../assets/js/ocim.js?v=20261215b"></script>
+<script src="../assets/js/config.js?v=20261215d"></script>
+<script src="../assets/js/ocim.js?v=20261215d"></script>
+<script src="../assets/js/iconos.js?v=20261215d"></script>
 <script src="../assets/js/d3.min.js"></script>
-<script src="../assets/js/dash-shim.js"></script>
-<script src="ox.js"></script>
-<script src="ox2.js"></script>
-<script src="oxdui.js"></script>
+<script src="../assets/js/dash-shim.js?v=20261215d"></script>
+<script src="ox.js?v=20261215d"></script>
+<script src="ox2.js?v=20261215d"></script>
+<script src="oxdui.js?v=20261215d"></script>
+<script src="oxcruces.js?v=20261215d"></script>
 <script>window.addEventListener('hashchange',function(){var t=document.querySelector('[data-tab="'+location.hash.slice(1)+'"]');if(t&&t.getAttribute('aria-selected')!=='true'){t.click();}});</script>
 </body>
 </html>
