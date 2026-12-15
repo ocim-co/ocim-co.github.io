@@ -12,7 +12,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261215g">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261215i">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -169,20 +169,70 @@
 
 <!-- Acerca -->
 <section class="seccion" id="acerca">
-  <div class="contenedor dos-col">
-    <div class="seccion-cab" style="margin:0">
+  <div class="contenedor">
+    <div class="seccion-cab">
       <span class="kicker">Quiénes somos</span>
       <h2>Un observatorio para que la política mire cómo innovamos</h2>
-      <p>El Observatorio Colombiano de Innovación en MiPymes es una iniciativa de la Universidad de la Costa, desde su centro CREATIO, con alcance nacional.</p>
+      <p>El Observatorio Colombiano de Innovación en MiPymes pertenece a la Universidad de la Costa, está adscrito a CREATIO y tiene alcance nacional.</p>
     </div>
-    <div>
-      <p><b>Propósito.</b> Producir evidencia sobre cómo innovan las MiPymes colombianas (sus modos de innovación, sus actividades de ciencia, tecnología e innovación y sus resultados) para que las normas, la legislación y las convocatorias se orienten hacia la forma en que realmente innovamos.</p>
-      <p><b>Qué hacemos.</b> Procesamos encuestas oficiales, construimos índices propios como el IMIM, calificamos los instrumentos públicos de CTeI y publicamos todo en abierto.</p>
-      <p><b>Participe.</b> Al final de cada sección encontrará un espacio para dejar sus observaciones. Las leemos todas y las usamos para mejorar los análisis.</p>
+
+    <div class="ac-mv">
+      <article class="ac-bloque ac-mision">
+        <span class="ico-burbuja ib-dui" data-icono="diana"></span>
+        <h3>Misión</h3>
+        <p>El Observatorio Colombiano de Innovación en MiPymes, de la Universidad de la Costa y adscrito a CREATIO, produce, integra y divulga evidencia rigurosa, abierta y comparable sobre los modos de innovación de las micro, pequeñas y medianas empresas colombianas, sus actividades de ciencia, tecnología e innovación y sus resultados, para que el Estado, los gremios, la academia y las propias empresas tomen mejores decisiones.</p>
+      </article>
+      <article class="ac-bloque ac-vision">
+        <span class="ico-burbuja ib-sti" data-icono="cohete"></span>
+        <h3>Visión a 2030</h3>
+        <p>En 2030 el Observatorio será la referencia nacional en el análisis de la innovación de las MiPymes, con series comparables con la OCDE y América Latina, un índice propio de modos de innovación y aliados en todas las regiones del país.</p>
+      </article>
+    </div>
+
+    <div class="ac-objetivo">
+      <span class="kicker">Objetivo general</span>
+      <p>Caracterizar de forma periódica los modos de innovación (STI y DUI), las actividades de CTeI y los resultados de innovación de las MiPymes colombianas, por tamaño, sector y región, y traducir esa evidencia en recomendaciones para la política pública y la gestión empresarial.</p>
+    </div>
+
+    <h3 class="ac-sub">Objetivos específicos</h3>
+    <ol class="ac-objetivos">
+      <li>Medir la incidencia y los tipos de innovación de producto y de procesos de negocio, según el <a href="https://www.oecd-ilibrary.org/science-and-technology/oslo-manual-2018/concepts-and-definitions-for-measuring-business-innovation_9789264304604-6-en" target="_blank" rel="noopener">Manual de Oslo 2018</a>.</li>
+      <li>Construir y actualizar un índice de modos de innovación MiPyme que clasifique a las empresas en STI, DUI, mixto o baja innovación, siguiendo a <a href="https://ideas.repec.org/a/eee/respol/v36y2007i5p680-693.html" target="_blank" rel="noopener">Jensen, Johnson, Lorenz y Lundvall (2007)</a>.</li>
+      <li>Identificar las actividades de CTeI que realizan las MiPymes y sus fuentes de financiación, y relacionarlas con sus resultados: ventas por productos nuevos, grado de novedad y productividad.</li>
+      <li>Integrar y armonizar las fuentes disponibles (EDIT, EDITS, Enterprise Surveys, EMICRON, Encuesta TIC) y cerrar sus vacíos, en especial el de las microempresas, con una encuesta propia.</li>
+      <li>Analizar los instrumentos públicos de apoyo a la innovación empresarial y formular recomendaciones.</li>
+      <li>Divulgar los resultados en formatos adecuados para cada público y entregar a las empresas herramientas de autodiagnóstico.</li>
+      <li>Fortalecer la investigación y la formación en CREATIO y la Universidad de la Costa mediante semilleros, tesis, publicaciones y redes nacionales e internacionales.</li>
+    </ol>
+
+    <h3 class="ac-sub">Principios</h3>
+    <div class="ac-principios">
+      <div><span data-icono="metodo"></span><b>Rigor</b><p>Métodos y definiciones de los manuales de Oslo y de la OCDE, documentados y replicables.</p></div>
+      <div><span data-icono="descarga"></span><b>Apertura</b><p>Datos agregados, código y metodología publicados.</p></div>
+      <div><span data-icono="region"></span><b>Comparabilidad</b><p>Indicadores alineados con el European Innovation Scoreboard y la OCDE para contrastar a Colombia con otros países.</p></div>
+      <div><span data-icono="escala"></span><b>Independencia</b><p>Los resultados se publican tal como salen, sin depender de quien financie.</p></div>
+      <div><span data-icono="territorio"></span><b>Pertinencia territorial</b><p>Lectura nacional con desagregación por región y sector.</p></div>
+      <div><span data-icono="diana"></span><b>Utilidad</b><p>Cada producto responde a una decisión concreta de un público.</p></div>
+      <div><span data-icono="alerta"></span><b>Confidencialidad</b><p>Uso de microdatos anonimizados y respeto de la reserva estadística.</p></div>
+    </div>
+
+    <h3 class="ac-sub">Funciones</h3>
+    <div class="ac-funciones">
+      <div><b>Medir y monitorear</b><p>Calcula y actualiza indicadores e índice.</p><span>Tablero, índice, repositorio de datos</span></div>
+      <div><b>Investigar</b><p>Explica qué modos y actividades llevan a mejores resultados.</p><span>Documentos de trabajo, artículos</span></div>
+      <div><b>Divulgar</b><p>Traduce la evidencia para cada público.</p><span>Informe anual, boletín, fichas</span></div>
+      <div><b>Asesorar</b><p>Apoya el diseño y la evaluación de políticas y programas.</p><span>Notas de política, informes temáticos</span></div>
+      <div><b>Transferir</b><p>Lleva herramientas a las empresas.</p><span>Autodiagnóstico, guías</span></div>
+      <div><b>Articular y formar</b><p>Conecta academia, Estado y empresas; forma investigadores.</p><span>Foro anual, red de aliados, semilleros</span></div>
+    </div>
+
+    <div class="dos-col ac-pie">
+      <div>
+        <h3 class="ac-sub" style="margin-top:0">Participe</h3>
+        <p>Al final de cada sección encontrará un espacio para dejar sus observaciones. Las leemos todas y las usamos para mejorar los análisis.</p>
+      </div>
       <div class="tarjeta-contacto" id="contacto"></div>
     </div>
-  </div>
-  <div class="contenedor">
     <div data-retro="inicio" data-retro-titulo="la página de inicio"></div>
   </div>
 </section>

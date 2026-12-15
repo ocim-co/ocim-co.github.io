@@ -330,3 +330,29 @@ body.bloqueado{overflow:hidden}
 [data-tema="oscuro"] svg rect[fill="#D9DDD5"]{fill:#3A4A63}
 [data-tema="oscuro"] .leyenda i[style*="#D9DDD5"]{background:#3A4A63!important}
 [data-tema="oscuro"] svg rect[stroke="#fff"],[data-tema="oscuro"] svg rect[stroke="#FFFFFF"]{stroke:#17243A}
+/* Acerca: aspectos misionales */
+.ac-mv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.ac-bloque{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:26px 28px;border-top:5px solid var(--dui)}
+.ac-vision{border-top-color:var(--sti)}
+.ac-bloque h3{margin:12px 0 8px;font-size:1.35rem}
+.ac-bloque p{margin:0;line-height:1.65}
+.ac-objetivo{margin-top:20px;background:var(--tinta-f);color:#fff;border-radius:var(--radio);padding:24px 28px}
+.ac-objetivo .kicker{color:#FBD9B5}
+.ac-objetivo p{margin:6px 0 0;font-size:1.08rem;line-height:1.6;color:#fff}
+.ac-sub{font-size:1.25rem;margin:36px 0 14px}
+.ac-objetivos{counter-reset:ob;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.ac-objetivos li{counter-increment:ob;position:relative;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:16px 18px 16px 58px;line-height:1.55}
+.ac-objetivos li::before{content:counter(ob);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--mix);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ac-principios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ac-principios>div{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:16px 18px}
+.ac-principios span[data-icono]{display:inline-flex;width:34px;height:34px;color:var(--sti-t)}
+.ac-principios span[data-icono] svg{width:100%;height:100%}
+.ac-principios b{display:block;margin:8px 0 4px}
+.ac-principios p,.ac-funciones p{margin:0;color:var(--texto-2);font-size:.94rem;line-height:1.5}
+.ac-funciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ac-funciones>div{background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--mix);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ac-funciones span{font-size:.84rem;font-weight:500;color:var(--mix-t)}
+.ac-pie{margin-top:36px;align-items:start}
+.ac-pie .tarjeta-contacto{margin-top:0}
+@media (max-width:800px){.ac-mv{grid-template-columns:1fr}}
+[data-tema="oscuro"] .ac-objetivo{background:#1C3552;border:1px solid #2E4A6E}
