@@ -1,0 +1,83 @@
+/* OCIM · Encuesta DUI */
+.enc-pagina{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+.enc-cab .kicker{font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dui-t);display:block;margin-bottom:10px}
+.enc-cab h1{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.015em;margin:0 0 12px}
+.enc-cab .lead{font-size:1.12rem;color:var(--texto-2);margin:0 0 28px}
+.enc-caja{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:32px clamp(18px,4vw,40px)}
+.enc-caja h2{font-size:1.45rem;margin:0 0 8px}
+.enc-caja h3{font-size:1.15rem;margin:0 0 6px}
+.enc-intro h2{margin-top:6px}
+.enc-intro h2+p{margin-top:0}
+.enc-intro ol{padding-left:1.2em}.enc-intro li{margin-bottom:8px}
+.enc-datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.enc-datos div{background:var(--fondo);border-radius:var(--radio-s);padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.enc-datos b{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sti-t)}
+@media (max-width:680px){.enc-datos{grid-template-columns:1fr}}
+.enc-base{margin-top:22px;font-size:.92rem;color:var(--texto-2)}
+.enc-base summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+.enc-avance{height:8px;background:var(--fondo);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.enc-avance span{display:block;height:100%;background:linear-gradient(90deg,var(--dui),var(--mix));border-radius:99px;transition:width .3s}
+.enc-paso{font-size:.85rem;font-weight:600;color:var(--texto-2);margin:0 0 4px}
+.enc-desc{color:var(--texto-2);margin:0 0 6px}
+.enc-inicio{font-weight:700;color:var(--dui-t);margin:16px 0 4px}
+.enc-form fieldset{border:0;margin:0;padding:18px 0;border-bottom:1px solid var(--linea)}
+.enc-form fieldset[hidden],.enc-form [hidden]{display:none}
+.enc-form legend{float:left;width:100%;font-weight:600;font-size:1rem;padding:0;margin-bottom:12px;line-height:1.4}
+.enc-form legend+*{clear:both}
+.enc-form legend small{font-weight:400;color:var(--texto-2)}
+.enc-campo{padding:14px 0;border-bottom:1px solid var(--linea)}
+.enc-ayuda{font-size:.86rem;color:var(--texto-2);margin:-4px 0 10px}
+.enc-escala{display:grid;grid-template-columns:repeat(5,1fr) .8fr;gap:6px}
+.enc-escala label{cursor:pointer}
+.enc-escala input,.enc-ops input{position:absolute;opacity:0;pointer-events:none}
+.enc-escala span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:9px 4px;border:1.5px solid #CFD5CB;border-radius:10px;background:var(--blanco);height:100%;transition:background .12s,border-color .12s}
+.enc-escala span b{font-size:1.1rem}
+.enc-escala span small{font-size:.72rem;line-height:1.2;color:var(--texto-2)}
+.enc-escala .na span{border-style:dashed}
+.enc-escala label:hover span,.enc-ops label:hover span{border-color:var(--sti)}
+.enc-escala input:checked+span{background:var(--tinta-f);border-color:var(--tinta-f);color:#fff}
+.enc-escala input:checked+span small{color:#DDE5F0}
+.enc-escala input:focus-visible+span,.enc-ops input:focus-visible+span{box-shadow:0 0 0 3px rgba(46,134,222,.35)}
+@media (max-width:620px){.enc-escala{grid-template-columns:repeat(3,1fr)}}
+.enc-ops{display:flex;flex-wrap:wrap;gap:8px}
+.enc-ops label{cursor:pointer}
+.enc-ops span{display:inline-block;padding:9px 14px;border:1.5px solid #CFD5CB;border-radius:999px;font-size:.92rem;background:var(--blanco)}
+.enc-ops input:checked+span{background:var(--tinta-f);border-color:var(--tinta-f);color:#fff}
+.enc-form .error{color:#B42318;font-size:.84rem;display:block;min-height:0;margin-top:6px}
+.enc-falta legend,.enc-campo.enc-falta>label{color:#B42318}
+.enc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.enc-guardado{font-size:.82rem;color:var(--texto-2)}
+.enc-gracias{margin-bottom:22px}
+.enc-res-cab{display:grid;grid-template-columns:200px 1fr;gap:16px;margin-bottom:12px}
+@media (max-width:620px){.enc-res-cab{grid-template-columns:1fr}}
+.enc-kpi{background:var(--tinta-f);color:#fff;border-radius:var(--radio);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.enc-kpi span{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.enc-kpi b{font-size:3.2rem;font-weight:900;line-height:1}
+.enc-kpi small{opacity:.8}
+.enc-modo{border:2px solid var(--c);border-radius:var(--radio);padding:16px 18px}
+.enc-modo span{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--texto-2)}
+.enc-modo b{display:block;font-size:1.8rem;font-weight:900;color:var(--c)}
+.enc-modo p{margin:6px 0 0;font-size:.95rem}
+.enc-meta{font-size:.92rem;color:var(--texto-2)}
+.enc-bloque{margin-top:28px}
+.enc-bloque>p{color:var(--texto-2);font-size:.95rem;margin:0 0 12px}
+.enc-barras{display:flex;flex-direction:column;gap:10px}
+.enc-b{display:grid;grid-template-columns:minmax(150px,38%) 1fr 48px;gap:12px;align-items:center;font-size:.92rem}
+.enc-b-p{position:relative;height:16px;background:var(--fondo);border-radius:6px}
+.enc-b-p i{display:block;height:100%;border-radius:6px}
+.enc-umbral{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--tinta)}
+.enc-b b{text-align:right}
+.enc-ley{margin-top:10px}
+.enc-ley-umbral{background:none!important;border-left:2px dashed var(--tinta);width:0!important;height:12px!important;border-radius:0!important;margin-right:8px!important}
+@media (max-width:560px){.enc-b{grid-template-columns:1fr 44px}.enc-b-l{grid-column:1/-1}}
+.enc-ctx{margin-top:28px}
+.enc-ctx h3{margin-top:0}
+.enc-pila{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:10px 0}
+.enc-pila i{display:block;height:100%}
+.enc-nota{font-size:.84rem;color:var(--texto-2);margin-bottom:0}
+.enc-reco{padding-left:1.1em}.enc-reco li{margin-bottom:10px}
+[data-tema="oscuro"] .enc-escala span,[data-tema="oscuro"] .enc-ops span{border-color:#34476A;background:#0F1928}
+[data-tema="oscuro"] .enc-escala input:checked+span,[data-tema="oscuro"] .enc-ops input:checked+span{background:#2E86DE;border-color:#2E86DE}
+[data-tema="oscuro"] .enc-kpi{background:#0B1422;border:1px solid var(--linea)}
+[data-tema="oscuro"] .enc-gracias{background:#15302A}
+@media print{.barra,.pie,.enc-nav,.enc-cab .lead{display:none!important}.enc-caja{box-shadow:none;border:0}}

@@ -25,6 +25,7 @@ los datos quedan en el navegador de cada visitante y se envían la próxima vez 
 | Registros | Una fila por registro o actualización, con la prueba de la autorización (fecha y versión de la cláusula). |
 | Accesos | Una fila por sesión de cada persona registrada. |
 | Retroalimentacion | Valoraciones (Útil, Más o menos, Poco útil) y observaciones por sección, con columnas `estado` y `respuesta` para su gestión. |
+| EncuestaDUI | Una fila por encuesta respondida: las respuestas A1 a G6 (60 preguntas más el porcentaje exportado; ver encuesta/ y `assets/js/encuesta-dui.js`), los índices DUI y SECI, las señales STI y el modo calculado. Tras cambiar Code.gs, publique una versión nueva en Implementar > Gestionar implementaciones; la URL no cambia. |
 | Revocaciones | Solicitudes de revocatoria. Revísela cada semana: debe suprimir las filas del titular y responder en máximo 15 días hábiles. |
 
 ## Antes de publicar
