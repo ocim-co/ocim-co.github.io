@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de tratamiento de datos personales · Observatorio Colombiano de Innovación en MiPymes</title>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/ocim.css">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261215b">
 </head>
 <body>
 <header data-ocim="barra" data-activo=""></header>
@@ -17,6 +17,7 @@
   <h2>1. Responsable del tratamiento</h2>
   <div class="caja-info"><b data-cfg="responsable"></b><br><span data-cfg="direccion"></span><br>Canal de atención de datos personales: <span data-cfg="correoDatos"></span><br>Política institucional: <a data-cfg-href="politicaInstitucional" href="#">sitio de la Universidad de la Costa</a></div>
   <p>El observatorio es una iniciativa de la Universidad de la Costa, desarrollada desde su centro CREATIO.</p>
+  <div class="caja-info" id="contacto-obs"></div>
 
   <h2>2. Datos que recogemos</h2>
   <ul>
@@ -68,17 +69,30 @@
   <p>Esta política rige desde su publicación. Si cambia de forma sustancial, se pedirá de nuevo su autorización al entrar al sitio.</p>
 </main>
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261215"></script>
-<script src="assets/js/ocim.js?v=20261215"></script>
+<script src="assets/js/config.js?v=20261215b"></script>
+<script src="assets/js/ocim.js?v=20261215b"></script>
 <script>
   (function () {
     const C = window.OCIM_CONFIG || {};
     document.querySelectorAll('[data-cfg]').forEach((e) => {
       const k = e.getAttribute('data-cfg'); const v = C[k];
-      if (k === 'correoDatos') { if (v) { const a = document.createElement('a'); a.href = 'mailto:' + v; a.textContent = v; e.replaceWith(a); } else e.textContent = 'los canales de atención publicados por la Universidad de la Costa'; }
+      if (k === 'correoDatos') {
+        const l = [].concat(v || []).filter(Boolean);
+        if (!l.length) { e.textContent = 'los canales de atención publicados por la Universidad de la Costa'; return; }
+        const s = document.createElement('span');
+        l.forEach((x, i) => { if (i) s.append(' o '); const a = document.createElement('a'); a.href = 'mailto:' + x; a.textContent = x; s.append(a); });
+        e.replaceWith(s);
+      }
       else e.textContent = v || '';
     });
     document.querySelectorAll('[data-cfg-href]').forEach((a) => { a.href = C[a.getAttribute('data-cfg-href')] || '#'; });
+    const K = C.contacto, ko = document.getElementById('contacto-obs');
+    if (K && ko) {
+      ko.innerHTML = '<b>Contacto del observatorio</b><br>';
+      ko.append(K.nombre + ' · ' + K.cargo + ' · ' + K.institucion); ko.append(document.createElement('br'));
+      [].concat(K.correos || []).forEach((x, i) => { if (i) ko.append(' · '); const a = document.createElement('a'); a.href = 'mailto:' + x; a.textContent = x; ko.append(a); });
+      if (K.telefono) { ko.append(' · '); const t = document.createElement('a'); t.href = 'tel:' + K.telefono.replace(/[^+0-9]/g, ''); t.textContent = K.telefono; ko.append(t); }
+    } else if (ko) ko.remove();
     document.getElementById('texto-clausula').innerHTML = window.OCIM_CLAUSULA();
   })();
 </script>

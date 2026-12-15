@@ -9,8 +9,16 @@ window.OCIM_CONFIG = {
   // Responsable del tratamiento de los datos personales (Ley 1581 de 2012).
   responsable: 'Corporación Universidad de la Costa (CUC)',
   direccion: 'Calle 58 # 55-66, Barranquilla, Atlántico, Colombia',
-  // Correo para consultas, reclamos y revocatoria de la autorización. Debe ser un buzón institucional.
-  correoDatos: '',
+  // Correos para consultas, reclamos y revocatoria de la autorización.
+  correoDatos: ['emartine62@cuc.edu.co', 'emerbox00@gmail.com'],
+  // Contacto visible del observatorio (pie de página y política de datos).
+  contacto: {
+    nombre: 'Emerson Martínez Palacios',
+    cargo: 'Director CREATIO',
+    institucion: 'Universidad de la Costa',
+    correos: ['emartine62@cuc.edu.co', 'emerbox00@gmail.com'],
+    telefono: '+57 315 616 2067'
+  },
   // Enlace a la política institucional de tratamiento de datos de la Universidad de la Costa.
   politicaInstitucional: 'https://www.cuc.edu.co/',
 

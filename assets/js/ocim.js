@@ -20,11 +20,21 @@
       L.map(([id, href, t]) => '<a href="' + RAIZ + href + '"' + (id === activo ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
       '<a class="boton" href="' + RAIZ + 'explorador/#inicio">Explorar datos</a></nav></div>';
   }
+  function correosHTML(c) {
+    const l = [].concat(c || []).filter(Boolean);
+    return l.map((x) => '<a href="mailto:' + esc(x) + '">' + esc(x) + '</a>').join(' o ');
+  }
+  function contactoPie() {
+    const k = CFG.contacto; if (!k) return '';
+    const tel = k.telefono ? '<li><a href="tel:' + esc(k.telefono.replace(/[^+0-9]/g, '')) + '">' + esc(k.telefono) + '</a></li>' : '';
+    return '<div><h4>Contacto</h4><ul><li><b>' + esc(k.nombre) + '</b></li><li>' + esc(k.cargo) + '</li><li>' + esc(k.institucion) + '</li>' +
+      [].concat(k.correos || []).map((x) => '<li><a href="mailto:' + esc(x) + '">' + esc(x) + '</a></li>').join('') + tel + '</ul></div>';
+  }
   function pie() {
     return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO('#16263D') + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
       '<p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, para que la política de ciencia, tecnología e innovación reconozca su forma real de innovar.</p></div>' +
       '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li></ul></div>' +
-      '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div></div>' +
+      '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
   }
   function montarMarco() {
@@ -68,7 +78,7 @@
 
   /* ---------------- Cláusula y registro ---------------- */
   function clausulaHTML() {
-    const contacto = CFG.correoDatos ? '<a href="mailto:' + esc(CFG.correoDatos) + '">' + esc(CFG.correoDatos) + '</a>' : 'los canales de atención publicados por la Universidad de la Costa';
+    const contacto = correosHTML(CFG.correoDatos) || 'los canales de atención publicados por la Universidad de la Costa';
     return '<p><b>Autorización para el tratamiento de datos personales.</b> En cumplimiento de la Ley Estatutaria 1581 de 2012 y del Decreto 1377 de 2013 (compilado en el Decreto Único 1074 de 2015), autorizo de manera previa, expresa e informada a la ' + esc(CFG.responsable) + ', ' + esc(CFG.direccion) + ', como responsable, para que, a través del Observatorio Colombiano de Innovación en MiPymes y del centro CREATIO, recolecte, almacene, use y suprima mis datos de identificación y contacto (nombres, apellidos, correo electrónico, número de móvil, empresa y cargo) y el registro de mis accesos y observaciones en este sitio.</p>' +
       '<p><b>Finalidades:</b> (1) conocer quién consulta el observatorio y elaborar estadísticas de uso; (2) recibir, analizar y responder las observaciones que envíe sobre cada sección; (3) contactarme en relación con esas observaciones; (4) informes institucionales con datos agregados, que no me identifican. Si lo autorizo aparte, también para (5) invitarme a eventos, encuestas, validaciones y boletines del observatorio.</p>' +
       '<p><b>Encargados y transferencia:</b> los datos se guardan en servicios de Google (hojas de cálculo) y el sitio se aloja en GitHub Pages, con servidores fuera de Colombia. Autorizo esa transmisión a encargados que ofrecen niveles adecuados de protección. Los datos no se venden ni se ceden a terceros con fines comerciales.</p>' +
