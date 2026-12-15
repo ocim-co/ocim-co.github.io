@@ -78,6 +78,7 @@
     svg.selectAll('text.v').data(rows).join('text').attr('class', 'g-val').attr('text-anchor', 'middle').attr('x', (r) => x(r.tamano) + x.bandwidth() / 2).attr('y', (r) => y(+r.imim) - 8).style('font-size', '15px').text((r) => f1(+r.imim));
     svg.selectAll('text.t').data(rows).join('text').attr('class', 'g-lab').attr('text-anchor', 'middle').attr('x', (r) => x(r.tamano) + x.bandwidth() / 2).attr('y', H - 12).text((r) => r.tamano);
     conTip(el, b, (r) => r.tamano + ': IMIM ' + f1(+r.imim) + ' · modo predominante ' + r.modo_predominante + ' · ' + f0(+r.empresas) + ' empresas');
+    leyenda(el, [['Micro, pequeña y mediana', '#27AE60'], ['Total MiPymes', '#16263D'], ['Grandes (referencia)', '#7C8AA0']]);
   }
 
   /* 5. Paletas de convocatorias */

@@ -9,9 +9,10 @@
 <meta property="og:description" content="Evidencia abierta sobre cómo innovan las MiPymes colombianas, para que la política de CTeI reconozca su forma real de innovar.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16263D">
+<script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261215e">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261215g">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -36,7 +37,7 @@
 </section>
 
 <section class="franja-aliados" aria-label="Instituciones">
-  <div class="contenedor"><span>Una iniciativa de</span><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener"><img src="assets/img/cuc.png" alt="Universidad de la Costa" class="fa-cuc"></a><img src="assets/img/creatio.png" alt="CREATIO, Centro de Innovación y Productividad" class="fa-creatio"></div>
+  <div class="contenedor"><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener"><img src="assets/img/cuc.png" alt="Universidad de la Costa" class="fa-cuc solo-claro"><img src="assets/img/cuc-blanco.png" alt="Universidad de la Costa" class="fa-cuc solo-oscuro"></a><img src="assets/img/creatio.png" alt="CREATIO, Centro de Innovación y Productividad" class="fa-creatio solo-claro"><img src="assets/img/creatio-blanco.png" alt="CREATIO, Centro de Innovación y Productividad" class="fa-creatio solo-oscuro"></div>
 </section>
 
 <section class="cifras" aria-label="Cifras clave">
@@ -54,7 +55,7 @@
     <div class="seccion-cab">
       <span class="kicker">Diez hallazgos</span>
       <h2>Lo que hoy sabemos de cómo innovan las MiPymes</h2>
-      <p>Cada hallazgo trae su cifra, su gráfico y su conclusión. Díganos si está de acuerdo: su valoración nos ayuda a afinar los análisis.</p>
+      <p>Cada hallazgo trae su cifra, su gráfico y su conclusión, calculados con datos oficiales.</p>
     </div>
     <div class="mh-grid" id="hallazgos-clave"></div>
   </div>
@@ -137,7 +138,7 @@
       <a class="pregunta" href="explorador/#apoyo" style="--c:#2E86DE"><span class="ico-preg" data-icono="apoyo"></span><span class="num">5</span><b>¿Llega el apoyo?</b><span>Alineación de apoyos y convocatorias.</span><span class="ir">Abrir →</span></a>
       <a class="pregunta" href="explorador/#territorio" style="--c:#27AE60"><span class="ico-preg" data-icono="territorio"></span><span class="num">6</span><b>Territorio</b><span>IDIC departamental, cobertura y diseños.</span><span class="ir">Abrir →</span></a>
       <a class="pregunta" href="explorador/#region" style="--c:#F28C28"><span class="ico-preg" data-icono="region"></span><span class="num">7</span><b>América Latina</b><span>Colombia frente a la región.</span><span class="ir">Abrir →</span></a>
-      <a class="pregunta" href="explorador/#cruces" style="--c:#16263D"><span class="ico-preg" data-icono="cruces"></span><span class="num">+</span><b>Cruces de datos</b><span>Combine modo, tamaño, sector e intensidad.</span><span class="ir">Abrir →</span></a>
+      <a class="pregunta" href="explorador/#cruces" style="--c:#16263D"><span class="ico-preg" data-icono="cruces"></span><span class="num">+</span><b>Análisis comparativo</b><span>Combine modo, tamaño, sector e intensidad.</span><span class="ir">Abrir →</span></a>
     </div>
   </div>
 </section>
@@ -189,7 +190,7 @@
 <section class="seccion" style="padding-top:0">
   <div class="contenedor">
     <div class="franja-cta">
-      <div><h2>Empiece a explorar</h2><p>Siete preguntas, un foco en el modo DUI, cruces de datos, la comparación con América Latina y un buscador con más de 54.000 indicadores.</p></div>
+      <div><h2>Empiece a explorar</h2><p>Siete preguntas, un foco en el modo DUI, análisis comparativo, la comparación con América Latina y un buscador con más de 54.000 indicadores.</p></div>
       <a class="btn btn-pri" href="explorador/#inicio">Abrir el explorador</a>
     </div>
   </div>
@@ -197,12 +198,12 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261215e"></script>
-<script src="assets/js/ocim.js?v=20261215e"></script>
-<script src="assets/js/iconos.js?v=20261215e"></script>
+<script src="assets/js/config.js?v=20261215g"></script>
+<script src="assets/js/ocim.js?v=20261215g"></script>
+<script src="assets/js/iconos.js?v=20261215g"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261215e"></script>
-<script src="assets/js/hallazgos.js?v=20261215e"></script>
+<script src="assets/js/inicio.js?v=20261215g"></script>
+<script src="assets/js/hallazgos.js?v=20261215g"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();

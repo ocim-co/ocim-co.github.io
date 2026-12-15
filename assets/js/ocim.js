@@ -7,7 +7,9 @@
   const K_REG = 'ocim.registro', K_COLA = 'ocim.cola', K_SES = 'ocim.sesion';
 
   const LOGO = () => '<svg viewBox="0 0 420 300" role="img" aria-label="Logo del Observatorio Colombiano de Innovación en MiPymes"><path d="M210 49.7A113 113 0 0 1 210 250.3A113 113 0 0 1 210 49.7Z" fill="#27AE60"/><circle cx="158" cy="150" r="130" fill="none" stroke="#F28C28" stroke-width="34"/><circle cx="262" cy="150" r="130" fill="none" stroke="#2E86DE" stroke-width="34"/></svg>';
-  const ALIADOS = (blanco) => '<span class="aliados"><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener" title="Universidad de la Costa"><img src="' + RAIZ + 'assets/img/cuc' + (blanco ? '-blanco' : '') + '.png" alt="Universidad de la Costa" class="al-cuc"></a><span class="al-sep" aria-hidden="true"></span><img src="' + RAIZ + 'assets/img/creatio' + (blanco ? '-blanco' : '') + '.png" alt="CREATIO, Centro de Innovación y Productividad" class="al-creatio"></span>';
+  const IMG = (n, cls, alt, blanco) => blanco === true ? '<img src="' + RAIZ + 'assets/img/' + n + '-blanco.png" alt="' + alt + '" class="' + cls + '">'
+    : '<img src="' + RAIZ + 'assets/img/' + n + '.png" alt="' + alt + '" class="' + cls + ' solo-claro"><img src="' + RAIZ + 'assets/img/' + n + '-blanco.png" alt="' + alt + '" class="' + cls + ' solo-oscuro">';
+  const ALIADOS = (blanco) => '<span class="aliados"><a href="https://www.cuc.edu.co/" target="_blank" rel="noopener" title="Universidad de la Costa">' + IMG('cuc', 'al-cuc', 'Universidad de la Costa', blanco) + '</a><span class="al-sep" aria-hidden="true"></span>' + IMG('creatio', 'al-creatio', 'CREATIO, Centro de Innovación y Productividad', blanco) + '</span>';
   window.OCIM_ALIADOS = ALIADOS;
   window.OCIM_LOGO = LOGO;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,7 +20,7 @@
   function barra(activo) {
     const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['acerca', 'index.html#acerca', 'Acerca']];
     return '<div class="contenedor"><a class="marca" href="' + RAIZ + 'index.html">' + LOGO() + '<span class="marca-n"><small>Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' + ALIADOS(false) +
-      '<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button><nav class="menu" id="menu" aria-label="Principal">' +
+      '<button class="tema-btn" type="button" data-ocim-tema aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro"></button><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button><nav class="menu" id="menu" aria-label="Principal">' +
       L.map(([id, href, t]) => '<a href="' + RAIZ + href + '"' + (id === activo ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
       '<a class="boton" href="' + RAIZ + 'explorador/#inicio">Explorar datos</a></nav></div>';
   }
@@ -39,10 +41,22 @@
       '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
   }
+  const SOL = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  const LUNA = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  function pintarTema(b) { const o = document.documentElement.getAttribute('data-tema') === 'oscuro'; b.innerHTML = o ? SOL : LUNA; b.setAttribute('aria-label', o ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'); }
+  function montarTema(b) {
+    if (!b) return; pintarTema(b);
+    b.addEventListener('click', () => {
+      const o = document.documentElement.getAttribute('data-tema') !== 'oscuro';
+      if (o) document.documentElement.setAttribute('data-tema', 'oscuro'); else document.documentElement.removeAttribute('data-tema');
+      try { localStorage.setItem('ocim.tema', o ? 'oscuro' : 'claro'); } catch (e) { /* sin almacenamiento */ }
+      pintarTema(b); window.dispatchEvent(new CustomEvent('ocim-tema', { detail: o ? 'oscuro' : 'claro' }));
+    });
+  }
   function montarMarco() {
     const h = document.querySelector('[data-ocim="barra"]');
     if (h) {
-      h.className = 'barra'; h.innerHTML = barra(h.getAttribute('data-activo'));
+      h.className = 'barra'; h.innerHTML = barra(h.getAttribute('data-activo')); montarTema(h.querySelector('[data-ocim-tema]'));
       const b = h.querySelector('.menu-btn'), m = h.querySelector('.menu');
       b.addEventListener('click', () => { const a = m.classList.toggle('abierto'); b.setAttribute('aria-expanded', a); });
       m.addEventListener('click', (e) => { if (e.target.tagName === 'A') { m.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); } });

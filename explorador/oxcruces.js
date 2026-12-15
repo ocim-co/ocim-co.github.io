@@ -52,7 +52,8 @@
     const lab = 260, cw = Math.max(90, Math.min(150, 640 / M.cols.length)), rh = 34, top = 44;
     const W = lab + cw * M.cols.length + 10, H = top + rh * M.rows.length + 6;
     const max = Math.max(...M.rows.flatMap((r) => M.cols.map((c) => (r.o[c] && OX.okv(r.o[c]) ? r.o[c].value : 0))), 1);
-    const color = d3.scaleSequential([0, max], d3.interpolateRgb('#EEF3FA', '#16263D'));
+    const osc = document.documentElement.getAttribute('data-tema') === 'oscuro';
+    const color = d3.scaleSequential([0, max], osc ? d3.interpolateRgb('#1E2D46', '#6FB1F0') : d3.interpolateRgb('#EEF3FA', '#16263D'));
     const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('width', '100%').style('min-width', Math.min(W, 560) + 'px').attr('role', 'img').attr('aria-label', 'Mapa de calor del cruce');
     M.cols.forEach((c, j) => svg.append('text').attr('x', lab + cw * j + cw / 2).attr('y', top - 14).attr('text-anchor', 'middle').attr('class', 'cx-col').style('fill', st.dim === 'modo' ? OX.modoColor(c) : '#16263D').text(NOMCOL[c] || c));
     M.rows.forEach((r, i) => {
@@ -61,8 +62,8 @@
       M.cols.forEach((c, j) => {
         const d = r.o[c]; const ok = d && OX.okv(d); const x = lab + cw * j;
         const g = svg.append('g');
-        g.append('rect').attr('x', x + 2).attr('y', y + 2).attr('width', cw - 4).attr('height', rh - 4).attr('rx', 6).attr('fill', ok ? color(d.value) : '#F5F6F2');
-        g.append('text').attr('x', x + cw / 2).attr('y', y + rh / 2 + 4).attr('text-anchor', 'middle').attr('class', 'cx-val').style('fill', ok && d.value > max * 0.55 ? '#fff' : '#16263D').text(ok ? f1(d.value) : (d ? 'n<30' : '·'));
+        g.append('rect').attr('x', x + 2).attr('y', y + 2).attr('width', cw - 4).attr('height', rh - 4).attr('rx', 6).attr('fill', ok ? color(d.value) : (osc ? '#17243A' : '#F5F6F2'));
+        g.append('text').attr('x', x + cw / 2).attr('y', y + rh / 2 + 4).attr('text-anchor', 'middle').attr('class', 'cx-val').style('fill', osc ? (ok && d.value > max * 0.55 ? '#0B1422' : '#E6ECF4') : (ok && d.value > max * 0.55 ? '#fff' : '#16263D')).text(ok ? f1(d.value) : (d ? 'n<30' : '·'));
         g.append('title').text(r.n + ' · ' + (NOMCOL[c] || c) + ': ' + (ok ? pct(d.value) + ' (' + OX.f0(d.n) + ' empresas)' : 'sin datos suficientes'));
       });
     });
@@ -82,13 +83,15 @@
     if (!$('cx-dim')) return;
     llenarTemas();
     const re = () => ['cx-titulo', 'cx-mapa', 'cx-concl'].forEach((n) => dash.draw(n));
-    $('cx-dim').addEventListener('change', (e) => { st.dim = e.target.value; llenarTemas(); re(); });
-    $('cx-tema').addEventListener('change', (e) => { st.tema = e.target.value; re(); });
+    const limpiar = () => document.querySelectorAll('#cx-sug .ox-sug').forEach((x) => x.setAttribute('aria-pressed', false));
+    $('cx-dim').addEventListener('change', (e) => { st.dim = e.target.value; llenarTemas(); re(); limpiar(); });
+    $('cx-tema').addEventListener('change', (e) => { st.tema = e.target.value; re(); limpiar(); });
     $('cx-tam').addEventListener('change', (e) => { st.tam = e.target.value; re(); });
     const sg = $('cx-sug');
-    SUG.forEach(([d, t, q]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ox-sug'; b.innerHTML = (window.OCIM_ICONO ? OCIM_ICONO('cruces') : '') + '<span></span>'; b.querySelector('span').textContent = q; b.addEventListener('click', () => { st.dim = d; $('cx-dim').value = d; llenarTemas(); st.tema = t; $('cx-tema').value = t; re(); $('cruces').scrollIntoView({ behavior: 'smooth' }); }); sg.appendChild(b); });
+    SUG.forEach(([d, t, q]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ox-sug'; b.setAttribute('aria-pressed', d === st.dim && t === st.tema); b.innerHTML = (window.OCIM_ICONO ? OCIM_ICONO('cruces') : '') + '<span></span>'; b.querySelector('span').textContent = q; b.addEventListener('click', () => { st.dim = d; $('cx-dim').value = d; llenarTemas(); st.tema = t; $('cx-tema').value = t; re(); sg.querySelectorAll('.ox-sug').forEach((x) => x.setAttribute('aria-pressed', x === b)); }); sg.appendChild(b); });
   }
   montar();
+  window.addEventListener('ocim-tema', () => dash.draw('cx-mapa'));
 
   /* ================= AMÉRICA LATINA ================= */
   const rg = { ind: 'producto', tam: 'pequenas' };
