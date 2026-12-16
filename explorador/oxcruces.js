@@ -48,13 +48,13 @@
   }
   dash.draw('cx-titulo', (el) => { const t = (st.dim === 'modo' ? TEMAS_MODO : TEMAS_STD).find((x) => x[0] === st.tema); el.textContent = (t ? t[1] : 'Tema') + ' según ' + NOMDIM[st.dim] + (st.dim !== 'tamano' ? ' · ' + (st.tam === 'MiPymes' ? 'todas las MiPymes' : st.tam.toLowerCase() + 's') : ''); });
   dash.draw('cx-mapa', (el) => {
-    el.replaceChildren(); if (!OX.ok(el, ['ind'])) return; const M = matriz(); if (!M || !M.rows.length) { el.textContent = 'No hay datos suficientes para este cruce.'; return; }
+    el.replaceChildren(); if (!OX.ok(el, ['ind'])) return; const M = matriz(); if (!M || !M.rows.length) { el.textContent = 'No hay datos suficientes para esta comparación.'; return; }
     const lab = 260, cw = Math.max(90, Math.min(150, 640 / M.cols.length)), rh = 34, top = 44;
     const W = lab + cw * M.cols.length + 10, H = top + rh * M.rows.length + 6;
     const max = Math.max(...M.rows.flatMap((r) => M.cols.map((c) => (r.o[c] && OX.okv(r.o[c]) ? r.o[c].value : 0))), 1);
     const osc = document.documentElement.getAttribute('data-tema') === 'oscuro';
     const color = d3.scaleSequential([0, max], osc ? d3.interpolateRgb('#1E2D46', '#6FB1F0') : d3.interpolateRgb('#EEF3FA', '#16263D'));
-    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('width', '100%').style('min-width', Math.min(W, 560) + 'px').attr('role', 'img').attr('aria-label', 'Mapa de calor del cruce');
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('width', '100%').style('min-width', (innerWidth < 640 ? W : Math.min(W, 560)) + 'px').attr('role', 'img').attr('aria-label', 'Mapa de calor de la comparación');
     M.cols.forEach((c, j) => svg.append('text').attr('x', lab + cw * j + cw / 2).attr('y', top - 14).attr('text-anchor', 'middle').attr('class', 'cx-col').style('fill', st.dim === 'modo' ? OX.modoColor(c) : '#16263D').text(NOMCOL[c] || c));
     M.rows.forEach((r, i) => {
       const y = top + i * rh;

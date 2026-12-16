@@ -76,7 +76,7 @@
       .attr('y', y(0)).attr('height', 0).attr('fill', c);
     b.transition().duration(800).attr('y', (r) => y(+r.imim)).attr('height', (r) => y(0) - y(+r.imim));
     svg.selectAll('text.v').data(rows).join('text').attr('class', 'g-val').attr('text-anchor', 'middle').attr('x', (r) => x(r.tamano) + x.bandwidth() / 2).attr('y', (r) => y(+r.imim) - 8).style('font-size', '15px').text((r) => f1(+r.imim));
-    svg.selectAll('text.t').data(rows).join('text').attr('class', 'g-lab').attr('text-anchor', 'middle').attr('x', (r) => x(r.tamano) + x.bandwidth() / 2).attr('y', H - 12).text((r) => r.tamano);
+    svg.selectAll('text.t').data(rows).join('text').attr('class', 'g-lab').attr('text-anchor', 'middle').attr('x', (r) => x(r.tamano) + x.bandwidth() / 2).attr('y', H - 12).style('font-size', W < 480 ? '11.5px' : null).text((r) => r.tamano);
     conTip(el, b, (r) => r.tamano + ': IMIM ' + f1(+r.imim) + ' · modo predominante ' + r.modo_predominante + ' · ' + f0(+r.empresas) + ' empresas');
     leyenda(el, [['Micro, pequeña y mediana', '#27AE60'], ['Total MiPymes', '#16263D'], ['Grandes (referencia)', '#7C8AA0']]);
   }
@@ -85,18 +85,19 @@
   function paletas(el, rows) {
     el.replaceChildren();
     rows = rows.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100);
-    const W = ancho(el), lab = Math.min(380, W * 0.52), fila = 38, H = rows.length * fila + 30;
-    const x = d3.scaleLinear().domain([0, 100]).range([lab + 10, W - 40]);
+    const W = ancho(el), apil = W < 600, lab = apil ? 0 : Math.min(380, W * 0.52), fila = apil ? 56 : 38, H = rows.length * fila + 30;
+    const x = d3.scaleLinear().domain([0, 100]).range([lab + (apil ? 10 : 10), W - 40]);
     const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Alineación con el modo DUI de ocho instrumentos');
     const ej = svg.append('g').attr('class', 'g-ejes');
     [0, 25, 50, 75, 100].forEach((t) => { ej.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 24).attr('stroke-dasharray', '3 4'); ej.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(t); });
     const acc = (a) => (+a >= 3 ? '#2E86DE' : +a >= 2 ? '#27AE60' : +a >= 1 ? '#7C8AA0' : '#D64545');
     const g = svg.selectAll('g.f').data(rows).join('g').attr('class', 'f').attr('transform', (r, i) => 'translate(0,' + (i * fila + 16) + ')');
-    g.append('text').attr('class', 'g-lab').attr('x', 0).attr('y', 5).text((r) => (r.instrumento.length > (W < 600 ? 34 : 50) ? r.instrumento.slice(0, W < 600 ? 33 : 49) + '…' : r.instrumento));
-    g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('stroke', '#C9CED6').attr('stroke-width', 3).transition().duration(700).attr('x2', (r) => x(+r.alineacion_dui_0_100));
-    const p = g.append('circle').attr('cx', x(0)).attr('r', 9).attr('fill', (r) => acc(r.accesibilidad_mipyme_0_3)).attr('stroke', '#fff').attr('stroke-width', 2);
+    const max = apil ? Math.floor(W / 7.2) : 50, yl = apil ? 22 : 0;
+    g.append('text').attr('class', 'g-lab').attr('x', 0).attr('y', 5).text((r) => (r.instrumento.length > max ? r.instrumento.slice(0, max - 1) + '…' : r.instrumento));
+    g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', yl).attr('y2', yl).attr('stroke', '#C9CED6').attr('stroke-width', 3).transition().duration(700).attr('x2', (r) => x(+r.alineacion_dui_0_100));
+    const p = g.append('circle').attr('cx', x(0)).attr('cy', yl).attr('r', 9).attr('fill', (r) => acc(r.accesibilidad_mipyme_0_3)).attr('stroke', '#fff').attr('stroke-width', 2);
     p.transition().duration(700).attr('cx', (r) => x(+r.alineacion_dui_0_100));
-    g.append('text').attr('class', 'g-val').attr('x', (r) => x(+r.alineacion_dui_0_100) + 16).attr('y', 5).text((r) => r.alineacion_dui_0_100);
+    g.append('text').attr('class', 'g-val').attr('x', (r) => x(+r.alineacion_dui_0_100) + 16).attr('y', yl + 5).text((r) => r.alineacion_dui_0_100);
     conTip(el, g, (r) => r.instrumento + ' (' + r.entidad + '): alineación DUI ' + r.alineacion_dui_0_100 + '/100 · requisitos STI ' + r.requisitos_sti_0_3 + '/3 · accesibilidad MiPyme ' + r.accesibilidad_mipyme_0_3 + '/3');
     leyenda(el, [['Accesibilidad MiPyme alta', '#2E86DE'], ['Media', '#27AE60'], ['Baja', '#7C8AA0'], ['Nula', '#D64545']]);
   }

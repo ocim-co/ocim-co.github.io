@@ -406,3 +406,4 @@ body.bloqueado{overflow:hidden}
 [data-tema="oscuro"] .def-globo::after{border-color:#3B5478}
 [data-tema="oscuro"] .def-globo b{color:#F5A65B}
 .mh-ancho,.mh-ancho .mh-g{min-width:0;max-width:100%}
+.def{display:inline!important;margin:0!important}

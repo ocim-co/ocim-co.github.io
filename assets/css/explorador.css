@@ -108,3 +108,16 @@
 .ox-sug[aria-pressed="true"]{border-color:var(--sti);background:color-mix(in srgb,var(--sti) 10%,var(--blanco));box-shadow:inset 3px 0 0 var(--sti)}
 @media (max-width:980px){.cx-lado{grid-template-columns:1fr}.cx-panel{position:static;max-height:none}}
 .ox-leg i.ox-grad{width:120px;height:10px;border-radius:5px}
+/* Celular */
+.dash-select{max-width:100%}
+@media (max-width:640px){
+  .ox-filtros-in label,.ox-filtros label{flex:1 1 100%;min-width:0}
+  .dash-select{width:100%;min-width:0}
+}
+@media (max-width:640px){
+  [data-draw="cx-mapa"],[data-draw="ch-gii"],[data-draw="ch-es"]{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  [data-draw="ch-gii"] svg,[data-draw="ch-es"] svg{min-width:780px}
+  [data-draw="cx-mapa"]::before,[data-draw="ch-gii"]::before,[data-draw="ch-es"]::before{content:"Deslice hacia los lados para ver todo el gráfico →";display:block;position:sticky;left:0;font-size:.78rem;color:var(--texto-2);margin-bottom:6px}
+  .ox table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ox table td,.ox table th{min-width:96px}
+}

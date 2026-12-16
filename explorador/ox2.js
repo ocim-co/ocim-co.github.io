@@ -96,7 +96,7 @@
   // 5. Alineación
   dash.draw('ch-alineacion', (el) => {
     if (!OX.ok(el, ['ind'])) return; el.replaceChildren();
-    const r = OX.get('pol_alineacion'); if (!r.length) { el.textContent = 'Este cruce solo existe para las MiPymes y sus tamaños, no para el filtro elegido.'; return; }
+    const r = OX.get('pol_alineacion'); if (!r.length) { el.textContent = 'Esta comparación solo está disponible para las MiPymes y sus tamaños, no para el filtro elegido.'; return; }
     const pobl = Array.from(new Set(r.map((d) => d.label)));
     const modos = OX.MODOS.slice(0, 4);
     OX.legend(el, modos.map((m) => [m, OX.modoColor(m)]));
