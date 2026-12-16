@@ -305,7 +305,7 @@
     const pintar = (n) => {
       if (!(n > 0)) return;
       const s = document.createElement('span'); s.className = 'contador';
-      s.innerHTML = '<a href="' + RAIZ + 'resumen/">' + Number(n).toLocaleString('es-CO') + ' visitas</a> al observatorio';
+      s.innerHTML = '<a href="' + RAIZ + 'resumen/">' + Number(n).toLocaleString('es-CO') + (n == 1 ? ' visita' : ' visitas') + '</a> al observatorio';
       f.appendChild(s);
     };
     let c = null; try { c = sessionStorage.getItem('ocim.contador'); } catch (e) { /* sin almacenamiento */ }

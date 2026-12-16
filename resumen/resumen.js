@@ -47,7 +47,7 @@
   }
 
   function pintar(r) {
-    $('#rs-total').textContent = fmt(r.contador);
+    $('#rs-total').textContent = fmt(r.contador); $('.rs-contador span').textContent = r.contador == 1 ? 'visita al observatorio' : 'visitas al observatorio';
     if (r.primer_dia) { const d = r.primer_dia.split('-'); $('#rs-desde').textContent = 'desde el ' + (+d[2]) + ' de ' + MESES[+d[1] - 1] + ' de ' + d[0]; }
     llenar(f.elements.tipo, r.opciones.tipos, 'Todos'); llenar(f.elements.ciudad, r.opciones.ciudades, 'Todas'); llenar(f.elements.pagina, r.opciones.paginas, 'Todas');
     const k = r.kpi;
