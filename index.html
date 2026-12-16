@@ -12,7 +12,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261216f">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261216h">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -103,17 +103,60 @@
         <div class="lienzo" id="g-apoyo"></div>
         <p class="mensaje">Las MiPymes DUI representan cerca de la mitad de las que hacen ACTI y alrededor de una de cada cuatro de las que reciben recursos públicos. En el SENA la participación del modo DUI es mayor que en las demás fuentes.</p>
       </article>
-      <article class="grafico">
-        <h3>Índice de Modos de Innovación MiPyme (IMIM)</h3>
-        <p class="que">Puntaje de 0 a 100 que resume amplitud, intensidad DUI, intensidad STI y combinación de modos.</p>
-        <div class="lienzo" id="g-imim"></div>
-        <p class="mensaje">Las MiPymes marcan <span id="k-imim">14,9 frente a 36,3</span> de las grandes. La diferencia se explica sobre todo por la menor amplitud y la menor combinación de modos.</p>
-      </article>
+
       <article class="grafico">
         <h3>¿Qué tan alineadas están las convocatorias con el modo DUI?</h3>
         <p class="que">Calificación del observatorio (0 a 100) de ocho instrumentos vigentes de CTeI. El color indica qué tan accesible es para una MiPyme.</p>
         <div class="lienzo" id="g-conv"></div>
         <p class="mensaje">En esta calificación, los instrumentos con más recursos exigen capacidades de investigación y obtienen menor alineación con el modo DUI.</p>
+      </article>
+      <article class="grafico imim" id="imim">
+        <div class="imim-cab">
+          <span class="kicker">Índice propio del observatorio</span>
+          <h3>Índice de Modos de Innovación MiPyme (IMIM)</h3>
+          <p class="que">Resume en un puntaje de 0 a 100 qué tan extendida está la innovación entre las empresas de un grupo, con qué intensidad aplican cada modo y cuánto los combinan. Permite comparar grupos de empresas (por tamaño, sector o intensidad tecnológica) con una sola cifra y ver de qué componente proviene la diferencia.</p>
+        </div>
+
+        <div class="imim-formula" aria-label="Cálculo del IMIM">
+          <div class="imim-igual"><b>IMIM</b><span>=</span><span>promedio simple de cuatro componentes</span></div>
+          <div class="imim-comp">
+            <div style="--c:#16263D"><b>Amplitud</b><p>Porcentaje de empresas con al menos una actividad de ciencia, tecnología e innovación (ACTI).</p><small>EDIT, capítulo II: inversión en ACTI</small></div>
+            <div style="--c:#F28C28"><b>Intensidad DUI</b><p>Promedio, por empresa, de la proporción de prácticas de aprendizaje cumplidas en tres dimensiones: interna, con usuarios y externa (14 indicadores).</p><small>EDIT, capítulos II, IV y V · Alhusen et al. (2021)</small></div>
+            <div style="--c:#2E86DE"><b>Intensidad STI</b><p>Promedio, por empresa, de la proporción de siete señales científicas: I+D interna o externa, personal de I+D, cooperación con universidades o centros, patentes, ideas de fuentes científicas, posgrados y apoyo de MinCiencias.</p><small>EDIT, capítulos II, IV, V y VI · Alhusen y Bennat (2020)</small></div>
+            <div style="--c:#27AE60"><b>Combinación</b><p>Entre las empresas con ACTI, porcentaje que combina prácticas DUI y STI (modo mixto).</p><small>Clasificación de modos · Jensen et al. (2007)</small></div>
+          </div>
+        </div>
+
+        <div class="imim-graficos">
+          <div>
+            <h4>1. Puntaje IMIM por tamaño de empresa</h4>
+            <p class="que">Tamaño por ingresos (Decreto 957 de 2019). Total de manufactura, servicios y comercio.</p>
+            <div class="lienzo" id="g-imim"></div>
+          </div>
+          <div>
+            <h4>2. De dónde proviene la diferencia: los cuatro componentes</h4>
+            <p class="que">Valor de cada componente (0 a 100) por tamaño. El IMIM es el promedio de las cuatro barras de cada tamaño.</p>
+            <div class="lienzo" id="g-imim-comp"></div>
+          </div>
+        </div>
+
+        <div class="imim-lectura">
+          <h4>Lectura de los resultados</h4>
+          <ul id="imim-lectura"></ul>
+        </div>
+
+        <details class="imim-alcance">
+          <summary>Origen de los datos, alcance y limitaciones</summary>
+          <ul>
+            <li><b>Fuente:</b> microdatos de la Encuesta de Desarrollo e Innovación Tecnológica del DANE: EDIT X (industria manufacturera, 2019-2020) y EDITS VIII (servicios y comercio, 2020-2021), procesados por el observatorio. Base: <span id="imim-n">12.658</span> MiPymes y <span id="imim-ng">2.952</span> grandes empresas.</li>
+            <li><b>Cobertura:</b> la EDIT es un censo de las empresas incluidas en las encuestas anuales del DANE, sin factores de expansión. Los resultados describen a la MiPyme formal y establecida, no al conjunto de micronegocios del país.</li>
+            <li><b>Subestimación del DUI:</b> el capítulo de fuentes de ideas y cooperación solo lo responden las empresas que innovaron o hicieron ACTI (cerca del 32 % de las MiPymes). Para las demás, dos de las tres dimensiones DUI no se observan.</li>
+            <li><b>Ponderación:</b> los cuatro componentes pesan lo mismo. Es una decisión metodológica del observatorio (versión 1.0) que se someterá a revisión externa y análisis de sensibilidad.</li>
+            <li><b>Interpretación:</b> el índice es descriptivo. Las diferencias entre grupos muestran asociaciones, no relaciones de causa y efecto.</li>
+            <li><b>Grupos pequeños:</b> los valores calculados con menos de 30 empresas se marcan como de baja confiabilidad en el archivo de datos.</li>
+          </ul>
+          <p class="imim-desc"><a href="datos/indice_imim.csv" download>Descargar indice_imim.csv</a> · <a href="datos/METODOLOGIA.md">Nota metodológica</a> · <a href="explorador/#logran">Ver el IMIM por sector e intensidad tecnológica en el explorador</a></p>
+        </details>
       </article>
     </div>
     <p class="grafico nota" style="background:none;border:0;padding:16px 0 0">Alcance: la EDIT es un censo de las empresas de las encuestas anuales del DANE, sin factores de expansión. Describe a la MiPyme formal y establecida, no a los micronegocios. El modo DUI puede estar subestimado porque no todas las empresas responden las preguntas de fuentes de ideas y cooperación; sus cifras deben leerse como un mínimo.</p>
@@ -246,13 +289,13 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261216f"></script>
-<script src="assets/js/ocim.js?v=20261216f"></script>
-<script src="assets/js/glosario.js?v=20261216f"></script>
-<script src="assets/js/iconos.js?v=20261216f"></script>
+<script src="assets/js/config.js?v=20261216h"></script>
+<script src="assets/js/ocim.js?v=20261216h"></script>
+<script src="assets/js/glosario.js?v=20261216h"></script>
+<script src="assets/js/iconos.js?v=20261216h"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261216f"></script>
-<script src="assets/js/hallazgos.js?v=20261216f"></script>
+<script src="assets/js/inicio.js?v=20261216h"></script>
+<script src="assets/js/hallazgos.js?v=20261216h"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();

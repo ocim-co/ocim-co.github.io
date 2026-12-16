@@ -104,6 +104,34 @@
     leyenda(el, [['Accesibilidad MiPyme alta', '#2E86DE'], ['Media', '#27AE60'], ['Baja', '#7C8AA0'], ['Nula', '#D64545']]);
   }
 
+  /* IMIM: componentes por tamaño (barras horizontales en HTML) y lectura */
+  const TAMS = ['Micro', 'Pequeña', 'Mediana', 'MiPymes', 'Grande'];
+  const CTAM = { Micro: '#9ED8B5', 'Pequeña': '#5CC28A', Mediana: '#27AE60', MiPymes: '#16263D', Grande: '#7C8AA0' };
+  const NTAM = { Micro: 'Micro', 'Pequeña': 'Pequeña', Mediana: 'Mediana', MiPymes: 'Total MiPymes', Grande: 'Grandes' };
+  const COMP = [['amplitud', 'Amplitud'], ['intensidad_dui', 'Intensidad DUI'], ['intensidad_sti', 'Intensidad STI'], ['combinacion', 'Combinación']];
+  function imimComp(el, rows) {
+    el.replaceChildren(); el.classList.add('ic');
+    const by = {}; rows.forEach((r) => (by[r.tamano] = r));
+    el.innerHTML = COMP.map(([k, n]) => '<div class="ic-g"><b>' + n + '</b>' + TAMS.map((t) => { const v = +by[t][k]; return '<div class="ic-f"><span>' + NTAM[t] + '</span><div class="ic-b"><i style="width:' + v + '%;background:' + CTAM[t] + '"></i></div><em>' + f1(v) + '</em></div>'; }).join('') + '</div>').join('');
+    el.querySelectorAll('.ic-b i').forEach((x, i) => { const w = x.style.width; x.style.width = '0'; setTimeout(() => { x.style.width = w; }, 100 + i * 25); });
+    leyenda(el, TAMS.map((t) => [NTAM[t], CTAM[t]]));
+  }
+  function imimLectura(rows, sect) {
+    const ul = document.getElementById('imim-lectura'); if (!ul) return;
+    const by = {}; rows.forEach((r) => (by[r.tamano] = r));
+    const m = by.MiPymes, g = by.Grande, v = (r, k) => +r[k];
+    const gaps = COMP.map(([k, n]) => ({ n: n.toLowerCase(), k, a: v(m, k), b: v(g, k), d: v(g, k) - v(m, k) })).sort((a, b) => b.d - a.d);
+    const L = [];
+    L.push('Las MiPymes obtienen <b>' + f1(v(m, 'imim')) + '</b> puntos frente a <b>' + f1(v(g, 'imim')) + '</b> de las grandes empresas. El puntaje aumenta con el tamaño: ' + f1(v(by.Micro, 'imim')) + ' en las micro, ' + f1(v(by['Pequeña'], 'imim')) + ' en las pequeñas y ' + f1(v(by.Mediana, 'imim')) + ' en las medianas.');
+    L.push('La mayor distancia entre MiPymes y grandes está en la <b>' + gaps[0].n + '</b> (' + f1(gaps[0].a) + ' frente a ' + f1(gaps[0].b) + '; ' + f1(gaps[0].d) + ' puntos) y en la <b>' + gaps[1].n + '</b> (' + f1(gaps[1].a) + ' frente a ' + f1(gaps[1].b) + '; ' + f1(gaps[1].d) + ' puntos). En las grandes, una mayor proporción de empresas reporta ACTI y, entre ellas, una mayor proporción combina práctica e investigación.');
+    L.push('En las MiPymes la intensidad DUI (' + f1(v(m, 'intensidad_dui')) + ') es ' + f1(v(m, 'intensidad_dui') / v(m, 'intensidad_sti')) + ' veces la intensidad STI (' + f1(v(m, 'intensidad_sti')) + '). En las grandes la relación es de ' + f1(v(g, 'intensidad_dui') / v(g, 'intensidad_sti')) + ' (' + f1(v(g, 'intensidad_dui')) + ' frente a ' + f1(v(g, 'intensidad_sti')) + '). En las MiPymes, la intensidad del aprendizaje práctico supera ampliamente a la de la investigación formal; en las grandes, ambas son más parejas.');
+    if (sect && sect.man && sect.ser) L.push('Por sector, las MiPymes de manufactura obtienen ' + f1(+sect.man.imim) + ' y las de servicios y comercio, ' + f1(+sect.ser.imim) + '. La diferencia proviene principalmente de la combinación de modos (' + f1(+sect.man.combinacion) + ' frente a ' + f1(+sect.ser.combinacion) + ').');
+    L.push('Las intensidades se promedian sobre todas las empresas del grupo, incluidas las que no reportan ACTI; por eso sus valores son bajos en todos los tamaños. Cifras del periodo 2019-2021.');
+    ul.innerHTML = L.map((x) => '<li>' + x + '</li>').join('');
+    const n = document.getElementById('imim-n'), ng = document.getElementById('imim-ng');
+    if (n) n.textContent = f0(+m.empresas); if (ng) ng.textContent = f0(+g.empresas);
+  }
+
   function cifra(id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; }
 
   d3.json('datos/resumen.json').then((R) => {
@@ -125,9 +153,11 @@
       const LBL = { 'MiPymes con ACTI': 'Todas las que hacen CTeI', 'Reciben recursos públicos para ACTI': 'Reciben recursos públicos', 'Apoyadas por MinCiencias, iNNpulsa o Bancóldex': 'MinCiencias, iNNpulsa o Bancóldex', 'Apoyadas por el SENA': 'Apoyadas por el SENA' };
       apiladas(document.getElementById('g-apoyo'), pob.map((p) => { const rs = R.alineacion.filter((r) => r.i === p); const v = {}; rs.forEach((r) => (v[r.g] = r.v)); return { label: LBL[p], n: rs[0] && rs[0].n, v }; }), { modos: M4, aria: 'Reparto por modo de las MiPymes con ACTI y de las apoyadas' });
       columnas(document.getElementById('g-imim'), ['Micro', 'Pequeña', 'Mediana', 'MiPymes', 'Grande'].map((t) => R.imim.find((r) => r.tamano === t)));
+      imimComp(document.getElementById('g-imim-comp'), R.imim);
       paletas(document.getElementById('g-conv'), R.conv);
     };
     dibujar();
+    d3.csv('datos/indice_imim.csv').then((C) => { const f = (e) => C.find((r) => r.encuesta === e && r.nivel === 'Todos' && r.tamano === 'MiPymes'); imimLectura(R.imim, { man: f('Manufactura'), ser: f('Servicios y comercio') }); }).catch(() => imimLectura(R.imim));
     let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(dibujar, 200); });
   }).catch((e) => { console.error(e); document.querySelectorAll('.lienzo').forEach((el) => (el.textContent = 'No se pudieron cargar los datos.')); });
 })();
