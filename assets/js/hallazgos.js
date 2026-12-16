@@ -1,4 +1,4 @@
-/* Hallazgos clave de la portada: cifra, mini gráfico, leyenda y conclusión. */
+/* Hallazgos clave de la portada: cifra, mini gráfico, leyenda y lectura. */
 (function () {
   const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['$', ''] });
   const f1 = loc.format(',.1f'); const pct = (v) => f1(v) + ' %';
@@ -101,17 +101,17 @@
         txt: 'Software, TIC y maquinaria son las actividades más comunes; la I+D interna la reporta menos de una de cada veinte. La adopción tecnológica es la actividad de CTeI más extendida entre las MiPymes.',
         g: (el) => barras(el, [['TIC, software y datos', C.adq], ['Maquinaria y equipo', C.adq], ['Asistencia técnica y consultoría', C.dui], ['I+D interna', C.sti], ['Formación y capacitación', C.dui]].map(([n, c]) => ({ n: n.replace('Asistencia técnica y consultoría', 'Asistencia técnica').replace('Formación y capacitación', 'Capacitación').replace('TIC, software y datos', 'TIC y software'), v: v(R.actividades, n), c })), { lab: 120 }) },
       { id: 'latam', ley: [['Colombia', '#27AE60'], ['Otros países', '#C9D3E1'], ['Promedio de América Latina y el Caribe (línea)', C.tinta]],  ico: 'region', ib: 'ib-mix', cifra: gcol ? gcol.puesto_regional + '.º de 17' : '—', titulo: 'Colombia ocupa una posición intermedia en América Latina',
-        txt: 'Es 7.ª de 17 economías en el Índice Global de Innovación 2026 (puesto ' + (gcol ? gcol.gii_2026_posicion : '') + ' del mundo), detrás de Chile, Brasil, México, Uruguay, Costa Rica y Argentina. En 2017 el ' + (col17 ? f1(+col17.producto_pequenas) : '') + ' % de sus pequeñas empresas lanzó un producto nuevo, por encima del promedio regional (' + f1(+lac.producto_pequenas) + ' %); la medición de 2023 la ubica en el último lugar. Ese cambio debe verificarse con la próxima ronda antes de extraer conclusiones, por un posible cambio en el cuestionario.',
+        txt: 'Es 7.ª de 17 economías en el Índice Global de Innovación 2026 (puesto ' + (gcol ? gcol.gii_2026_posicion : '') + ' del mundo), detrás de Chile, Brasil, México, Uruguay, Costa Rica y Argentina. En 2017 el ' + (col17 ? f1(+col17.producto_pequenas) : '') + ' % de sus pequeñas empresas lanzó un producto nuevo, por encima del promedio regional (' + f1(+lac.producto_pequenas) + ' %); la medición de 2023 la ubica en el último lugar. Ese cambio debe verificarse con la próxima ronda antes de interpretarlo, por un posible cambio en el cuestionario.',
 ancho: true,
         g: (el) => paises(el, ES),
         nota: 'Pequeñas empresas (5 a 19 empleados) que introdujeron un producto o servicio nuevo en los últimos tres años, última encuesta de cada país. Banco Mundial, Enterprise Surveys. La caída de Colombia en 2023 se repite en México y Paraguay, encuestados el mismo año, y puede reflejar un cambio en el cuestionario: se lee con cautela.' }
     ];
 
     H.forEach((h, i) => {
-      const a = document.createElement('article'); a.className = 'mh' + (h.ancho ? ' mh-ancho' : ''); a.id = 'hallazgo-' + h.id;
+      const a = document.createElement('article'); a.className = 'mh' + (h.ancho ? ' mh-ancho' : ''); a.id = 'hallazgo-' + h.id; a.setAttribute('data-lectura', 'Hallazgo ' + (i + 1));
       a.innerHTML = '<div class="mh-cab"><span class="ico-burbuja ' + h.ib + '">' + OCIM_ICONO(h.ico) + '</span><span class="mh-num">Hallazgo ' + (i + 1) + '</span></div>' +
         '<b class="mh-cifra">' + h.cifra + '</b><h3>' + h.titulo + '</h3><div class="mh-g"></div>' + (h.ley ? '<div class="leyenda mh-ley-l">' + h.ley.map(([n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join('') + '</div>' : '') + (h.nota ? '<p class="mh-nota">' + h.nota + '</p>' : '') +
-        '<p class="mh-txt"><span class="mh-etq">Conclusión</span>' + h.txt + '</p>';
+        '<p class="mh-txt">' + h.txt + '</p>';
       host.appendChild(a);
       try { h.g(a.querySelector('.mh-g')); } catch (e) { a.querySelector('.mh-g').textContent = ''; }
     });

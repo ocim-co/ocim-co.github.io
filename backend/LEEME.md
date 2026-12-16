@@ -35,3 +35,11 @@ los datos quedan en el navegador de cada visitante y se envían la próxima vez 
   buzón de datos personales. Si cambia el texto, suba `versionClausula` en `config.js`.
 - Verifique si la base de datos debe inscribirse en el Registro Nacional de Bases de Datos (RNBD) de la SIC
   como parte de las bases de la universidad.
+
+## Estadísticas de uso (desde 2026-12-16)
+
+- **Visitas**: una fila por página vista, con un identificador aleatorio del navegador, el tipo de organización y la ciudad del registro. Sin nombre ni correo.
+- **Lecturas**: una fila por sección leída (visible al menos 5 segundos y ocupando la mitad de la pantalla), con los segundos de lectura.
+- **Resumen** (pestaña privada): se crea sola al abrir la hoja o con el menú *Observatorio > Actualizar resumen*. Los filtros de la columna B (agrupar por semana, mes o año; fechas; tipo de organización; ciudad; página) recalculan los indicadores, las tablas y los gráficos.
+- **Consulta pública** (`?accion=resumen`): la usa la página `resumen/` del sitio. Devuelve solo cifras agregadas; los grupos de menos de 5 visitantes se suman en «Otros» o se ocultan. Se guarda en caché 10 minutos.
+- **Contador** (`?accion=contador`): total de visitas que se muestra en el pie del sitio.

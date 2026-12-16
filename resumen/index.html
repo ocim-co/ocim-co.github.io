@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen de uso · Observatorio Colombiano de Innovación en MiPymes</title>
+<meta name="description" content="Estadísticas agregadas y anónimas de las visitas al observatorio: por período, tipo de organización, ciudad y contenido consultado.">
+<script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261216i">
+</head>
+<body>
+<header data-ocim="barra" data-activo="resumen"></header>
+<main class="seccion rs">
+  <div class="contenedor">
+    <div class="rs-cab">
+      <div class="seccion-cab">
+        <span class="kicker">Resumen de uso</span>
+        <h1>Uso del observatorio</h1>
+        <p>Visitas y lecturas del sitio por período, tipo de organización, ciudad y contenido. Las cifras son agregadas y anónimas: no incluyen nombres ni correos, y los grupos de menos de 5 visitantes no se muestran.</p>
+      </div>
+      <div class="rs-contador" aria-live="polite"><b id="rs-total">—</b><span>visitas al observatorio</span><small id="rs-desde"></small></div>
+    </div>
+
+    <form class="rs-filtros" id="rs-filtros" aria-label="Filtros del resumen">
+      <fieldset class="rs-seg"><legend>Agrupar por</legend>
+        <label><input type="radio" name="agrupar" value="semana"><span>Semana</span></label>
+        <label><input type="radio" name="agrupar" value="mes" checked><span>Mes</span></label>
+        <label><input type="radio" name="agrupar" value="anio"><span>Año</span></label>
+      </fieldset>
+      <div class="campo"><label for="rs-periodo">Período</label>
+        <select id="rs-periodo" name="periodo">
+          <option value="todo">Todo</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Últimos 12 meses</option><option value="anio">Este año</option><option value="otro">Elegir fechas…</option>
+        </select></div>
+      <div class="campo rs-fechas" hidden><label for="rs-desde-f">Desde</label><input type="date" id="rs-desde-f" name="desde"></div>
+      <div class="campo rs-fechas" hidden><label for="rs-hasta-f">Hasta</label><input type="date" id="rs-hasta-f" name="hasta"></div>
+      <div class="campo"><label for="rs-tipo">Tipo de organización</label><select id="rs-tipo" name="tipo"><option value="">Todos</option></select></div>
+      <div class="campo"><label for="rs-ciudad">Ciudad</label><select id="rs-ciudad" name="ciudad"><option value="">Todas</option></select></div>
+      <div class="campo"><label for="rs-pagina">Página del sitio</label><select id="rs-pagina" name="pagina"><option value="">Todas</option></select></div>
+      <button type="reset" class="btn btn-sec btn-peq">Restablecer</button>
+    </form>
+
+    <p class="rs-estado" id="rs-estado" role="status" aria-live="polite">Cargando estadísticas…</p>
+
+    <div class="rs-kpi" id="rs-kpi">
+      <div style="--c:var(--sti)"><b data-k="visitas">—</b><span>Visitas (páginas vistas)</span></div>
+      <div style="--c:var(--dui)"><b data-k="visitantes">—</b><span>Visitantes distintos</span></div>
+      <div style="--c:var(--mix)"><b data-k="minutos">—</b><span>Minutos de lectura</span></div>
+      <div style="--c:var(--tinta)"><b data-k="registros">—</b><span>Registros nuevos</span></div>
+    </div>
+
+    <div class="rs-graficos">
+      <article class="grafico ancho rs-g"><h3>Visitas por período</h3><p class="que">Páginas vistas y visitantes distintos en cada período.</p>
+        <div class="leyenda"><span><i style="background:#2E86DE"></i>Visitas</span><span><i style="background:#F28C28"></i>Visitantes</span><span><i class="rs-oculto-i"></i>Menos de 5 visitantes (no se muestra)</span></div>
+        <div id="rs-serie" class="rs-serie"></div></article>
+      <article class="grafico rs-g"><h3>Contenido más leído</h3><p class="que">Minutos de lectura por sección (sección visible al menos 5 segundos).</p>
+        <div class="leyenda"><span><i style="background:#27AE60"></i>Minutos de lectura</span></div><div id="rs-secciones"></div></article>
+      <article class="grafico rs-g"><h3>Páginas más visitadas</h3><p class="que">Número de visitas a cada página del sitio.</p>
+        <div class="leyenda"><span><i style="background:#2E86DE"></i>Visitas</span></div><div id="rs-paginas"></div></article>
+      <article class="grafico rs-g"><h3>Tipo de organización</h3><p class="que">Visitas según el tipo de organización declarado en el registro.</p>
+        <div class="leyenda"><span><i style="background:#16263D"></i>Visitas</span></div><div id="rs-tipos"></div></article>
+      <article class="grafico rs-g"><h3>Ciudad</h3><p class="que">Visitas según la ciudad declarada en el registro.</p>
+        <div class="leyenda"><span><i style="background:#F28C28"></i>Visitas</span></div><div id="rs-ciudades"></div></article>
+      <article class="grafico rs-g"><h3>Dispositivo</h3><p class="que">Visitas desde celular o desde computador.</p>
+        <div class="leyenda"><span><i style="background:#7C8AA0"></i>Visitas</span></div><div id="rs-dispositivos"></div></article>
+      <article class="grafico rs-g rs-nota"><h3>Cómo se calculan</h3>
+        <ul>
+          <li><b>Visita:</b> cada vez que se abre una página del sitio.</li>
+          <li><b>Visitante:</b> un navegador distinto, identificado con un código aleatorio que no contiene datos personales.</li>
+          <li><b>Lectura:</b> tiempo en que una sección ocupa al menos la mitad de la pantalla, con la página activa. Se cuentan las secciones vistas 5 segundos o más.</li>
+          <li><b>Tipo de organización y ciudad:</b> los que la persona declaró al registrarse.</li>
+          <li><b>Reserva estadística:</b> los grupos con menos de 5 visitantes se suman en «Otros» o no se muestran.</li>
+          <li>Las cifras se actualizan cada 10 minutos. El registro de visitas comenzó el 16 de diciembre de 2026.</li>
+        </ul>
+        <p><a href="../privacidad.html">Política de tratamiento de datos</a></p></article>
+    </div>
+  </div>
+</main>
+<footer data-ocim="pie"></footer>
+<script src="../assets/js/config.js?v=20261216i"></script>
+<script src="../assets/js/ocim.js?v=20261216i"></script>
+<script src="../assets/js/glosario.js?v=20261216i"></script>
+<script src="resumen.js?v=20261216i"></script>
+</body>
+</html>

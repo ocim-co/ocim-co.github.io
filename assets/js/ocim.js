@@ -18,7 +18,7 @@
 
   /* ---------------- Encabezado y pie ---------------- */
   function barra(activo) {
-    const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['encuesta', 'encuesta/', 'Encuesta DUI'], ['acerca', 'index.html#acerca', 'Acerca'], ['aportes', 'aportes/', 'Aporte']];
+    const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['encuesta', 'encuesta/', 'Encuesta DUI'], ['resumen', 'resumen/', 'Resumen'], ['acerca', 'index.html#acerca', 'Acerca'], ['aportes', 'aportes/', 'Aporte']];
     return '<div class="contenedor"><a class="marca" href="' + RAIZ + 'index.html">' + LOGO() + '<span class="marca-n"><small>Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' + ALIADOS(false) +
       '<button class="tema-btn" type="button" data-ocim-tema aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro"></button><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button><nav class="menu" id="menu" aria-label="Principal">' +
       L.map(([id, href, t]) => '<a href="' + RAIZ + href + '"' + (id === activo ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
@@ -37,7 +37,7 @@
   function pie() {
     return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO() + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
       '<div class="pie-aliados">' + ALIADOS(true) + '</div><p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, como insumo para el diseño y la evaluación de la política de ciencia, tecnología e innovación.</p></div>' +
-      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li><li><a href="' + RAIZ + 'aportes/">Aporte</a></li></ul></div>' +
+      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li><li><a href="' + RAIZ + 'resumen/">Resumen de uso</a></li><li><a href="' + RAIZ + 'aportes/">Aporte</a></li></ul></div>' +
       '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
   }
@@ -79,11 +79,11 @@
     if (!CFG.endpoint || enviando) return false;
     enviando = true;
     try {
-      let cola = leer(K_COLA, []);
-      while (cola.length) {
+      // Se relee la cola en cada vuelta: otros envíos pueden sumarse mientras tanto.
+      for (let cola = leer(K_COLA, []); cola.length; cola = leer(K_COLA, [])) {
         // text/plain evita la consulta previa de CORS; Apps Script lee el cuerpo como texto.
         await fetch(CFG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cola[0]) });
-        cola.shift(); guardar(K_COLA, cola);
+        const resto = leer(K_COLA, []); resto.shift(); guardar(K_COLA, resto);
       }
       return true;
     } catch (e) { return false; } finally { enviando = false; }
@@ -95,8 +95,8 @@
   /* ---------------- Cláusula y registro ---------------- */
   function clausulaHTML() {
     const contacto = correosHTML(CFG.correoDatos) || 'los canales de atención publicados por la Universidad de la Costa';
-    return '<p><b>Autorización para el tratamiento de datos personales.</b> En cumplimiento de la Ley Estatutaria 1581 de 2012 y del Decreto 1377 de 2013 (compilado en el Decreto Único 1074 de 2015), autorizo de manera previa, expresa e informada a la ' + esc(CFG.responsable) + ', ' + esc(CFG.direccion) + ', como responsable, para que, a través del Observatorio Colombiano de Innovación en MiPymes y del centro CREATIO, recolecte, almacene, use y suprima mis datos de identificación y contacto (nombres, apellidos, correo electrónico, número de móvil, empresa y cargo) y el registro de mis accesos y observaciones en este sitio.</p>' +
-      '<p><b>Finalidades:</b> (1) conocer quién consulta el observatorio y elaborar estadísticas de uso; (2) recibir, analizar y responder las observaciones que envíe sobre cada sección; (3) contactarme en relación con esas observaciones; (4) informes institucionales con datos agregados, que no me identifican. Si lo autorizo aparte, también para (5) invitarme a eventos, encuestas, validaciones y boletines del observatorio.</p>' +
+    return '<p><b>Autorización para el tratamiento de datos personales.</b> En cumplimiento de la Ley Estatutaria 1581 de 2012 y del Decreto 1377 de 2013 (compilado en el Decreto Único 1074 de 2015), autorizo de manera previa, expresa e informada a la ' + esc(CFG.responsable) + ', ' + esc(CFG.direccion) + ', como responsable, para que, a través del Observatorio Colombiano de Innovación en MiPymes y del centro CREATIO, recolecte, almacene, use y suprima mis datos de identificación y contacto (nombres, apellidos, correo electrónico, número de móvil, empresa, cargo, tipo de organización y ciudad) y el registro de mis accesos, de las secciones que consulto y de mis observaciones en este sitio.</p>' +
+      '<p><b>Finalidades:</b> (1) conocer quién consulta el observatorio y elaborar estadísticas de uso; (2) recibir, analizar y responder las observaciones que envíe sobre cada sección; (3) contactarme en relación con esas observaciones; (4) informes institucionales y estadísticas públicas de uso con datos agregados y anónimos, que no me identifican. Si lo autorizo aparte, también para (5) invitarme a eventos, encuestas, validaciones y boletines del observatorio.</p>' +
       '<p><b>Encargados y transferencia:</b> los datos se guardan en servicios de Google (hojas de cálculo) y el sitio se aloja en GitHub Pages, con servidores fuera de Colombia. Autorizo esa transmisión a encargados que ofrecen niveles adecuados de protección. Los datos no se venden ni se ceden a terceros con fines comerciales.</p>' +
       '<p><b>Mis derechos (art. 8, Ley 1581):</b> conocer, actualizar y rectificar mis datos; pedir prueba de esta autorización; ser informado del uso dado; revocar la autorización o pedir la supresión cuando no se respeten los principios y deberes legales; presentar quejas ante la Superintendencia de Industria y Comercio; y acceder gratis a mis datos. Puedo ejercerlos a través de ' + contacto + '. Las consultas se atienden en máximo 10 días hábiles y los reclamos en 15 días hábiles.</p>' +
       '<p>No pedimos datos sensibles ni datos de menores de edad. Responder es facultativo, pero el registro es necesario para consultar el observatorio. Más detalles en la <a href="' + RAIZ + 'privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos del observatorio</a>.</p>';
@@ -109,9 +109,26 @@
     correo: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Escriba un correo válido, por ejemplo nombre@empresa.com.',
     movil: (v) => { const d = v.replace(/[\s().-]/g, ''); return /^(\+57)?3\d{9}$/.test(d) || /^\+\d{8,15}$/.test(d) || 'Escriba un móvil colombiano de 10 dígitos (3XX XXX XXXX) o un número internacional con +.'; },
     empresa: (v) => v.length >= 2 || 'Escriba la empresa u organización (o «Independiente»).',
-    cargo: (v) => v.length >= 2 || 'Escriba su cargo u ocupación.'
+    cargo: (v) => v.length >= 2 || 'Escriba su cargo u ocupación.',
+    tipo_org: (v) => v.length > 0 || 'Seleccione el tipo de organización.',
+    ciudad: (v) => /^[\p{L} '.-]{3,60}$/u.test(v) || 'Escriba la ciudad donde trabaja.'
   };
   const CAMPOS = [['nombres', 'Nombres', 'text', 'given-name'], ['apellidos', 'Apellidos', 'text', 'family-name'], ['correo', 'Correo electrónico', 'email', 'email'], ['movil', 'Número de móvil', 'tel', 'tel'], ['empresa', 'Empresa u organización', 'text', 'organization'], ['cargo', 'Cargo', 'text', 'organization-title']];
+
+  const TIPOS_ORG = ['Microempresa', 'Pequeña empresa', 'Mediana empresa', 'Gran empresa', 'Emprendimiento o independiente', 'Universidad o centro de investigación', 'Entidad de gobierno', 'Gremio o cámara de comercio', 'Estudiante', 'Otro'];
+  const CIUDADES = ['Barranquilla', 'Bogotá', 'Medellín', 'Cali', 'Cartagena', 'Santa Marta', 'Bucaramanga', 'Cúcuta', 'Pereira', 'Manizales', 'Armenia', 'Ibagué', 'Villavicencio', 'Pasto', 'Montería', 'Sincelejo', 'Valledupar', 'Riohacha', 'Neiva', 'Popayán', 'Tunja', 'Yopal', 'Quibdó', 'Florencia', 'Soledad', 'Malambo', 'Puerto Colombia', 'Soacha', 'Envigado', 'Itagüí', 'Bello', 'Rionegro', 'Palmira', 'Buenaventura', 'Tuluá', 'Floridablanca', 'Girón', 'Duitama', 'Sogamoso', 'Chía', 'Zipaquirá', 'Fuera de Colombia'];
+  const sinTilde = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function ciudadCanonica(v) {
+    const t = v.trim().replace(/\s+/g, ' '); const k = sinTilde(t);
+    const c = CIUDADES.find((x) => sinTilde(x) === k);
+    return c || t.replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  }
+  function camposExtra(previo) {
+    return '<div class="campo"><label for="r-tipo_org">Tipo de organización <span class="req" aria-hidden="true">*</span></label><select id="r-tipo_org" name="tipo_org" required aria-describedby="e-tipo_org"><option value="">Seleccione…</option>' +
+      TIPOS_ORG.map((t) => '<option' + (previo.tipo_org === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select><span class="error" id="e-tipo_org"></span></div>' +
+      '<div class="campo"><label for="r-ciudad">Ciudad <span class="req" aria-hidden="true">*</span></label><input id="r-ciudad" name="ciudad" type="text" list="l-ciudades" autocomplete="address-level2" required maxlength="60" value="' + esc(previo.ciudad || '') + '" aria-describedby="e-ciudad"><datalist id="l-ciudades">' +
+      CIUDADES.map((c) => '<option value="' + c + '">').join('') + '</datalist><span class="error" id="e-ciudad"></span></div>';
+  }
 
   function abrirRegistro(edicion) {
     if (document.querySelector('.reg-fondo')) return;
@@ -120,7 +137,7 @@
     fondo.innerHTML = '<div class="reg-caja" role="dialog" aria-modal="true" aria-labelledby="reg-t">' +
       '<div class="reg-cab">' + LOGO() + '<div><h2 id="reg-t">' + (edicion ? 'Sus datos de registro' : 'Bienvenido al Observatorio') + '</h2><p>Observatorio Colombiano de Innovación en MiPymes · Universidad de la Costa · CREATIO</p></div></div>' +
       '<div class="reg-cuerpo"><p>' + (edicion ? 'Puede corregir sus datos. Al guardarlos, enviaremos la actualización al observatorio.' : 'La consulta es gratuita. Para saber quién usa el observatorio y poder responder sus observaciones, le pedimos registrarse una sola vez en este navegador.') + '</p>' +
-      '<form novalidate><div class="campos">' + CAMPOS.map(([id, lab, type, ac]) => '<div class="campo"><label for="r-' + id + '">' + lab + ' <span class="req" aria-hidden="true">*</span></label><input id="r-' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '" required maxlength="120" value="' + esc(previo[id] || '') + '" aria-describedby="e-' + id + '"><span class="error" id="e-' + id + '"></span></div>').join('') + '</div>' +
+      '<form novalidate><div class="campos">' + CAMPOS.map(([id, lab, type, ac]) => '<div class="campo"><label for="r-' + id + '">' + lab + ' <span class="req" aria-hidden="true">*</span></label><input id="r-' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '" required maxlength="120" value="' + esc(previo[id] || '') + '" aria-describedby="e-' + id + '"><span class="error" id="e-' + id + '"></span></div>').join('') + camposExtra(previo) + '</div>' +
       '<div class="trampa" aria-hidden="true"><label>No llenar <input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="clausula" tabindex="0" aria-label="Texto de la autorización">' + clausulaHTML() + '</div>' +
       '<label class="check"><input type="checkbox" name="autoriza" required' + (previo.autoriza && previo.version_clausula === CFG.versionClausula ? ' checked' : '') + '><span>He leído y <b>autorizo el tratamiento de mis datos personales</b> para las finalidades 1 a 4 descritas. <span class="req" style="color:#C2410C">*</span></span></label>' +
@@ -136,7 +153,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = {}; let primero = null;
-      for (const [id] of CAMPOS) {
+      for (const id of CAMPOS.map((c) => c[0]).concat(['tipo_org', 'ciudad'])) {
         const inp = form.elements[id]; const v = inp.value.trim().replace(/\s+/g, ' '); d[id] = v;
         const r = VAL[id](v); const err = fondo.querySelector('#e-' + id);
         if (r !== true) { err.textContent = r; inp.setAttribute('aria-invalid', 'true'); primero = primero || inp; } else { err.textContent = ''; inp.removeAttribute('aria-invalid'); }
@@ -146,7 +163,7 @@
       else est.innerHTML = '';
       if (primero) { primero.focus(); return; }
       if (form.elements.website.value) { cerrar(); return; } // robot
-      d.correo = d.correo.toLowerCase(); d.movil = d.movil.replace(/[\s().-]/g, '');
+      d.ciudad = ciudadCanonica(d.ciudad); d.correo = d.correo.toLowerCase(); d.movil = d.movil.replace(/[\s().-]/g, '');
       Object.assign(d, { autoriza: true, comunicaciones: form.elements.comunicaciones.checked, version_clausula: CFG.versionClausula, fecha_autorizacion: new Date().toISOString() });
       guardar(K_REG, d);
       enviar(Object.assign(base(), { tipo: edicion ? 'actualizacion' : 'registro' }, d));
@@ -237,13 +254,75 @@
   });
   window.OCIM_preguntasDescarga = preguntasDescarga;
 
+  /* ---------------- Estadísticas de uso (anónimas) ----------------
+     Cada página vista y el tiempo de lectura por sección se envían con un identificador aleatorio
+     del navegador, el tipo de organización y la ciudad del registro; sin nombre ni correo. */
+  const idAleatorio = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 16);
+  function visitante() { let v = leer('ocim.vid', null); if (!v) { v = 'v' + idAleatorio(); guardar('ocim.vid', v); } return v; }
+  function sesionId() { try { let v = sessionStorage.getItem('ocim.sid'); if (!v) { v = 's' + idAleatorio(); sessionStorage.setItem('ocim.sid', v); } return v; } catch (e) { return ''; } }
+  const PAGINAS = { '': 'Inicio', 'index.html': 'Inicio', explorador: 'Explorador', encuesta: 'Encuesta DUI', aportes: 'Aporte', 'privacidad.html': 'Política de datos', resumen: 'Resumen' };
+  function nombrePagina() { const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '').split('/').pop(); return PAGINAS[p] || p || 'Inicio'; }
+  function anonimo() {
+    const r = registro() || {};
+    return { visitante: visitante(), sesion: sesionId(), pagina_nombre: nombrePagina(), tipo_org: r.tipo_org || '', ciudad: r.ciudad || '', dispositivo: window.matchMedia && matchMedia('(max-width: 760px)').matches ? 'Móvil' : 'Escritorio' };
+  }
+  function contarVisita() {
+    let ref = '';
+    try { if (document.referrer) { const h = new URL(document.referrer).host; if (h !== location.host) ref = h; } } catch (e) { /* sin referencia */ }
+    enviar(Object.assign({ tipo: 'visita', fecha: new Date().toISOString(), pagina: location.pathname + location.hash, referencia: ref }, anonimo()));
+  }
+  const tiempos = new Map(), activos = new Set();
+  function nombreSeccion(el) {
+    const d = el.getAttribute('data-lectura'); if (d) return d;
+    const h = el.querySelector('h1,h2,h3');
+    return (h ? h.textContent : el.id).replace(/\s+/g, ' ').trim().slice(0, 80);
+  }
+  function enviarLecturas() {
+    const l = [];
+    tiempos.forEach((t, k) => { if (t >= 5) { l.push({ s: k, t: t }); tiempos.delete(k); } });
+    if (!l.length || !CFG.endpoint) return;
+    const body = JSON.stringify(Object.assign({ tipo: 'lectura', fecha: new Date().toISOString(), pagina: location.pathname, secciones: l.slice(0, 40) }, anonimo()));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(CFG.endpoint, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) { /* sigue con fetch */ }
+    fetch(CFG.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).catch(() => {});
+  }
+  function medirLectura() {
+    if (!('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver((es) => es.forEach((e) => {
+      const visible = e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= innerHeight * 0.5);
+      if (visible) activos.add(e.target); else activos.delete(e.target);
+    }), { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    const marcar = () => document.querySelectorAll('main section[id], main article[id], [data-lectura]').forEach((el) => { if (!el.__ocimLec) { el.__ocimLec = 1; obs.observe(el); } });
+    marcar(); setTimeout(marcar, 1500); setTimeout(marcar, 4000);
+    setInterval(() => {
+      if (document.visibilityState !== 'visible' || document.querySelector('.reg-fondo')) return;
+      activos.forEach((el) => { if (!el.isConnected) { activos.delete(el); return; } const k = nombreSeccion(el); if (k) tiempos.set(k, (tiempos.get(k) || 0) + 1); });
+    }, 1000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarLecturas(); });
+    window.addEventListener('pagehide', enviarLecturas);
+  }
+  function contadorPie() {
+    const f = document.querySelector('.pie .legal'); if (!f || !CFG.endpoint) return;
+    const pintar = (n) => {
+      if (!(n > 0)) return;
+      const s = document.createElement('span'); s.className = 'contador';
+      s.innerHTML = '<a href="' + RAIZ + 'resumen/">' + Number(n).toLocaleString('es-CO') + ' visitas</a> al observatorio';
+      f.appendChild(s);
+    };
+    let c = null; try { c = sessionStorage.getItem('ocim.contador'); } catch (e) { /* sin almacenamiento */ }
+    if (c) { pintar(+c); return; }
+    fetch(CFG.endpoint + '?accion=contador').then((r) => r.json()).then((d) => { try { sessionStorage.setItem('ocim.contador', d.visitas || 0); } catch (e) { /* */ } pintar(d.visitas); }).catch(() => {});
+  }
+  window.OCIM_nombrePagina = nombrePagina;
+
   /* ---------------- Arranque ---------------- */
   montarMarco();
   window.OCIM_montarRetro();
   const libre = document.documentElement.hasAttribute('data-sin-registro');
   const r = registro();
-  if (!libre && !r) abrirRegistro(false);
-  else if (r && !sessionStorage.getItem(K_SES)) { // un acceso por sesión
+  medirLectura(); contadorPie();
+  if (!libre && !r) { abrirRegistro(false); document.addEventListener('ocim:registrado', contarVisita, { once: true }); }
+  else contarVisita();
+  if (r && !sessionStorage.getItem(K_SES)) { // un acceso por sesión
     sessionStorage.setItem(K_SES, '1');
     enviar(Object.assign(base(), { tipo: 'acceso' }, quien()));
   } else vaciarCola();

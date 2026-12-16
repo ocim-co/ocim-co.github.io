@@ -23,5 +23,5 @@ window.OCIM_CONFIG = {
   politicaInstitucional: 'https://www.cuc.edu.co/',
 
   // Versión de la cláusula. Súbala cada vez que cambie el texto: se pedirá autorizar de nuevo.
-  versionClausula: '2026-12-14'
+  versionClausula: '2026-12-16'
 };
