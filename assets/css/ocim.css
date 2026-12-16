@@ -45,7 +45,7 @@ h1{font-weight:900}h2{font-weight:700}h3{font-weight:700}
 .menu a.boton{background:var(--tinta-f);color:#fff;margin-left:6px}
 .menu a.boton:hover{background:var(--tinta-2)}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1100px){
   .menu-btn{display:block}
   .menu{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--fondo);border-bottom:1px solid var(--linea);padding:10px 24px 18px}
   .menu.abierto{display:flex}
@@ -324,7 +324,7 @@ body.bloqueado{overflow:hidden}
 .tema-btn:hover{background:#E8EBE4}
 [data-tema="oscuro"] .tema-btn:hover{background:#22324C}
 .tema-btn .ico{width:19px;height:19px}
-@media (max-width:860px){.tema-btn{margin-left:auto}.menu-btn{margin-left:8px}}
+@media (max-width:1100px){.tema-btn{margin-left:auto}.menu-btn{margin-left:8px}}
 [data-tema="oscuro"] .grafico .mensaje{background:#15302A}
 [data-tema="oscuro"] .g-tip{background:#1E2D46;color:#E6ECF4;border-color:#2A3B57}
 [data-tema="oscuro"] svg rect[fill="#D9DDD5"]{fill:#3A4A63}
@@ -363,3 +363,33 @@ body.bloqueado{overflow:hidden}
 .ac-preguntas{margin:0;padding-left:1.3em;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px 28px;line-height:1.5}
 .ac-preguntas li::marker{color:var(--dui-t);font-weight:900}
 @media (min-width:801px){.ac-objetivos{grid-template-columns:1fr 1fr}}
+/* Aportes y sugerencias */
+.ap-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.ap-intro h1{font-size:clamp(1.8rem,3vw,2.4rem);margin:8px 0 12px}
+.ap-tipos{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ap-tipos li{display:flex;gap:14px;align-items:flex-start;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+.ap-tipos li>span[data-icono]{display:inline-flex;flex:none;width:30px;height:30px;color:var(--sti-t)}
+.ap-tipos li>span[data-icono] svg{width:100%;height:100%}
+.ap-tipos li div{display:flex;flex-direction:column;gap:2px}
+.ap-tipos li div span{color:var(--texto-2);font-size:.93rem}
+.ap-form{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:26px 28px;display:grid;gap:16px}
+.ap-form .campo{display:flex;flex-direction:column;gap:6px}
+.ap-form label{font-weight:500}
+.ap-form small{color:var(--texto-2);font-weight:400}
+.ap-form select,.ap-form textarea{font:inherit;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--tinta)}
+.ap-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ap-pie .estado{color:var(--texto-2);font-size:.9rem;max-width:26rem}
+[data-tema="oscuro"] .ap-form select,[data-tema="oscuro"] .ap-form textarea{background:#0F1A2B;color:#E6ECF4;border-color:#2E4A6E}
+@media (max-width:860px){.ap-grid{grid-template-columns:1fr}}
+/* Preguntas al descargar */
+.desc-p{position:fixed;right:20px;bottom:20px;z-index:60;width:min(340px,calc(100vw - 40px));background:var(--blanco);border:1px solid var(--linea);border-radius:14px;box-shadow:0 12px 32px rgba(22,38,61,.18);padding:14px 16px}
+.desc-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.desc-x{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--texto-2)}
+.desc-p form{display:grid;gap:10px;margin-top:10px}
+.desc-p label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--texto-2)}
+.desc-p select{font:inherit;font-size:.9rem;padding:7px 9px;border:1px solid var(--linea);border-radius:8px;background:var(--fondo);color:var(--tinta)}
+.desc-pie{display:flex;justify-content:space-between;align-items:center}
+[data-tema="oscuro"] .desc-p select{background:#0F1A2B;color:#E6ECF4;border-color:#2E4A6E}
+.marca-n b{white-space:nowrap}
+@media (max-width:1440px) and (min-width:1101px){.menu{gap:2px}.menu a{padding:8px 9px;font-size:.9rem}.menu a.boton{margin-left:4px}}
+.desc-omitir{background:none;border:0;padding:0;font:inherit;font-size:.9rem;color:var(--texto-2);text-decoration:underline;cursor:pointer}

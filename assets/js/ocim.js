@@ -1,5 +1,5 @@
 /* OCIM · encabezado, pie, registro de visitantes con autorización de datos (Ley 1581 de 2012)
-   y retroalimentación por sección. Sin dependencias. */
+   aportes y preguntas breves al descargar datos. Sin dependencias. */
 (function () {
   'use strict';
   const CFG = window.OCIM_CONFIG || {};
@@ -18,7 +18,7 @@
 
   /* ---------------- Encabezado y pie ---------------- */
   function barra(activo) {
-    const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['encuesta', 'encuesta/', 'Encuesta DUI'], ['acerca', 'index.html#acerca', 'Acerca']];
+    const L = [['inicio', 'index.html', 'Inicio'], ['explorador', 'explorador/', 'Explorador'], ['datos', 'index.html#datos', 'Datos abiertos'], ['encuesta', 'encuesta/', 'Encuesta DUI'], ['acerca', 'index.html#acerca', 'Acerca'], ['aportes', 'aportes/', 'Aportes y sugerencias']];
     return '<div class="contenedor"><a class="marca" href="' + RAIZ + 'index.html">' + LOGO() + '<span class="marca-n"><small>Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' + ALIADOS(false) +
       '<button class="tema-btn" type="button" data-ocim-tema aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro"></button><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button><nav class="menu" id="menu" aria-label="Principal">' +
       L.map(([id, href, t]) => '<a href="' + RAIZ + href + '"' + (id === activo ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
@@ -37,7 +37,7 @@
   function pie() {
     return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO() + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
       '<div class="pie-aliados">' + ALIADOS(true) + '</div><p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, como insumo para el diseño y la evaluación de la política de ciencia, tecnología e innovación.</p></div>' +
-      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li></ul></div>' +
+      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li><li><a href="' + RAIZ + 'aportes/">Aportes y sugerencias</a></li></ul></div>' +
       '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
   }
@@ -207,6 +207,35 @@
   }
   function quien() { const r = registro() || {}; return { correo: r.correo || '', nombres: r.nombres || '', apellidos: r.apellidos || '', empresa: r.empresa || '' }; }
   window.OCIM_montarRetro = () => document.querySelectorAll('[data-retro]').forEach(montarRetro);
+
+  /* ---------------- Tres preguntas breves al descargar datos ---------------- */
+  const K_DESC = 'ocim.desc.preguntado';
+  function preguntasDescarga(archivo) {
+    if (sessionStorage.getItem(K_DESC) || document.querySelector('.desc-p')) return;
+    sessionStorage.setItem(K_DESC, '1');
+    const P = [['uso', '¿Para qué usará los datos?', ['Investigación o docencia', 'Diseño o evaluación de política', 'Gestión empresarial o gremial', 'Periodismo o divulgación', 'Otro']],
+      ['perfil', 'Usted pertenece a', ['Empresa', 'Academia', 'Gobierno', 'Gremio', 'Otro']],
+      ['encontro', '¿Encontró los datos que buscaba?', ['Sí', 'En parte', 'No']]];
+    const d = document.createElement('aside'); d.className = 'desc-p'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Preguntas breves sobre la descarga');
+    d.innerHTML = '<div class="desc-cab"><b>Tres preguntas breves (opcional)</b><button type="button" class="desc-x" aria-label="Cerrar">×</button></div><form>' +
+      P.map(([n, q, ops]) => '<label>' + q + '<select name="' + n + '"><option value="">Seleccione</option>' + ops.map((o) => '<option>' + o + '</option>').join('') + '</select></label>').join('') +
+      '<div class="desc-pie"><button type="button" class="enlace desc-omitir">Omitir</button><button class="btn btn-osc btn-peq" type="submit">Enviar</button></div></form>';
+    document.body.appendChild(d);
+    const cerrar = () => d.remove();
+    d.querySelector('.desc-x').onclick = cerrar; d.querySelector('.desc-omitir').onclick = cerrar;
+    d.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault(); const f = e.target.elements;
+      if (!f.uso.value && !f.perfil.value && !f.encontro.value) return cerrar();
+      enviar(Object.assign(base(), { tipo: 'retroalimentacion', seccion: 'descarga', titulo: archivo, utilidad: f.encontro.value, categoria: 'Uso: ' + (f.uso.value || 'sin respuesta') + ' · Perfil: ' + (f.perfil.value || 'sin respuesta'), comentario: '' }, quien()));
+      d.innerHTML = '<div class="desc-cab"><b>Gracias. Respuesta registrada.</b></div>'; setTimeout(cerrar, 2200);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (a.hasAttribute('download') || /\.(csv|json|xlsx|zip|cff)(\?|$)/i.test(h)) setTimeout(() => preguntasDescarga(h.split('/').pop().split('?')[0]), 400);
+  });
+  window.OCIM_preguntasDescarga = preguntasDescarga;
 
   /* ---------------- Arranque ---------------- */
   montarMarco();

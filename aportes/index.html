@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aportes y sugerencias · Observatorio Colombiano de Innovación en MiPymes</title>
+<meta name="description" content="Envíe al observatorio un posible error en un dato, una sugerencia o una solicitud de análisis.">
+<script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261216a">
+</head>
+<body>
+<header data-ocim="barra" data-activo="aportes"></header>
+<main class="seccion">
+  <div class="contenedor ap-grid">
+    <div class="seccion-cab ap-intro">
+      <span class="kicker">Aportes y sugerencias</span>
+      <h1>Ayúdenos a mejorar el observatorio</h1>
+      <p>Este espacio recibe observaciones sobre los datos, los análisis y el sitio. Cada aporte se registra, se revisa y, si usted lo autoriza, se responde por correo.</p>
+      <ul class="ap-tipos">
+        <li><span data-icono="alerta"></span><div><b>Error en un dato</b><span>Una cifra, una etiqueta o una fuente que no coincide.</span></div></li>
+        <li><span data-icono="ideas"></span><div><b>Sugerencia</b><span>Mejoras de contenido, presentación o facilidad de uso.</span></div></li>
+        <li><span data-icono="cruces"></span><div><b>Solicitud de análisis</b><span>Un cruce, un indicador o un grupo de empresas que quisiera ver.</span></div></li>
+      </ul>
+    </div>
+    <form class="ap-form" id="ap-form" novalidate>
+      <div class="campo">
+        <label for="ap-perfil">Perfil</label>
+        <select id="ap-perfil" name="perfil" required>
+          <option value="">Seleccione</option><option>Empresa</option><option>Academia</option><option>Gobierno</option><option>Gremio</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="ap-tipo">Tipo de aporte</label>
+        <select id="ap-tipo" name="tipo_aporte" required>
+          <option value="">Seleccione</option><option>Error en un dato</option><option>Sugerencia</option><option>Solicitud de análisis</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="ap-seccion">Sección relacionada <small>(opcional)</small></label>
+        <select id="ap-seccion" name="seccion">
+          <option value="general">General</option>
+          <option value="portada-hallazgos">Portada: diez hallazgos</option>
+          <option value="explorador">Explorador de datos</option>
+          <option value="analisis-comparativo">Análisis comparativo</option>
+          <option value="america-latina">Colombia en América Latina</option>
+          <option value="datos-abiertos">Datos abiertos y metodología</option>
+          <option value="encuesta-dui">Encuesta DUI</option>
+          <option value="acerca">Acerca</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="ap-comentario">Comentario</label>
+        <textarea id="ap-comentario" name="comentario" maxlength="2000" rows="6" required placeholder="Describa su aporte. Si se trata de un dato, indique la cifra, el gráfico y el filtro que tenía seleccionado."></textarea>
+      </div>
+      <div class="trampa" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" name="contacto" checked><span>Autorizo que me contacten por correo sobre este aporte.</span></label>
+      <div class="ap-pie">
+        <span class="estado" role="status" aria-live="polite">Se enviará con el nombre y el correo de su registro. Le pedimos no incluir datos sensibles.</span>
+        <button class="btn btn-pri" type="submit">Enviar aporte</button>
+      </div>
+    </form>
+  </div>
+</main>
+<footer data-ocim="pie"></footer>
+<script src="../assets/js/config.js?v=20261216a"></script>
+<script src="../assets/js/ocim.js?v=20261216a"></script>
+<script src="../assets/js/iconos.js?v=20261216a"></script>
+<script>
+(function(){
+  var f=document.getElementById('ap-form'), est=f.querySelector('.estado');
+  var p=new URLSearchParams(location.search).get('seccion'); if(p&&f.elements.seccion.querySelector('option[value="'+p+'"]')) f.elements.seccion.value=p;
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var E=f.elements;
+    if(E.website.value) return;
+    if(!E.perfil.value){est.textContent='Seleccione su perfil.';E.perfil.focus();return;}
+    if(!E.tipo_aporte.value){est.textContent='Seleccione el tipo de aporte.';E.tipo_aporte.focus();return;}
+    var t=E.comentario.value.trim(); if(t.length<5){est.textContent='Escriba su comentario antes de enviarlo.';E.comentario.focus();return;}
+    var r=(window.OCIM&&OCIM.registro())||{}, sel=E.seccion;
+    OCIM.enviar(Object.assign(OCIM.base(),{tipo:'retroalimentacion',seccion:'aportes · '+sel.value,titulo:sel.options[sel.selectedIndex].text,utilidad:'Perfil: '+E.perfil.value,categoria:E.tipo_aporte.value,comentario:t,acepta_contacto:E.contacto.checked,correo:r.correo||'',nombres:r.nombres||'',apellidos:r.apellidos||'',empresa:r.empresa||''}));
+    f.reset(); est.innerHTML='<b style="color:var(--mix-t)">Aporte registrado. Gracias por su contribución.</b>';
+  });
+})();
+</script>
+</body>
+</html>
