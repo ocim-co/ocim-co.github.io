@@ -8,7 +8,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/ocim.css?v=20261216a">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261216c">
 <style>
 .ox{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px;margin:0 auto}
 .ox h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
@@ -72,7 +72,7 @@
 .ox-foot{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 @media print{.ox-sec[hidden]{display:block!important;break-before:page}.ox-tabs,.ox-filtros{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/css/explorador.css?v=20261216a">
+<link rel="stylesheet" href="../assets/css/explorador.css?v=20261216c">
 </head>
 <body>
 <header data-ocim="barra" data-activo="explorador"></header>
@@ -154,7 +154,7 @@
   </div>
 
   <h2 id="lectura">Antes de mirar los datos: tres ideas</h2>
-  <div class="ox-pasos">
+  <div class="ox-pasos no-def">
     <div class="ox-paso"><h3>ACTI</h3><p>Actividades de ciencia, tecnología e innovación: investigar (I+D), comprar maquinaria o software para innovar, diseñar, capacitar al personal, contratar asesoría o mejorar cómo se vende. Es el esfuerzo; la innovación es el resultado.</p></div>
     <div class="ox-paso"><h3>Modo STI: innovar investigando</h3><p>La empresa hace I+D, tiene personal de investigación, coopera con universidades o centros, o patenta. Es el modo que recogen la mayoría de los indicadores tradicionales de CTeI.</p></div>
     <div class="ox-paso"><h3>Modo DUI: innovar haciendo, usando e interactuando</h3><p>La empresa aprende de su propia operación, de sus clientes y de sus proveedores: capacita, diseña, ajusta procesos. Exige práctica en al menos dos de tres frentes (interno, con usuarios, externo).</p></div>
@@ -198,7 +198,7 @@
 <!-- ============ 2 CÓMO ============ -->
 <section class="ox-sec" id="como" data-sec="como" hidden>
   <h2>2. ¿Cómo innovan?</h2>
-  <div class="ox-leg" id="leyenda-modos"><span><i data-color="0"></i>STI (investigación)</span><span><i data-color="1"></i>DUI (práctica e interacción)</span><span><i data-color="2"></i>Adquisición de tecnología</span><span><i data-color="3"></i>Otro</span></div>
+  <div class="ox-leg" id="leyenda-modos"><span><i data-color="1"></i>STI (investigación)</span><span><i data-color="2"></i>DUI (práctica e interacción)</span><span><i data-color="3"></i>Adquisición de tecnología</span></div>
   <div class="ox-grid">
     <article class="ox-card" id="g-actividades">
       <h3>¿En qué actividades invierten?</h3>
@@ -510,7 +510,7 @@
 </section>
 
 <!-- ============ MÉTODO ============ -->
-<section class="ox-sec" id="metodo" data-sec="metodo" hidden>
+<section class="ox-sec no-def" id="metodo" data-sec="metodo" hidden>
   <h2>Método y glosario</h2>
   <details open><summary>Fuentes y cobertura</summary><p>EDIT X (manufactura, 2019-2020, catálogo 868 del DANE) y EDITS VIII (servicios y comercio, 2020-2021, catálogo 867), procesadas desde microdatos por el observatorio. Son censos de los directorios de las encuestas anuales, sin factores de expansión. El tamaño se asigna por ingresos según el Decreto 957 de 2019. El contexto viene del Registro Estadístico de Empresas 2024 (DANE), el IDIC 2024 (DNP), el perfil de Colombia de la OMPI 2025 y los términos de referencia de cada instrumento.</p></details>
   <details><summary>Cómo se definen los modos</summary><p>STI: al menos una práctica de investigación (I+D interna o externa, personal de I+D, cooperación con universidades o centros, patentes). DUI: prácticas en al menos dos de tres dimensiones (interna, con usuarios, externa), según Reher, Thomä y Bizer (2026). Mixto: ambos. Solo adquisición: compra de maquinaria, equipo o software sin las prácticas anteriores. Las intensidades son índices de 0 a 100.</p></details>
@@ -524,16 +524,17 @@
 </div>
 </main>
 <footer data-ocim="pie"></footer>
-<script src="../assets/js/config.js?v=20261216a"></script>
-<script src="../assets/js/ocim.js?v=20261216a"></script>
-<script src="../assets/js/iconos.js?v=20261216a"></script>
+<script src="../assets/js/config.js?v=20261216c"></script>
+<script src="../assets/js/ocim.js?v=20261216c"></script>
+<script src="../assets/js/glosario.js?v=20261216c"></script>
+<script src="../assets/js/iconos.js?v=20261216c"></script>
 <script src="../assets/js/d3.min.js"></script>
-<script src="../assets/js/dash-shim.js?v=20261216a"></script>
-<script src="ox.js?v=20261216a"></script>
-<script src="ox2.js?v=20261216a"></script>
-<script src="oxdui.js?v=20261216a"></script>
-<script src="oxcruces.js?v=20261216a"></script>
-<script src="oxleyendas.js?v=20261216a"></script>
+<script src="../assets/js/dash-shim.js?v=20261216c"></script>
+<script src="ox.js?v=20261216c"></script>
+<script src="ox2.js?v=20261216c"></script>
+<script src="oxdui.js?v=20261216c"></script>
+<script src="oxcruces.js?v=20261216c"></script>
+<script src="oxleyendas.js?v=20261216c"></script>
 <script>window.addEventListener('hashchange',function(){var t=document.querySelector('[data-tab="'+location.hash.slice(1)+'"]');if(t&&t.getAttribute('aria-selected')!=='true'){t.click();}});</script>
 </body>
 </html>
