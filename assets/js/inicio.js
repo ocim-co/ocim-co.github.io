@@ -21,23 +21,25 @@
   const ancho = (el) => Math.max(280, el.clientWidth || 560);
 
   /* 1. Waffle: de cada 100 MiPymes */
-  function waffle(el, modo) {
+  /* 1. Dos niveles: empresas con y sin ACTI, y reparto por modo de las que sí tienen */
+  function dosNiveles(el, modo) {
     el.replaceChildren();
     const v = ORDEN.map((m) => ({ m, v: (modo.find((r) => r.i === m) || {}).v || 0 }));
-    // Reparto en 100 celdas por restos mayores
-    const base = v.map((d) => ({ ...d, c: Math.floor(d.v), r: d.v - Math.floor(d.v) }));
-    let falta = 100 - d3.sum(base, (d) => d.c);
-    base.slice().sort((a, b) => b.r - a.r).forEach((d) => { if (falta > 0) { d.c++; falta--; } });
-    const celdas = []; base.forEach((d) => { for (let i = 0; i < d.c; i++) celdas.push(d); });
-    const W = Math.min(ancho(el), 420), g = 3, s = (W - 9 * g) / 10;
-    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + W).attr('role', 'img')
-      .attr('aria-label', 'De cada 100 MiPymes: ' + v.map((d) => NOM[d.m] + ' ' + f1(d.v)).join('; '));
-    const r = svg.selectAll('rect').data(celdas).join('rect')
-      .attr('x', (d, i) => (i % 10) * (s + g)).attr('y', (d, i) => Math.floor(i / 10) * (s + g))
-      .attr('width', s).attr('height', s).attr('rx', 4).attr('fill', (d) => COL[d.m]).style('opacity', 0);
-    r.transition().delay((d, i) => i * 8).duration(300).style('opacity', 1);
-    conTip(el, r, (d) => NOM[d.m] + ': ' + pct(d.v) + ' de las MiPymes');
-    leyenda(el, v.map((d) => [NOM[d.m] + ' · ' + pct(d.v), COL[d.m]]));
+    const sin = v.find((d) => d.m === 'Sin ACTI identificable').v, con = 100 - sin;
+    const modos = v.filter((d) => d.m !== 'Sin ACTI identificable').sort((a, b) => b.v - a.v).map((d) => ({ ...d, p: con ? (100 * d.v) / con : 0 }));
+    const e = (t) => String(t);
+    const corto = { 'Mixto STI+DUI': 'Mixto', STI: 'STI', DUI: 'DUI', 'Solo adquisición de tecnología': 'Adq.' };
+    el.classList.add('dn');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'De cada 100 MiPymes, ' + f1(sin) + ' sin actividades de CTeI y ' + f1(con) + ' con actividades. De estas: ' + modos.map((d) => NOM[d.m] + ' ' + f1(d.p) + ' %').join('; '));
+    el.innerHTML = '' +
+      '<div class="dn-bar"><div class="dn-sin" style="width:' + sin + '%">' + f1(sin) + ' sin actividades de CTeI</div><div class="dn-con" style="width:' + con + '%">' + f1(con) + '</div></div>' +
+      '<div class="dn-emb" style="clip-path:polygon(' + sin + '% 0,100% 0,100% 100%,0 100%)"></div>' +
+      '<div class="dn-lbl">Las ' + f1(con) + ' con alguna actividad de CTeI, según su modo</div>' +
+      '<div class="dn-bar dn-modos">' + modos.map((d) => '<div data-m="' + e(d.m) + '" style="width:' + d.p + '%;background:' + COL[d.m] + '">' + (d.p >= 14 ? corto[d.m] + ' ' + f0(d.p) + ' %' : '') + '</div>').join('') + '</div>';
+    el.querySelectorAll('.dn-modos > div').forEach((x, i) => { x.style.transform = 'scaleX(0)'; setTimeout(() => { x.style.transform = 'scaleX(1)'; }, 150 + i * 120); });
+    conTip(el, d3.select(el).selectAll('.dn-modos > div').data(modos), (d) => NOM[d.m] + ': ' + f1(d.p) + ' % de las MiPymes con ACTI (' + f1(d.v) + ' de cada 100 MiPymes)');
+    leyenda(el, modos.map((d) => [NOM[d.m] + ' · ' + f1(d.p) + ' % (' + f1(d.v) + ' de cada 100)', COL[d.m]]));
   }
 
   /* 2 y 3. Barras apiladas al 100 % */
@@ -114,7 +116,7 @@
     cifra('k-imim', f1(+mip.imim) + ' frente a ' + f1(+gr.imim));
 
     const dibujar = () => {
-      waffle(document.getElementById('g-waffle'), R.modo.MiPymes);
+      dosNiveles(document.getElementById('g-waffle'), R.modo.MiPymes);
       // Entre las que hacen ACTI, por tamaño
       const T = ['Micro', 'Pequeña', 'Mediana', 'Grande'];
       const M4 = ORDEN.slice(0, 4);

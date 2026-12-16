@@ -407,3 +407,16 @@ body.bloqueado{overflow:hidden}
 [data-tema="oscuro"] .def-globo b{color:#F5A65B}
 .mh-ancho,.mh-ancho .mh-g{min-width:0;max-width:100%}
 .def{display:inline!important;margin:0!important}
+/* Gráfico de dos niveles */
+.dn{display:flex;flex-direction:column}
+.dn-lbl{font-size:.88rem;color:var(--texto-2);margin:4px 0 6px}
+.dn-bar{display:flex;height:42px;border-radius:9px;overflow:hidden}
+.dn-bar>div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84rem;color:#fff;white-space:nowrap;overflow:hidden;min-width:0;transform-origin:left;transition:transform .5s ease}
+.dn-sin{background:#DADDD6;color:#16263D!important}
+.dn-con{background:#16263D}
+.dn-emb{height:34px;background:#E6E9E2;margin-bottom:6px}
+.dn-modos{height:58px}
+[data-tema="oscuro"] .dn-sin{background:#33415A;color:#E6ECF4!important}
+[data-tema="oscuro"] .dn-con{background:#6FB1F0;color:#0B1422}
+[data-tema="oscuro"] .dn-emb{background:#22324C}
+.dn .leyenda{margin-top:12px}

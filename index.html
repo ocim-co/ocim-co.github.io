@@ -12,7 +12,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261216d">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261216f">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -87,7 +87,7 @@
     <div class="graficos">
       <article class="grafico">
         <h3>De cada 100 MiPymes encuestadas</h3>
-        <p class="que">Cada cuadro es una empresa de cada cien, según su modo de innovación.</p>
+        <p class="que">Primero, cuántas reportaron actividades de ciencia, tecnología e innovación (ACTI); luego, cómo se reparten esas empresas entre los modos.</p>
         <div class="lienzo" id="g-waffle"></div>
         <p class="mensaje">Cerca de 8 de cada 10 no reportaron actividades de CTeI. Entre las que sí lo hicieron, el modo DUI es el más frecuente.</p>
       </article>
@@ -246,13 +246,13 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261216d"></script>
-<script src="assets/js/ocim.js?v=20261216d"></script>
-<script src="assets/js/glosario.js?v=20261216d"></script>
-<script src="assets/js/iconos.js?v=20261216d"></script>
+<script src="assets/js/config.js?v=20261216f"></script>
+<script src="assets/js/ocim.js?v=20261216f"></script>
+<script src="assets/js/glosario.js?v=20261216f"></script>
+<script src="assets/js/iconos.js?v=20261216f"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261216d"></script>
-<script src="assets/js/hallazgos.js?v=20261216d"></script>
+<script src="assets/js/inicio.js?v=20261216f"></script>
+<script src="assets/js/hallazgos.js?v=20261216f"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();
