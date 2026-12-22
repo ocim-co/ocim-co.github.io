@@ -21,8 +21,9 @@
     const sin = OX.find(r, 'Sin ACTI identificable'); const act = r.filter((d) => d.label !== 'Sin ACTI identificable' && okv(d));
     if (!okv(sin) || !act.length) return sinDatos(el);
     const t = act.sort((a, b) => b.value - a.value)[0]; const tot = act.reduce((s, d) => s + d.value, 0);
+    const im = (dash.data('imim').data || []).find((x) => x.encuesta === OX.st.enc && x.nivel === OX.st.niv && x.tamano === OX.st.tam);
     const dui = (OX.find(r, 'DUI') || {}).value || 0, mix = (OX.find(r, 'Mixto STI+DUI') || {}).value || 0;
-    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI están en modos basados en la práctica (DUI o mixto).';
+    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(im && im.peso_dui_en_acti !== '' ? +im.peso_dui_en_acti : tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI están en modos basados en la práctica (DUI o mixto).';
   });
 
   // 2. Actividades

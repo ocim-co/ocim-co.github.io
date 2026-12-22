@@ -4,8 +4,8 @@ message: "Si usa estos datos, cítelos así."
 type: dataset
 authors:
   - name: "Universidad de la Costa, CREATIO"
-version: "2026-12-11"
-date-released: "2026-12-11"
+version: "2026-12-22"
+date-released: "2026-12-22"
 license: CC-BY-4.0
 keywords: [innovación, MiPymes, Colombia, DUI, STI, EDIT, Manual de Oslo]
 references:

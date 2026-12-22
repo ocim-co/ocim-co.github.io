@@ -22,11 +22,11 @@
 
   /* 1. Waffle: de cada 100 MiPymes */
   /* 1. Dos niveles: empresas con y sin ACTI, y reparto por modo de las que sí tienen */
-  function dosNiveles(el, modo) {
+  function dosNiveles(el, modo, reparto) {
     el.replaceChildren();
     const v = ORDEN.map((m) => ({ m, v: (modo.find((r) => r.i === m) || {}).v || 0 }));
     const sin = v.find((d) => d.m === 'Sin ACTI identificable').v, con = 100 - sin;
-    const modos = v.filter((d) => d.m !== 'Sin ACTI identificable').sort((a, b) => b.v - a.v).map((d) => ({ ...d, p: con ? (100 * d.v) / con : 0 }));
+    const modos = v.filter((d) => d.m !== 'Sin ACTI identificable').sort((a, b) => b.v - a.v).map((d) => { const r = (reparto || []).find((x) => x.i === 'MiPymes con ACTI' && x.g === d.m); return { ...d, p: r ? r.v : con ? (100 * d.v) / con : 0 }; });
     const e = (t) => String(t);
     const corto = { 'Mixto STI+DUI': 'Mixto', STI: 'STI', DUI: 'DUI', 'Solo adquisición de tecnología': 'Adq.' };
     el.classList.add('dn');
@@ -144,7 +144,7 @@
     cifra('k-imim', f1(+mip.imim) + ' frente a ' + f1(+gr.imim));
 
     const dibujar = () => {
-      dosNiveles(document.getElementById('g-waffle'), R.modo.MiPymes);
+      dosNiveles(document.getElementById('g-waffle'), R.modo.MiPymes, R.alineacion);
       // Entre las que hacen ACTI, por tamaño
       const T = ['Micro', 'Pequeña', 'Mediana', 'Grande'];
       const M4 = ORDEN.slice(0, 4);
