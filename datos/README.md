@@ -2,13 +2,13 @@
 
 Indicadores sobre cómo innovan las MiPymes colombianas (modos STI, DUI y Mixto), qué actividades de CTeI realizan y qué resultados obtienen, calculados con los microdatos de la EDIT X (manufactura 2019-2020) y la EDITS VIII (servicios y comercio 2020-2021) del DANE.
 
-Universidad de la Costa · CREATIO · Versión 2026-12-11 · Licencia CC BY 4.0
+Universidad de la Costa · CREATIO · Versión 2026-12-22 · Licencia CC BY 4.0
 
 ## Archivos
 
 | Archivo | Contenido |
 | --- | --- |
-| `indicadores_edit.csv` | Todos los indicadores del tablero, en formato largo (54.866 filas). |
+| `indicadores_edit.csv` | Todos los indicadores del tablero, en formato largo (54.866 filas). No incluye alojamiento, aguas residuales ni residuos (ver `METODOLOGIA.md`, sección 7). |
 | `sectores_mipyme.csv` | Modos y resultados por división CIIU, divisiones con 30 o más MiPymes. |
 | `sectores_estadisticas.csv` | Estadísticas de 36 sectores con intervalo, comparación con el resto de la encuesta y prueba ajustada (76 indicadores por sector). |
 | `sectores_fichas.json` | Los mismos datos, en el formato que usa la página `sectores/`. |

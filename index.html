@@ -41,9 +41,9 @@
 
 <section class="cifras" aria-label="Cifras clave">
   <div class="contenedor cifras-grid">
-    <div class="cifra" style="--c:#16263D"><b id="k-empresas">12.658</b><span>MiPymes analizadas con la EDIT del DANE (2019-2021)</span></div>
-    <div class="cifra" style="--c:#7C8AA0"><b id="k-sinacti">77,5 %</b><span>no realizó ninguna actividad de ciencia, tecnología e innovación</span></div>
-    <div class="cifra" style="--c:#F28C28"><b id="k-dui">73,3 %</b><span>de las que sí innovan aprende en la práctica (modo DUI o mixto)</span></div>
+    <div class="cifra" style="--c:#16263D"><b id="k-empresas">12.180</b><span>MiPymes analizadas con la EDIT del DANE (2019-2021)</span></div>
+    <div class="cifra" style="--c:#7C8AA0"><b id="k-sinacti">77,7 %</b><span>no realizó ninguna actividad de ciencia, tecnología e innovación</span></div>
+    <div class="cifra" style="--c:#F28C28"><b id="k-dui">72,1 %</b><span>de las que sí innovan aprende en la práctica (modo DUI o mixto)</span></div>
     <div class="cifra" style="--c:#2E86DE"><b id="k-publico">0,9 %</b><span>usó recursos públicos para sus actividades de innovación</span></div>
   </div>
 </section>
@@ -148,9 +148,11 @@
         <details class="imim-alcance">
           <summary>Origen de los datos, alcance y limitaciones</summary>
           <ul>
-            <li><b>Fuente:</b> microdatos de la Encuesta de Desarrollo e Innovación Tecnológica del DANE: EDIT X (industria manufacturera, 2019-2020) y EDITS VIII (servicios y comercio, 2020-2021), procesados por el observatorio. Base: <span id="imim-n">12.658</span> MiPymes y <span id="imim-ng">2.952</span> grandes empresas.</li>
+            <li><b>Fuente:</b> microdatos de la Encuesta de Desarrollo e Innovación Tecnológica del DANE: EDIT X (industria manufacturera, 2019-2020) y EDITS VIII (servicios y comercio, 2020-2021), procesados por el observatorio. Base: <span id="imim-n">12.180</span> MiPymes y <span id="imim-ng">2.945</span> grandes empresas.</li>
             <li><b>Cobertura:</b> la EDIT es un censo de las empresas incluidas en las encuestas anuales del DANE, sin factores de expansión. Los resultados describen a la MiPyme formal y establecida, no al conjunto de micronegocios del país.</li>
-            <li><b>Subestimación del DUI:</b> el capítulo de fuentes de ideas y cooperación solo lo responden las empresas que innovaron o hicieron ACTI (cerca del 32 % de las MiPymes). Para las demás, dos de las tres dimensiones DUI no se observan.</li>
+            <li><b>Actividades excluidas:</b> alojamiento, aguas residuales y residuos (CIIU 55, 37 y 38; 478 MiPymes y 7 grandes). En ellas, grupos de empresas comparten cifras idénticas de ingresos e inversión, por lo que no se puede determinar su tamaño ni su modo.</li>
+            <li><b>Referencia de las grandes:</b> el 18 % de las grandes empresas tiene una inversión idéntica a la de otras, por lo que su puntaje y su proporción de modo mixto pueden estar sobrestimados. La distancia con las MiPymes se debe leer como orden de magnitud.</li>
+            <li><b>Subestimación del DUI:</b> el capítulo de fuentes de ideas y cooperación solo lo responden las empresas que innovaron o hicieron ACTI (cerca del 27 % de las MiPymes). Para las demás, dos de las tres dimensiones DUI no se observan.</li>
             <li><b>Ponderación:</b> los cuatro componentes pesan lo mismo. Es una decisión metodológica del observatorio (versión 1.0) que se someterá a revisión externa y análisis de sensibilidad.</li>
             <li><b>Interpretación:</b> el índice es descriptivo. Las diferencias entre grupos muestran asociaciones, no relaciones de causa y efecto.</li>
             <li><b>Grupos pequeños:</b> los valores calculados con menos de 30 empresas se marcan como de baja confiabilidad en el archivo de datos.</li>
@@ -159,7 +161,7 @@
         </details>
       </article>
     </div>
-    <p class="grafico nota" style="background:none;border:0;padding:16px 0 0">Alcance: la EDIT es un censo de las empresas de las encuestas anuales del DANE, sin factores de expansión. Describe a la MiPyme formal y establecida, no a los micronegocios. El modo DUI puede estar subestimado porque no todas las empresas responden las preguntas de fuentes de ideas y cooperación; sus cifras deben leerse como un mínimo.</p>
+    <p class="grafico nota" style="background:none;border:0;padding:16px 0 0">Alcance: la EDIT es un censo de las empresas de las encuestas anuales del DANE, sin factores de expansión. Describe a la MiPyme formal y establecida, no a los micronegocios. El modo DUI puede estar subestimado porque no todas las empresas responden las preguntas de fuentes de ideas y cooperación; sus cifras deben leerse como un mínimo. No se incluyen alojamiento, aguas residuales ni residuos, porque en esas actividades grupos de empresas comparten cifras idénticas (<a href="datos/METODOLOGIA.md">nota metodológica</a>).</p>
   </div>
 </section>
 
@@ -295,8 +297,8 @@
 <script src="assets/js/glosario.js?v=20261222a"></script>
 <script src="assets/js/iconos.js?v=20261222a"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261222a"></script>
-<script src="assets/js/hallazgos.js?v=20261222a"></script>
+<script src="assets/js/inicio.js?v=20261222b"></script>
+<script src="assets/js/hallazgos.js?v=20261222b"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();
