@@ -12,7 +12,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ocim.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/ocim.css?v=20261222b">
 </head>
 <body>
 <header data-ocim="barra" data-activo="inicio"></header>
@@ -106,9 +106,9 @@
 
       <article class="grafico">
         <h3>¿Qué tan alineadas están las convocatorias con el modo DUI?</h3>
-        <p class="que">Calificación del observatorio (0 a 100) de ocho instrumentos vigentes de CTeI. El color indica qué tan accesible es para una MiPyme.</p>
+        <p class="que">Calificación del observatorio (0 a 100) de instrumentos de CTeI de 2026 y de las últimas ediciones halladas, revisados al 21 de diciembre de 2026. El color indica qué tan accesible es cada uno para una MiPyme.</p>
         <div class="lienzo" id="g-conv"></div>
-        <p class="mensaje">En esta calificación, los instrumentos con más recursos exigen capacidades de investigación y obtienen menor alineación con el modo DUI.</p>
+        <p class="mensaje">La diferencia se observa sobre todo en el acceso: los instrumentos que exigen trayectoria científica admiten a la MiPyme como aliada, y los de asistencia y formación, como beneficiaria directa. La alineación promedio de ambos grupos es similar.</p>
       </article>
       <article class="grafico imim" id="imim">
         <div class="imim-cab">
@@ -289,13 +289,13 @@
 </main>
 
 <footer data-ocim="pie"></footer>
-<script src="assets/js/config.js?v=20261222a"></script>
-<script src="assets/js/ocim.js?v=20261222a"></script>
-<script src="assets/js/glosario.js?v=20261222a"></script>
-<script src="assets/js/iconos.js?v=20261222a"></script>
+<script src="assets/js/config.js?v=20261222b"></script>
+<script src="assets/js/ocim.js?v=20261222b"></script>
+<script src="assets/js/glosario.js?v=20261222b"></script>
+<script src="assets/js/iconos.js?v=20261222b"></script>
 <script src="assets/js/d3.min.js"></script>
-<script src="assets/js/inicio.js?v=20261222a"></script>
-<script src="assets/js/hallazgos.js?v=20261222a"></script>
+<script src="assets/js/inicio.js?v=20261222b"></script>
+<script src="assets/js/hallazgos.js?v=20261222b"></script>
 <script>
 (function(){var K=(window.OCIM_CONFIG||{}).contacto,el=document.getElementById('contacto');if(!K||!el)return;var e=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
 el.innerHTML='<span class="ico-burbuja ib-tinta">'+OCIM_ICONO('contacto')+'</span><div><span class="kicker">Contacto</span><b>'+e(K.nombre)+'</b><span>'+e(K.cargo)+' · '+e(K.institucion)+'</span><span class="tc-enl">'+(K.correos||[]).map(function(c){return '<a href="mailto:'+e(c)+'">'+OCIM_ICONO('contacto')+e(c)+'</a>';}).join('')+(K.telefono?'<a href="tel:'+K.telefono.replace(/[^+0-9]/g,'')+'">'+OCIM_ICONO('telefono')+e(K.telefono)+'</a>':'')+'</span></div>';})();

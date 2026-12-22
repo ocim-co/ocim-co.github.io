@@ -65,6 +65,24 @@ El capítulo V de la encuesta (fuentes de ideas y cooperación) solo lo responde
 - **Madurez:** escalera tipo TRL construida con evidencia de la encuesta (no es una medición de TRL) y perfil del marco KTH Innovation Readiness Level (TRL, CRL, BRL, IPRL, TMRL, FRL) más manufactura (MRL) y preparación regulatoria (RRL). Cada dimensión es el promedio de indicadores binarios, de 0 a 100.
 - **Diseño y prototipado:** inversión en ingeniería, diseño y otro trabajo creativo (II1R8), cruzada con la I+D.
 
+### 6.1 Calificación de convocatorias e instrumentos de CTeI
+
+Archivo `calificacion_convocatorias.csv`, revisado al 21 de diciembre de 2026. Cada instrumento se califica de 0 a 3 en los tres objetivos de política para el modo DUI de Thomä y Bizer (2026). Los niveles son una operacionalización del observatorio:
+
+| Puntaje | Aprendizaje en la empresa | Conocimiento interactivo | Puentes DUI-STI |
+| --- | --- | --- | --- |
+| 0 | No financia ni puntúa el aprendizaje del personal de organizaciones productivas | No considera usuarios ni mercado | Sin vínculo previsto entre empresas y actores de ciencia |
+| 1 | Lo admite como actividad o producto secundario | Reconoce usuarios o mercado como destino de los resultados | La empresa o la organización productiva puede participar, sin ser obligatoria |
+| 2 | Es un componente financiable para la organización beneficiaria | Financia, exige o puntúa la interacción con usuarios, clientes o proveedores | Exige que una empresa o un usuario participe con actores de ciencia, o que la empresa cuente con su aval |
+| 3 | Es el propósito central | Es el propósito central | Es el propósito central y se dirige a empresas sin I+D |
+
+- **Alineación DUI** = suma de los tres objetivos / 9 × 100.
+- **Requisitos STI:** 0, ninguno; 1, madurez tecnológica o vínculo opcional; 2, aval, grupo o madurez tecnológica obligatorios; 3, además trayectoria en CTeI, reconocimiento o grupo clasificado.
+- **Accesibilidad MiPyme:** 0, escala no prevista para una MiPyme; 1, participa sobre todo como aliada o proveedora; 2, postula directamente con condiciones; 3, postula directamente con requisitos básicos.
+- **Lectura de los términos:** «completa» indica que se revisaron participación, financiación y criterios de evaluación; «parcial» indica qué falta. Los puntajes con lectura parcial son provisionales.
+- **Limitaciones:** hay un solo evaluador, con apoyo de inteligencia artificial, y falta medir el acuerdo entre evaluadores. Varios instrumentos difieren en un solo nivel, equivalente a 11 puntos, por lo que las diferencias de ese tamaño no deben interpretarse. La selección no es exhaustiva y los puntajes no miden resultados de las convocatorias. Los 109.000 millones de las convocatorias 978 y 001 podrían corresponder a la misma fuente.
+- **Declaración de interés:** el observatorio pertenece a la Universidad de la Costa, institución de educación superior, tipo de entidad que puede participar en varias de las convocatorias calificadas.
+
 ## 7. Calidad y confidencialidad
 
 - Cada valor trae su base (`base_n`), el número de empresas sobre el que se calcula.

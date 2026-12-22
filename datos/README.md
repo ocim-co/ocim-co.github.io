@@ -14,6 +14,7 @@ Universidad de la Costa · CREATIO · Versión 2026-12-11 · Licencia CC BY 4.0
 | `contexto_otras_fuentes.csv` | Cifras publicadas por otras fuentes (EMICRON, TIC, Enterprise Surveys, ANIF). |
 | `diccionario_columnas.csv` | Qué significa cada columna de `indicadores_edit.csv`. |
 | `diccionario_secciones.csv` | Qué contiene cada sección temática. |
+| `calificacion_convocatorias.csv` | Calificación de 19 convocatorias e instrumentos de CTeI, con estado, monto y numerales de los términos (sección 6.1 de la metodología). |
 | `METODOLOGIA.md` | Nota técnica: cobertura, tamaño, modos, calidad y limitaciones. |
 | `codigo/` | Scripts que reproducen los indicadores a partir de los microdatos del DANE. |
 | `CITATION.cff`, `LICENSE.md` | Cita y licencia. |
