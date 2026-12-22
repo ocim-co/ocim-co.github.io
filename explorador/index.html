@@ -8,7 +8,7 @@
 <script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
 <link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/ocim.css?v=20261216j">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261222a">
 <style>
 .ox{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px;margin:0 auto}
 .ox h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
@@ -72,7 +72,7 @@
 .ox-foot{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 @media print{.ox-sec[hidden]{display:block!important;break-before:page}.ox-tabs,.ox-filtros{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/css/explorador.css?v=20261216j">
+<link rel="stylesheet" href="../assets/css/explorador.css?v=20261222a">
 </head>
 <body>
 <header data-ocim="barra" data-activo="explorador"></header>
@@ -255,7 +255,7 @@
     <article class="ox-card" id="g-dui-sector">
       <h3>¿En qué actividades económicas hay más empresas DUI?</h3>
       <p class="ox-que">Qué muestra: el porcentaje de MiPymes de cada actividad (CIIU a dos dígitos) que innova en modo DUI.</p>
-      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Este gráfico usa solo el filtro de sector (manufactura o servicios y comercio) y cuenta todas las MiPymes, sin separar por tamaño ni intensidad. Solo aparecen actividades con 30 o más MiPymes. Pase el cursor para ver la base y el peso del modo mixto.</p></details>
+      <details class="ox-leer"><summary>Cómo leerlo</summary><p>Este gráfico usa solo el filtro de sector (manufactura o servicios y comercio) y cuenta todas las MiPymes, sin separar por tamaño ni intensidad. Solo aparecen actividades con 30 o más MiPymes. Pase el cursor para ver la base y el peso del modo mixto. Las actividades marcadas con † tienen 10 % o más de registros con cifras de dinero y empleo idénticas a otros en los datos del DANE: se muestran, pero se leen con cautela y no entran en la conclusión. En alojamiento, aguas residuales y residuos el porcentaje mixto no es interpretable.</p></details>
       <div class="ox-chart" data-draw="ch-dui-sector" data-source="sect"></div>
       <p class="ox-concl"><span class="ox-etq">Conclusión</span><span data-draw="c-dui-sector">—</span></p>
     </article>
@@ -292,11 +292,11 @@
       <tr><td>Organización del trabajo que aprende</td><td>Las pymes con trabajo en equipo, autonomía para planear las tareas, intercambio de conocimiento y formación en el puesto (cerca de un tercio en 30 países) lanzan más productos y procesos nuevos. En pymes alemanas, la cultura de comunicación abierta y el intercambio entre áreas están entre los mejores predictores de innovación de producto.</td><td>Potter (2019), OECD SME and Entrepreneurship Papers, <a href="https://doi.org/10.1787/11732c0c-en">doi:10.1787/11732c0c-en</a>; Reher, Runst, Thomä y Bizer (2024), ifh Working Paper 45/2024</td><td>En parte: grupos interdisciplinarios como fuente de ideas y cambios organizativos. No mide autonomía, reuniones ni cultura de comunicación.</td></tr>
       <tr><td>Capacidad de absorción sin I+D</td><td>Las empresas DUI absorben conocimiento por rutas propias (experiencia, técnicos, proveedores), distintas de las que estudia la literatura centrada en la I+D.</td><td>Weidner, Som y Horvat (2023), <i>Technovation</i> 121, <a href="https://doi.org/10.1016/j.technovation.2022.102635">doi:10.1016/j.technovation.2022.102635</a></td><td>En parte: personal de ACTI con educación superior (IV6), formación financiada (IV7) y consultores contratados (IV5).</td></tr>
       <tr><td>Clientes exigentes y productos a la medida</td><td>Tener clientes competentes, pedirles retroalimentación activamente y personalizar productos predicen la innovación de producto, sobre todo en regiones rezagadas.</td><td>Reher et al. (2024), ifh Working Paper 45/2024</td><td>En parte: clientes como fuente de ideas y cooperación con clientes. No mide personalización ni retroalimentación.</td></tr>
-      <tr><td>Adopción de tecnología nueva y digitalización</td><td>Introducir tecnología nueva es el predictor más estable de innovación de proceso y organizacional en pymes. La difusión digital eleva la innovación de las pymes, y la capacidad de absorción modera ese efecto en producto.</td><td>Reher et al. (2024); Hassan, Meisner, Krause, Bzhalava y Moog (2024), <i>Small Business Economics</i> 62(4), <a href="https://doi.org/10.1007/s11187-023-00826-7">doi:10.1007/s11187-023-00826-7</a></td><td>En parte: inversión en maquinaria y en TIC para innovar. El grado de uso digital está en otra encuesta del DANE (TIC en empresas).</td></tr>
+      <tr><td>Adopción de tecnología nueva y digitalización</td><td>Introducir tecnología nueva es el predictor más estable de innovación de proceso y organizacional en pymes. La difusión digital se asocia con más innovación en las pymes, y la capacidad de absorción modera esa relación en producto.</td><td>Reher et al. (2024); Hassan, Meisner, Krause, Bzhalava y Moog (2024), <i>Small Business Economics</i> 62(4), <a href="https://doi.org/10.1007/s11187-023-00826-7">doi:10.1007/s11187-023-00826-7</a></td><td>En parte: inversión en maquinaria y en TIC para innovar. El grado de uso digital está en otra encuesta del DANE (TIC en empresas).</td></tr>
       <tr><td>Prácticas gerenciales estructuradas</td><td>Las metas, el seguimiento con indicadores y los incentivos explican más del 20 % de las diferencias de productividad entre plantas, tanto como la I+D o las TIC.</td><td>Bloom et al. (2019), <i>American Economic Review</i> 109(5), <a href="https://doi.org/10.1257/aer.20170491">doi:10.1257/aer.20170491</a></td><td>Sí, en manufactura: capítulo VIII de la EDIT X (indicadores, metas, bonos, ascensos, propietario y gerencia).</td></tr>
       <tr><td>Aprender exportando</td><td>En pymes británicas de alta tecnología, exportar ayuda a innovar después, aunque no vuelve a la empresa más intensiva en innovación.</td><td>Love y Ganotakis (2013), <i>International Business Review</i> 22(1), 1-17, <a href="https://doi.org/10.1016/j.ibusrev.2012.01.006">doi:10.1016/j.ibusrev.2012.01.006</a></td><td>Sí: exportaciones del último año (I3).</td></tr>
       <tr><td>Contexto regional e instituciones informales</td><td>La innovación DUI depende más que la STI de redes informales y estructuras de apoyo especializadas en la región. En regiones rezagadas el DUI pesa más, sobre todo el aprendizaje dentro de la empresa.</td><td>Friedrich y Kagel (2025), <i>European Planning Studies</i> 33(2), <a href="https://doi.org/10.1080/09654313.2024.2430240">doi:10.1080/09654313.2024.2430240</a>; Reher et al. (2024)</td><td>Débil: la EDIT anonimizada no trae el departamento de la empresa, solo dónde está su personal de ACTI. Se complementa con el IDIC.</td></tr>
-      <tr><td>Combinar DUI y STI</td><td>El DUI interno impulsa productos nuevos para el mercado y se sustituye en parte con la I+D. El efecto de cada modo cambia con el tamaño: las micro y pequeñas aprovechan bien la I+D interna y las medianas combinan más.</td><td>Haus-Reve, Fitjar y Rodríguez-Pose (2023), <i>Industry and Innovation</i> 30(8), 1008-1028; Parrilli y Radicic (2021), <i>European Planning Studies</i> 29(2), <a href="https://doi.org/10.1080/09654313.2020.1754343">doi:10.1080/09654313.2020.1754343</a></td><td>Sí: modo mixto e índices de intensidad.</td></tr>
+      <tr><td>Combinar DUI y STI</td><td>El DUI interno se asocia con más productos nuevos para el mercado y se sustituye en parte con la I+D. La relación de cada modo con la innovación cambia con el tamaño: las micro y pequeñas aprovechan bien la I+D interna y las medianas combinan más.</td><td>Haus-Reve, Fitjar y Rodríguez-Pose (2023), <i>Industry and Innovation</i> 30(8), 1008-1028; Parrilli y Radicic (2021), <i>European Planning Studies</i> 29(2), <a href="https://doi.org/10.1080/09654313.2020.1754343">doi:10.1080/09654313.2020.1754343</a></td><td>Sí: modo mixto e índices de intensidad.</td></tr>
       <tr><td>Proteger lo que se aprende</td><td>En Colombia, la competencia desleal percibida debilita la novedad de la innovación en ambos modos. Para las empresas DUI lo que más pesa es la exposición de la información, no las patentes.</td><td>Orjuela-Ramírez, Zuluaga y Urbano (2024), <i>Innovation and Development</i> 14(3), <a href="https://doi.org/10.1080/2157930X.2023.2194071">doi:10.1080/2157930X.2023.2194071</a></td><td>Sí: obstáculos de competencia desleal e imitación, secreto industrial y marcas.</td></tr>
     </tbody>
   </table></div>
@@ -524,17 +524,17 @@
 </div>
 </main>
 <footer data-ocim="pie"></footer>
-<script src="../assets/js/config.js?v=20261216j"></script>
-<script src="../assets/js/ocim.js?v=20261216j"></script>
-<script src="../assets/js/glosario.js?v=20261216j"></script>
-<script src="../assets/js/iconos.js?v=20261216j"></script>
+<script src="../assets/js/config.js?v=20261222a"></script>
+<script src="../assets/js/ocim.js?v=20261222a"></script>
+<script src="../assets/js/glosario.js?v=20261222a"></script>
+<script src="../assets/js/iconos.js?v=20261222a"></script>
 <script src="../assets/js/d3.min.js"></script>
-<script src="../assets/js/dash-shim.js?v=20261216j"></script>
-<script src="ox.js?v=20261216j"></script>
-<script src="ox2.js?v=20261216j"></script>
-<script src="oxdui.js?v=20261216j"></script>
-<script src="oxcruces.js?v=20261216j"></script>
-<script src="oxleyendas.js?v=20261216j"></script>
+<script src="../assets/js/dash-shim.js?v=20261222a"></script>
+<script src="ox.js?v=20261222a"></script>
+<script src="ox2.js?v=20261222a"></script>
+<script src="oxdui.js?v=20261222a"></script>
+<script src="oxcruces.js?v=20261222a"></script>
+<script src="oxleyendas.js?v=20261222a"></script>
 <script>window.addEventListener('hashchange',function(){var t=document.querySelector('[data-tab="'+location.hash.slice(1)+'"]');if(t&&t.getAttribute('aria-selected')!=='true'){t.click();}});</script>
 </body>
 </html>

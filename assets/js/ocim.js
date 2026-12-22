@@ -37,7 +37,7 @@
   function pie() {
     return '<div class="contenedor"><div class="pie-grid"><div><a class="marca" href="' + RAIZ + 'index.html" style="color:#fff">' + LOGO() + '<span class="marca-n"><small style="color:#C9D3E1">Observatorio Colombiano de</small><b>Innovación en MiPymes</b></span></a>' +
       '<div class="pie-aliados">' + ALIADOS(true) + '</div><p style="margin-top:14px;max-width:30rem">Evidencia abierta sobre cómo innovan las micro, pequeñas y medianas empresas de Colombia, como insumo para el diseño y la evaluación de la política de ciencia, tecnología e innovación.</p></div>' +
-      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li><li><a href="' + RAIZ + 'resumen/">Resumen de uso</a></li><li><a href="' + RAIZ + 'aportes/">Aporte</a></li></ul></div>' +
+      '<div><h4>Observatorio</h4><ul><li><a href="' + RAIZ + 'explorador/">Explorador de datos</a></li><li><a href="' + RAIZ + 'index.html#datos">Datos abiertos</a></li><li><a href="' + RAIZ + 'encuesta/">Encuesta DUI</a></li><li><a href="' + RAIZ + 'autodiagnostico/">Autodiagnóstico</a></li><li><a href="' + RAIZ + 'datos/METODOLOGIA.md">Metodología</a></li><li><a href="' + RAIZ + 'index.html#acerca">Quiénes somos</a></li><li><a href="' + RAIZ + 'resumen/">Resumen de uso</a></li><li><a href="' + RAIZ + 'aportes/">Aporte</a></li></ul></div>' +
       '<div><h4>Sus datos</h4><ul><li><a href="' + RAIZ + 'privacidad.html">Política de tratamiento de datos</a></li><li><button class="enlace" data-ocim-misdatos>Ver o actualizar mis datos</button></li><li><button class="enlace" data-ocim-revocar>Revocar mi autorización</button></li></ul></div>' + contactoPie() + '</div>' +
       '<div class="legal"><span>© 2026 Universidad de la Costa · CREATIO. Datos y textos con licencia CC BY 4.0.</span><span>Fuentes: DANE (EDIT X y EDITS VIII), DNP, OMPI.</span></div></div>';
   }
@@ -260,7 +260,7 @@
   const idAleatorio = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 16);
   function visitante() { let v = leer('ocim.vid', null); if (!v) { v = 'v' + idAleatorio(); guardar('ocim.vid', v); } return v; }
   function sesionId() { try { let v = sessionStorage.getItem('ocim.sid'); if (!v) { v = 's' + idAleatorio(); sessionStorage.setItem('ocim.sid', v); } return v; } catch (e) { return ''; } }
-  const PAGINAS = { '': 'Inicio', 'index.html': 'Inicio', explorador: 'Explorador', encuesta: 'Encuesta DUI', aportes: 'Aporte', 'privacidad.html': 'Política de datos', resumen: 'Resumen' };
+  const PAGINAS = { '': 'Inicio', 'index.html': 'Inicio', explorador: 'Explorador', encuesta: 'Encuesta DUI', autodiagnostico: 'Autodiagnóstico', aportes: 'Aporte', 'privacidad.html': 'Política de datos', resumen: 'Resumen' };
   function nombrePagina() { const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '').split('/').pop(); return PAGINAS[p] || p || 'Inicio'; }
   function anonimo() {
     const r = registro() || {};
