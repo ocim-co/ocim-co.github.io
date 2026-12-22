@@ -81,3 +81,4 @@
 [data-tema="oscuro"] .enc-kpi{background:#0B1422;border:1px solid var(--linea)}
 [data-tema="oscuro"] .enc-gracias{background:#15302A}
 @media print{.barra,.pie,.enc-nav,.enc-cab .lead{display:none!important}.enc-caja{box-shadow:none;border:0}}
+.enc-corta{background:var(--dui-c);border-radius:var(--radio-s);padding:10px 14px;margin:0 0 18px}

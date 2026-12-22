@@ -35,7 +35,7 @@
   function marcar(raiz) {
     const secciones = raiz.querySelectorAll('main section, main > .contenedor, main.pagina-texto, .ox section, .ox-panel');
     (secciones.length ? secciones : [raiz]).forEach((sec) => {
-      if (sec.closest('.no-def')) return;
+      if (sec.closest && sec.closest('.no-def')) return;
       const vistos = new Set([...sec.querySelectorAll('.def')].map((x) => x.dataset.def));
       const w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (!n.nodeValue.trim() || n.parentElement.closest(EXCL) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
       const nodos = []; while (w.nextNode()) nodos.push(w.currentNode);
