@@ -98,24 +98,37 @@
   });
 
   // Sectores (tabla de sectores de MiPymes)
+  // Registros idénticos: en algunas actividades una parte de los registros del DANE repite exactamente
+  // las respuestas de otros (bloque_identico, % de la actividad). Desde REP_MIN se advierte y la cifra
+  // no se usa en las conclusiones automáticas.
+  const REP_MIN = 10;
   function sectRows() {
     const d = dash.data('sect'); if (d.status !== 'ok') return null;
     return d.data.filter((r) => OX.st.enc === 'Total' || r.encuesta === OX.st.enc)
-      .map((r) => ({ label: r.sector + (OX.st.enc === 'Total' ? (r.encuesta === 'Manufactura' ? ' (M)' : ' (S)') : ''), value: OX.num(r.DUI), n: OX.num(r.empresas), mix: OX.num(r['Mixto STI+DUI']), raw: r }))
+      .map((r) => { const rep = OX.num(r.bloque_identico); const alerta = rep != null && rep >= REP_MIN; return { label: r.sector + (OX.st.enc === 'Total' ? (r.encuesta === 'Manufactura' ? ' (M)' : ' (S)') : '') + (alerta ? ' †' : ''), value: OX.num(r.DUI), n: OX.num(r.empresas), mix: OX.num(r['Mixto STI+DUI']), rep, alerta, raw: r }; })
       .filter((r) => r.value != null && r.n >= OX.MIN_N).sort((a, b) => b.value - a.value);
   }
   dash.draw('ch-dui-sector', (el) => {
     if (!OX.ok(el, ['sect'])) return;
     const r = sectRows(); const show = r.slice(0, 15);
-    OX.hbars(el, show.map((d) => ({ label: d.label, value: d.value, n: d.n, color: OX.modoColor('DUI'), tipExtra: 'mixto ' + pct(d.mix) })), { aria: 'Porcentaje DUI por actividad' });
+    OX.hbars(el, show.map((d) => ({ label: d.label, value: d.value, n: d.n, color: OX.modoColor('DUI'), tipExtra: 'mixto ' + pct(d.mix) + (d.alerta ? '; ' + pct(d.rep) + ' de registros con cifras idénticas a otros' : '') })), { aria: 'Porcentaje DUI por actividad' });
     if (r.length > show.length) { const p = document.createElement('p'); p.className = 'ox-base'; p.textContent = 'Se muestran las 15 actividades con mayor porcentaje DUI de ' + r.length + '. (M) manufactura, (S) servicios y comercio.'; el.appendChild(p); }
+    const al = r.filter((d) => d.alerta);
+    if (al.length) {
+      const p = document.createElement('p'); p.className = 'ox-aviso ox-aviso-rep';
+      p.textContent = '† Cifras con cautela. En ' + al.map((d) => d.label.replace(/ \((M|S)\)| †/g, '') + ' (' + pct(d.rep) + ')').join(', ') +
+        ', esa proporción de los registros del DANE comparte exactamente las mismas cifras de dinero y empleo con otros registros de la actividad, aunque sus respuestas sí/no difieren. El patrón es compatible con un promedio por grupos para anonimizar los datos (inferencia del observatorio, no documentada por el DANE). Como las cifras de inversión son iguales, en alojamiento, aguas residuales y residuos el porcentaje mixto no es interpretable, y el tamaño por ingresos tampoco es confiable. Estas actividades no se usan en las conclusiones.' +
+        (al.some((d) => !show.includes(d)) ? ' Algunas no están entre las 15 que muestra el gráfico.' : '');
+      el.appendChild(p);
+    }
   });
   dash.draw('c-dui-sector', (el) => {
     const r = sectRows(); if (!r) { el.textContent = '—'; return; } if (r.length < 3) return sinDatos(el);
-    const t = r.slice(0, 3), b = r[r.length - 1];
-    const nom = (d) => d.label.replace(/ \((M|S)\)$/, '');
-    const conDui = r.filter((d) => d.value >= 5).length;
-    el.textContent = 'Las actividades con más MiPymes DUI son ' + t.map((d) => nom(d) + ' (' + pct(d.value) + ')').join(', ') + '. En ' + conDui + ' de las ' + r.length + ' actividades al menos 5 de cada 100 MiPymes son DUI, lo que indica un modo extendido entre actividades. La menor proporción está en ' + nom(b) + ' (' + pct(b.value) + ')' + (b.mix != null && b.mix > 2 * b.value ? ', donde predomina el modo mixto (' + pct(b.mix) + ').' : '.');
+    const rc = r.filter((d) => !d.alerta); if (rc.length < 3) return sinDatos(el);
+    const t = rc.slice(0, 3), b = rc[rc.length - 1];
+    const nom = (d) => d.label.replace(/ \((M|S)\)| †/g, '');
+    const conDui = rc.filter((d) => d.value >= 5).length;
+    el.textContent = 'Las actividades con más MiPymes DUI son ' + t.map((d) => nom(d) + ' (' + pct(d.value) + ')').join(', ') + '. En ' + conDui + ' de las ' + rc.length + ' actividades al menos 5 de cada 100 MiPymes son DUI, lo que sugiere un modo extendido entre actividades. La menor proporción está en ' + nom(b) + ' (' + pct(b.value) + ')' + (b.mix != null && b.mix > 2 * b.value ? ', donde predomina el modo mixto (' + pct(b.mix) + ').' : '.');
   });
 
   // Inversión por modo

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodiagnóstico de innovación · Observatorio Colombiano de Innovación en MiPymes</title>
+<meta name="description" content="Autodiagnóstico de cinco minutos para MiPymes colombianas: marque 22 prácticas, vea su modo de innovación (DUI, STI o mixto), compárese con empresas de su sector y tamaño y reciba tres pasos sugeridos.">
+<meta property="og:title" content="Autodiagnóstico · ¿Cómo innova su empresa?">
+<meta property="og:description" content="Cinco minutos, 22 prácticas, resultado inmediato. Versión corta de la Encuesta DUI del observatorio.">
+<meta name="theme-color" content="#16263D">
+<script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261222a">
+<link rel="stylesheet" href="../assets/css/autodiagnostico.css?v=20261222a">
+</head>
+<body>
+<header data-ocim="barra" data-activo="encuesta"></header>
+<main class="ad">
+<div class="contenedor">
+  <div class="ad-cab">
+    <span class="kicker">Autodiagnóstico · Para empresas</span>
+    <h1>¿Cómo innova su empresa?</h1>
+    <p class="lead">Marque lo que su empresa hizo en los últimos dos años. Verá su modo de innovación, cómo se compara con empresas de su sector y tamaño según la EDIT, y tres pasos sugeridos. Toma unos cinco minutos.</p>
+    <p class="ad-nota">Es la versión corta de la <a href="../encuesta/">Encuesta DUI</a>. Sus respuestas se quedan en este navegador: no se envían ni se guardan en el observatorio.</p>
+  </div>
+
+  <div class="ad-g">
+    <form id="ad-f" class="ad-form" onsubmit="return false">
+      <fieldset><legend>Su empresa</legend>
+        <div class="ad-pf">
+          <label for="ad-sec">Actividad principal<select id="ad-sec"></select></label>
+          <label for="ad-tam">Ingresos de 2025<select id="ad-tam"></select></label>
+        </div>
+      </fieldset>
+      <div id="ad-qs"></div>
+      <div class="ad-acc"><button type="button" class="btn btn-sec btn-peq" id="ad-ej">Ver un ejemplo</button><button type="button" class="btn btn-sec btn-peq" id="ad-bor">Borrar todo</button></div>
+    </form>
+
+    <section class="ad-r" id="ad-res" aria-label="Resultado">
+      <div>
+        <svg id="ad-ven" viewBox="0 0 340 214" role="img" aria-labelledby="ad-vt"><title id="ad-vt">Su lugar entre la práctica y la investigación</title>
+          <defs><clipPath id="ad-cl"><circle cx="125" cy="98" r="82"/></clipPath></defs>
+          <circle id="ad-cd" cx="125" cy="98" r="82" fill="var(--dui)"/><circle id="ad-cs" cx="215" cy="98" r="82" fill="var(--sti)"/><circle id="ad-cm" cx="215" cy="98" r="82" fill="var(--mix)" clip-path="url(#ad-cl)"/>
+          <circle cx="125" cy="98" r="82" fill="none" stroke="var(--dui)" stroke-width="5"/><circle cx="215" cy="98" r="82" fill="none" stroke="var(--sti)" stroke-width="5"/>
+          <text x="88" y="90">Práctica</text><text x="88" y="106">(DUI)</text><text x="252" y="90">Investigación</text><text x="252" y="106">(STI)</text><text x="170" y="90">Mixto</text>
+          <g id="ad-pt"><circle r="10" fill="var(--tinta)" stroke="var(--blanco)" stroke-width="3"/></g>
+        </svg>
+        <h2 id="ad-mo" aria-live="polite"></h2>
+        <p id="ad-ex"></p>
+      </div>
+      <div><h3>De quién aprende su empresa</h3><div class="ad-dm" id="ad-dm"></div></div>
+      <div id="ad-cmp"><h2>Frente a empresas parecidas</h2><p class="ad-m" id="ad-gr"></p><div class="ad-st" id="ad-st" role="img"></div><div class="ad-lg" id="ad-lg"></div><p class="ad-m" id="ad-cv"></p></div>
+      <div><h2>Por dónde seguir</h2><ol id="ad-pa"></ol><div id="ad-ins"></div></div>
+      <div class="ad-sig">
+        <h3>¿Quiere un perfil completo?</h3>
+        <p>La <a href="../encuesta/">Encuesta DUI</a> mide con más detalle cómo aprende su empresa (60 preguntas, unos 17 minutos) y entrega un informe con recomendaciones. Sus respuestas, sumadas a las de otras empresas, aportan evidencia para el diseño de instrumentos de CTeI.</p>
+        <a class="btn btn-pri" href="../encuesta/">Responder la Encuesta DUI</a>
+      </div>
+      <div class="ad-acc"><button type="button" class="btn btn-sec btn-peq" id="ad-cp">Copiar mi resultado</button><span id="ad-ok" class="ad-m" role="status"></span></div>
+    </section>
+  </div>
+</div>
+
+<section class="ad-k"><div class="contenedor"><h2>Qué tan comunes son estas prácticas</h2><p class="ad-m" id="ad-pg"></p><div class="ad-two" id="ad-tb"></div></div></section>
+
+<section class="contenedor ad-met"><h2>Cómo se calcula</h2>
+  <details><summary>La regla para asignar el modo</summary><p>Es la misma que el observatorio aplica a la EDIT. DUI: al menos una práctica en dos de los tres frentes (equipo, clientes, aliados) y ninguna de las cuatro prácticas de investigación que clasifican. STI: al menos una de esas cuatro y menos de dos frentes. Mixto: ambas condiciones. Solo compra de tecnología: ninguna de las dos, pero invirtió en equipos o software para innovar. Las señales de cercanía a la ciencia suben la intensidad STI y no cambian el modo.</p></details>
+  <details><summary>De dónde salen las cifras de comparación</summary><p>Del DANE: EDIT X (manufactura, 2019-2020) y EDITS VIII (servicios y comercio, 2020-2021), procesadas por el observatorio. Describen a las empresas encuestadas, formales y establecidas, y no a todas las del país. El tamaño sigue los rangos del Decreto 957 de 2019 con la UVT de 2025 ($49.799). No se muestran grupos de menos de 30 empresas. En edición, alojamiento, aguas residuales y residuos entre el 10 % y el 30 % de los registros del DANE comparten exactamente las mismas cifras de dinero y empleo con otros registros (un patrón compatible con promedios por grupo para anonimizar), por eso no se da la cifra de esas actividades. En esas actividades, y en restaurantes y madera, el tamaño por ingresos también es menos confiable.</p></details>
+  <details><summary>Qué no dice este resultado</summary><p>Es una orientación y no una calificación: ningún modo es mejor que otro. Aquí usted responde todas las preguntas, mientras que el DANE solo hizo algunas a las empresas que ya innovaban, así que es más probable obtener DUI aquí que en la encuesta oficial. Los pasos sugeridos parten de lo que falta en sus respuestas y no garantizan resultados. El cuestionario está en prueba con empresas.</p></details>
+  <p class="ad-m ad-ref">Método basado en Jensen et al. (2007), Alhusen et al. (2021) y Reher, Thomä y Bizer (2026).</p>
+</section>
+</main>
+<div id="ad-bar"><span id="ad-bm"></span><a href="#ad-res">Ver resultado</a></div>
+<footer data-ocim="pie"></footer>
+<script src="../assets/js/config.js?v=20261222a"></script>
+<script src="../assets/js/ocim.js?v=20261222a"></script>
+<script src="../assets/js/glosario.js?v=20261222a"></script>
+<script src="../assets/js/autodiagnostico-datos.js?v=20261222a"></script>
+<script src="../assets/js/autodiagnostico.js?v=20261222a"></script>
+</body>
+</html>
