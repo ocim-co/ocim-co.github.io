@@ -89,7 +89,7 @@
     rows = rows.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100);
     const W = ancho(el), apil = W < 600, lab = apil ? 0 : Math.min(380, W * 0.52), fila = apil ? 56 : 38, H = rows.length * fila + 30;
     const x = d3.scaleLinear().domain([0, 100]).range([lab + (apil ? 10 : 10), W - 40]);
-    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Alineación con el modo DUI de ocho instrumentos');
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Alineación con el modo DUI de ' + rows.length + ' instrumentos');
     const ej = svg.append('g').attr('class', 'g-ejes');
     [0, 25, 50, 75, 100].forEach((t) => { ej.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 24).attr('stroke-dasharray', '3 4'); ej.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(t); });
     const acc = (a) => (+a >= 3 ? '#2E86DE' : +a >= 2 ? '#27AE60' : +a >= 1 ? '#7C8AA0' : '#D64545');

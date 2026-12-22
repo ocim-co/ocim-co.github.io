@@ -132,16 +132,19 @@
   dash.draw('c-conv', (el) => {
     const d = dash.data('conv'); if (d.status !== 'ok') { el.textContent = '—'; return; }
     const rows = d.data.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100);
-    const hi = rows[0], lo = rows[rows.length - 1];
-    const sti3 = rows.filter((r) => +r.requisitos_sti_0_3 >= 3), m3 = sti3.length ? d3.mean(sti3, (r) => +r.alineacion_dui_0_100) : null;
-    const s0 = rows.filter((r) => +r.requisitos_sti_0_3 <= 1), m0 = s0.length ? d3.mean(s0, (r) => +r.alineacion_dui_0_100) : null;
-    el.textContent = 'El instrumento mejor alineado es «' + hi.instrumento + '» (' + hi.alineacion_dui_0_100 + ') y el menos, «' + lo.instrumento + '» (' + lo.alineacion_dui_0_100 + '). Los que exigen capacidades de investigación promedian ' + (m3 == null ? 's. d.' : f0(m3)) + ' de 100 en alineación, contra ' + (m0 == null ? 's. d.' : f0(m0)) + ' de los que casi no las exigen. Los primeros concentran los mayores recursos.';
+    const n = (k, r) => +r[k];
+    const media = (l) => (l.length ? f0(d3.mean(l, (r) => +r.alineacion_dui_0_100)) : 's. d.');
+    const alto = rows.filter((r) => n('requisitos_sti_0_3', r) >= 3), bajo = rows.filter((r) => n('requisitos_sti_0_3', r) <= 1);
+    const directo = (l) => l.filter((r) => n('accesibilidad_mipyme_0_3', r) >= 2).length;
+    const ap = rows.filter((r) => n('obj1_aprendizaje_en_empresa', r) >= 2), ambos = ap.filter((r) => n('obj3_puentes_dui_sti', r) >= 2);
+    const conR = rows.filter((r) => +r.recursos_millones_cop > 0), tot = d3.sum(conR, (r) => +r.recursos_millones_cop), ra = d3.sum(conR.filter((r) => n('requisitos_sti_0_3', r) >= 3), (r) => +r.recursos_millones_cop);
+    el.textContent = 'Los ' + alto.length + ' instrumentos con mayor exigencia científica promedian ' + media(alto) + ' de 100 en alineación y los ' + bajo.length + ' con exigencia nula o baja, ' + media(bajo) + '. La diferencia se observa en el acceso: la accesibilidad para una MiPyme es media o alta en ' + directo(alto) + ' de los primeros y en ' + directo(bajo) + ' de los segundos. De los ' + ap.length + ' instrumentos con dos o más puntos en aprendizaje en la empresa, ' + ambos.length + ' también los obtiene en puentes con la ciencia. Entre los ' + conR.length + ' con monto publicado, los de mayor exigencia científica suman el ' + f0(100 * ra / tot) + ' % de los recursos.';
   });
   dash.draw('tb-conv', (tb) => {
     tb.replaceChildren(); const d = dash.data('conv'); if (d.status !== 'ok') return;
     for (const r of d.data.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100)) {
       const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.instrumento));
-      [r.instrumento, r.entidad, r.alineacion_dui_0_100, r.requisitos_sti_0_3, r.accesibilidad_mipyme_0_3, r.lectura].forEach((v, i) => { const td = document.createElement('td'); if (i >= 2 && i <= 4) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
+      [r.instrumento, r.entidad, r.estado_2026_12_21, r.alineacion_dui_0_100, r.obj1_aprendizaje_en_empresa, r.obj2_conocimiento_interactivo, r.obj3_puentes_dui_sti, r.requisitos_sti_0_3, r.accesibilidad_mipyme_0_3, r.rol_mipyme, r.lectura, r.lectura_tdr].forEach((v, i) => { const td = document.createElement('td'); if (i >= 3 && i <= 8) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
     }
   });
