@@ -10,6 +10,8 @@ Universidad de la Costa · CREATIO · Versión 2026-12-11 · Licencia CC BY 4.0
 | --- | --- |
 | `indicadores_edit.csv` | Todos los indicadores del tablero, en formato largo (54.866 filas). |
 | `sectores_mipyme.csv` | Modos y resultados por división CIIU, divisiones con 30 o más MiPymes. |
+| `sectores_estadisticas.csv` | Estadísticas de 36 sectores con intervalo, comparación con el resto de la encuesta y prueba ajustada (76 indicadores por sector). |
+| `sectores_fichas.json` | Los mismos datos, en el formato que usa la página `sectores/`. |
 | `cruce_tamano.csv` | Empresas según tamaño por ingresos y por empleo. |
 | `contexto_otras_fuentes.csv` | Cifras publicadas por otras fuentes (EMICRON, TIC, Enterprise Surveys, ANIF). |
 | `diccionario_columnas.csv` | Qué significa cada columna de `indicadores_edit.csv`. |

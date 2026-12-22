@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadísticas y fichas por sector · Observatorio Colombiano de Innovación en MiPymes</title>
+<meta name="description" content="Cómo innovan las MiPymes de 36 sectores de Colombia: innovación, modos DUI y STI, actividades, obstáculos y fuentes de ideas. Ficha de una página por sector.">
+<script>(function(){try{var t=localStorage.getItem("ocim.tema");if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-tema","oscuro");}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/ocim-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/ocim.css?v=20261222s">
+<link rel="stylesheet" href="../assets/css/sectores.css?v=20261222s">
+</head>
+<body>
+<header data-ocim="barra" data-activo="sectores"></header>
+<main class="se">
+  <section class="contenedor se-intro">
+    <div class="seccion-cab">
+      <span class="kicker">Sectores</span>
+      <h1>Estadísticas y fichas por sector</h1>
+      <p>Cómo innovan las MiPymes de 36 sectores según la EDIT del DANE. Elija un sector para abrir su ficha de una página, que puede imprimir o descargar en PDF.</p>
+    </div>
+    <div class="se-elegir campo"><label for="se-sector">Sector</label><select id="se-sector"><option value="">Elija un sector…</option></select></div>
+  </section>
+
+  <section class="contenedor" id="ficha" aria-live="polite" hidden></section>
+
+  <section class="contenedor se-pan" id="panorama">
+    <h2>Comparación entre sectores</h2>
+    <div class="campo se-medida"><label for="se-medida">Indicador</label><select id="se-medida"></select></div>
+    <p class="se-que" id="se-que"></p>
+    <div class="leyenda" id="se-ley"></div>
+    <div class="se-dos" id="se-graficos"></div>
+    <h3>Lectura de los resultados</h3>
+    <ul class="se-lectura" id="se-lectura"></ul>
+    <details class="imim-alcance">
+      <summary>Método, alcance y limitaciones</summary>
+      <ul>
+        <li><b>Fuente:</b> microdatos de la EDIT X (manufactura, 2019-2020) y la EDITS VIII (servicios y comercio, 2020-2021) del DANE, procesados por el observatorio. Se incluyen las divisiones CIIU con 30 o más MiPymes.</li>
+        <li><b>Comparación:</b> cada sector se compara con el resto de las MiPymes de su misma encuesta. Manufactura y servicios no se comparan entre sí porque cubren años distintos.</li>
+        <li><b>Intervalos:</b> son de Wilson al 95 %. La EDIT es un censo de las empresas de su directorio, sin factores de expansión: los intervalos orientan sobre la estabilidad de cada cifra y no son una estimación para todas las empresas del país.</li>
+        <li><b>Diferencias:</b> prueba exacta de Fisher con ajuste de Benjamini-Hochberg por comparaciones múltiples (<span id="se-pruebas"></span>). Son asociaciones, no relaciones de causa y efecto.</li>
+        <li><b>Valor esperado por tamaño:</b> tasa de innovación que tendría el sector si sus micro, pequeñas y medianas empresas innovaran con la misma frecuencia que las del resto de su encuesta.</li>
+        <li><b>Bases pequeñas:</b> los valores con menos de 30 empresas no se publican.</li>
+        <li><b>Cifras compartidas:</b> en algunos sectores varias empresas tienen exactamente los mismos valores de ingresos o de inversión, un patrón compatible con la anonimización de los microdatos. Cuando tres o más comparten la inversión, no es posible saber en qué invirtió cada una: su modo figura como «No determinable». Por eso los porcentajes por modo pueden ser menores que los de otras secciones del sitio.</li>
+      </ul>
+      <p class="imim-desc"><a href="../datos/sectores_estadisticas.csv" download>Descargar sectores_estadisticas.csv</a> · <a href="../datos/METODOLOGIA.md">Nota metodológica</a></p>
+    </details>
+  </section>
+</main>
+<footer data-ocim="pie"></footer>
+<script src="../assets/js/config.js?v=20261222s"></script>
+<script src="../assets/js/ocim.js?v=20261222s"></script>
+<script src="../assets/js/glosario.js?v=20261222s"></script>
+<script src="sectores.js?v=20261222s"></script>
+</body>
+</html>

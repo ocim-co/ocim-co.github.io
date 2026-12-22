@@ -73,6 +73,13 @@ El capítulo V de la encuesta (fuentes de ideas y cooperación) solo lo responde
 - Entre el 2,5 % (manufactura) y el 3,0 % (servicios) de las MiPymes comparten el mismo vector de inversión con otras empresas, por datos de grupo o por la anonimización del DANE. Se mantienen y se señalan en la tabla por actividad.
 - Los resultados son asociaciones, no efectos causales.
 
+### 7.1 Estadísticas por sector (`sectores_estadisticas.csv`)
+
+- **Universo:** 36 divisiones CIIU con 30 o más MiPymes. No se publican valores con bases menores de 30.
+- **Comparación:** cada sector frente al resto de las MiPymes de su misma encuesta, con intervalos de Wilson al 95 % y prueba exacta de Fisher ajustada por comparaciones múltiples (Benjamini-Hochberg). Como la encuesta es un censo de su directorio, son una guía de estabilidad y no una inferencia sobre todo el país.
+- **Valor esperado por tamaño:** estandarización indirecta con las tasas de innovación por tamaño del resto de la encuesta.
+- **Cifras compartidas:** en algunos sectores muchas empresas tienen exactamente los mismos ingresos o la misma inversión, un patrón compatible con la anonimización por grupos. En alojamiento (55), aguas residuales (37) y residuos (38) no se publican modos ni actividades; en esos tres, en restaurantes (56) y en madera (16) no se publica el tamaño. En los demás sectores, las empresas afectadas figuran con modo «No determinable» y los porcentajes de modos y actividades son mínimos. Por eso pueden diferir de `sectores_mipyme.csv`.
+
 ## 8. Reproducibilidad
 
 El script `codigo/edit_indicadores.py` toma los archivos de microdatos del DANE y produce todos los indicadores:
