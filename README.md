@@ -10,6 +10,7 @@ Universidad de la Costa · CREATIO.
 | --- | --- |
 | `index.html` | Portada con hallazgos y gráficos. |
 | `explorador/` | Explorador de datos por pregunta, con filtros, conclusiones automáticas y buscador. |
+| `sectores/` | Comparación entre sectores y ficha de una página por sector (PDF en `sectores/pdf/`). |
 | `privacidad.html` | Política de tratamiento de datos personales (Ley 1581 de 2012). |
 | `datos/` | Datos abiertos (CSV, CC BY 4.0) y nota metodológica. `resumen.json` alimenta la portada. |
 | `assets/` | Estilos, fuente Red Hat Display (OFL), d3 v7 y scripts del sitio. |

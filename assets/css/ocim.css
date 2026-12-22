@@ -45,7 +45,7 @@ h1{font-weight:900}h2{font-weight:700}h3{font-weight:700}
 .menu a.boton{background:var(--tinta-f);color:#fff;margin-left:6px}
 .menu a.boton:hover{background:var(--tinta-2)}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
-@media (max-width:1100px){
+@media (max-width:1200px){
   .menu-btn{display:block}
   .menu{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--fondo);border-bottom:1px solid var(--linea);padding:10px 24px 18px}
   .menu.abierto{display:flex}
@@ -324,7 +324,7 @@ body.bloqueado{overflow:hidden}
 .tema-btn:hover{background:#E8EBE4}
 [data-tema="oscuro"] .tema-btn:hover{background:#22324C}
 .tema-btn .ico{width:19px;height:19px}
-@media (max-width:1100px){.tema-btn{margin-left:auto}.menu-btn{margin-left:8px}}
+@media (max-width:1200px){.tema-btn{margin-left:auto}.menu-btn{margin-left:8px}}
 [data-tema="oscuro"] .grafico .mensaje{background:#15302A}
 [data-tema="oscuro"] .g-tip{background:#1E2D46;color:#E6ECF4;border-color:#2A3B57}
 [data-tema="oscuro"] svg rect[fill="#D9DDD5"]{fill:#3A4A63}
