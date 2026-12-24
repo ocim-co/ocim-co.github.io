@@ -150,6 +150,51 @@
     }
   });
 
+  // Normatividad
+  const G_SIS = 'Sistema y fomento de la CTeI', G_PRO = 'Desarrollo productivo y extensión';
+  const normaColor = (g) => (g === G_PRO ? '#27AE60' : g === G_SIS ? '#7C6BB5' : '#8E99AB');
+  const OBJ = [['Aprendizaje en la empresa', 'obj1_aprendizaje_en_empresa'], ['Conocimiento con usuarios', 'obj2_conocimiento_interactivo'], ['Puentes DUI-STI', 'obj3_puentes_dui_sti']];
+  const alinN = (r) => OBJ.reduce((s, o) => s + +r[o[1]], 0) / 9 * 100;
+  const porAlin = (l) => l.slice().sort((a, b) => alinN(b) - alinN(a));
+  dash.draw('ch-normas', (el) => {
+    if (!OX.ok(el, ['normas'])) return; el.replaceChildren();
+    OX.legend(el, [G_SIS, G_PRO].map((g) => [g, normaColor(g)]));
+    const host = document.createElement('div'); el.appendChild(host);
+    OX.hbars(host, porAlin(dash.data('normas').data).map((r) => ({ label: r.nombre_corto, value: +r.alineacion_dui_0_100, color: normaColor(r.grupo), tipExtra: 'orientación STI ' + r.orientacion_sti_0_3 + ' de 3, reconocimiento de la MiPyme ' + r.reconocimiento_mipyme_0_3 + ' de 3' })), { max: 100, fmt: f0, noBase: true, aria: 'Alineación DUI de normas' });
+  });
+  dash.draw('c-normas', (el) => {
+    const d = dash.data('normas'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const de = (g) => d.data.filter((r) => r.grupo === g), a = de(G_SIS), b = de(G_PRO);
+    const media = (l) => f0(d3.mean(l, alinN)), mip = (l) => l.filter((r) => +r.reconocimiento_mipyme_0_3 >= 2).length;
+    el.textContent = 'Las ' + a.length + ' normas del sistema y fomento de la CTeI promedian ' + media(a) + ' de 100 y las ' + b.length + ' de desarrollo productivo y extensión, ' + media(b) + '. Prevén al menos una medida dirigida a MiPymes o pequeños productores ' + mip(a) + ' de las primeras y ' + mip(b) + ' de las segundas. Según esta lectura, los elementos del modo DUI están presentes en la normatividad, sobre todo fuera de las normas propias del sector de CTeI.';
+  });
+  dash.draw('ch-normas-obj', (el) => {
+    if (!OX.ok(el, ['normas', 'conv'])) return; el.replaceChildren();
+    const n = dash.data('normas').data;
+    const series = [[G_SIS, n.filter((r) => r.grupo === G_SIS)], [G_PRO, n.filter((r) => r.grupo === G_PRO)], ['Convocatorias', dash.data('conv').data]];
+    OX.legend(el, series.map((s) => [s[0] + ' (' + s[1].length + ')', normaColor(s[0])]));
+    for (const [nom, k] of OBJ) {
+      const h = document.createElement('p'); h.className = 'ox-que'; h.style.margin = '12px 0 4px'; h.style.fontWeight = '600'; h.textContent = nom;
+      const host = document.createElement('div'); el.append(h, host);
+      OX.hbars(host, series.map((s) => ({ label: s[0], value: d3.mean(s[1], (r) => +r[k]), color: normaColor(s[0]) })), { max: 3, fmt: f1, noBase: true, aria: nom + ', puntaje promedio de 0 a 3' });
+    }
+  });
+  dash.draw('c-normas-obj', (el) => {
+    const d = dash.data('normas'), c = dash.data('conv'); if (d.status !== 'ok' || c.status !== 'ok') { el.textContent = '—'; return; }
+    const a = d.data.filter((r) => r.grupo === G_SIS), m = (l, k) => f1(d3.mean(l, (r) => +r[k]));
+    const al = OX.get('pol_alineacion') || [], dui = al.find((x) => x.label === 'MiPymes con ACTI' && x.group === 'DUI');
+    el.textContent = 'En las normas del sistema de CTeI, el puntaje menor corresponde al conocimiento con usuarios (' + m(a, OBJ[1][1]) + ' de 3) y el mayor, a los puentes con la ciencia (' + m(a, OBJ[2][1]) + '). ' + (dui && dui.value != null ? 'Según la EDIT, el modo DUI, basado en la práctica y la interacción, corresponde al ' + pct(dui.value) + ' de las MiPymes con actividades de CTeI del filtro elegido.' : '');
+  });
+  dash.draw('tb-normas', (tb) => {
+    tb.replaceChildren(); const d = dash.data('normas'); if (d.status !== 'ok') return;
+    for (const r of porAlin(d.data)) {
+      const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.nombre_corto));
+      [r.nombre_corto, r.grupo, r.alineacion_dui_0_100, r.obj1_aprendizaje_en_empresa, r.obj2_conocimiento_interactivo, r.obj3_puentes_dui_sti, r.orientacion_sti_0_3, r.reconocimiento_mipyme_0_3, r.lectura, r.articulos_calificados].forEach((v, i) => { const td = document.createElement('td'); if (i >= 2 && i <= 7) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
+      const td = document.createElement('td'), a = document.createElement('a'); a.href = r.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Texto oficial'; a.setAttribute('aria-label', 'Texto oficial: ' + r.nombre_corto); td.appendChild(a); tr.appendChild(td);
+      tb.appendChild(tr);
+    }
+  });
+
   // 6. IDIC
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   dash.draw('ch-idic', (el) => {

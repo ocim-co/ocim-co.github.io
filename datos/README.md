@@ -17,6 +17,7 @@ Universidad de la Costa · CREATIO · Versión 2026-12-22 · Licencia CC BY 4.0
 | `diccionario_columnas.csv` | Qué significa cada columna de `indicadores_edit.csv`. |
 | `diccionario_secciones.csv` | Qué contiene cada sección temática. |
 | `calificacion_convocatorias.csv` | Calificación de 19 convocatorias e instrumentos de CTeI, con estado, monto y numerales de los términos (sección 6.1 de la metodología). |
+| `calificacion_normas.csv` | Calificación de 16 leyes, decretos y documentos CONPES de CTeI, con artículos, evidencia y enlace al texto (sección 6.2 de la metodología). |
 | `METODOLOGIA.md` | Nota técnica: cobertura, tamaño, modos, calidad y limitaciones. |
 | `codigo/` | Scripts que reproducen los indicadores a partir de los microdatos del DANE. |
 | `CITATION.cff`, `LICENSE.md` | Cita y licencia. |

@@ -83,6 +83,26 @@ Archivo `calificacion_convocatorias.csv`, revisado al 21 de diciembre de 2026. C
 - **Limitaciones:** hay un solo evaluador, con apoyo de inteligencia artificial, y falta medir el acuerdo entre evaluadores. Varios instrumentos difieren en un solo nivel, equivalente a 11 puntos, por lo que las diferencias de ese tamaño no deben interpretarse. La selección no es exhaustiva y los puntajes no miden resultados de las convocatorias. Los 109.000 millones de las convocatorias 978 y 001 podrían corresponder a la misma fuente.
 - **Declaración de interés:** el observatorio pertenece a la Universidad de la Costa, institución de educación superior, tipo de entidad que puede participar en varias de las convocatorias calificadas.
 
+### 6.2 Calificación de la normatividad de CTeI
+
+Archivo `calificacion_normas.csv`, con textos consultados entre el 22 y el 24 de diciembre de 2026. Se califican 16 normas y documentos de política con los mismos tres objetivos de la sección 6.1. Como una norma no financia ni puntúa proyectos, los niveles se adaptaron a lo que el texto prevé. Esta adaptación es una operacionalización del observatorio, no de Thomä y Bizer (2026):
+
+| Puntaje | Aprendizaje en la empresa | Conocimiento interactivo | Puentes DUI-STI |
+| --- | --- | --- | --- |
+| 0 | No trata el aprendizaje ni la adaptación de tecnología en la empresa | No menciona usuarios, clientes, proveedores ni demanda | Sin vínculo previsto entre empresas y actores de ciencia |
+| 1 | Lo enuncia como objetivo o principio general | Los reconoce como destino o principio | Lo enuncia como objetivo, o permite que participe la empresa |
+| 2 | Crea o habilita un instrumento, recurso o servicio que lo incluye | Crea o habilita un instrumento de interacción con ellos | Crea un instrumento, instancia u obligación específica en la que participan ambos |
+| 3 | Es un propósito central | Es un propósito central | Es un propósito central y se dirige a unidades productivas sin I+D |
+
+- **Alineación DUI** = suma de los tres objetivos / 9 × 100.
+- **Orientación STI:** 0, no trata la investigación; 1, la incluye junto con otras actividades; 2, es su objeto principal, o el acceso corresponde a actores del sistema de CTeI; 3, además exige proyectos calificados, resultados de investigación o calificación previa.
+- **Reconocimiento de la MiPyme:** 0, no trata empresas existentes; 1, menciona empresas o sector productivo sin una medida para las de menor tamaño; 2, prevé al menos una medida para MiPymes o pequeños productores; 3, son su población principal.
+- **Grupos:** «Sistema y fomento de la CTeI» (11) y «Desarrollo productivo y extensión» (5), asignados por el observatorio según el objeto principal. Parte de la diferencia entre grupos se explica por ese objeto: las normas de desarrollo productivo se dirigen a empresas y las del sistema organizan entidades, recursos y actores.
+- **Sensibilidad:** si cada norma del primer grupo sumara un nivel en un objetivo y cada una del segundo lo perdiera, los promedios serían 40 y 56 (hoy, 29 y 67). El orden entre grupos se mantiene; las diferencias de un nivel entre dos normas no deben interpretarse.
+- **Alcance:** se califica el texto, no su reglamentación completa, ejecución ni efectos. En las leyes extensas solo se califican los artículos señalados. La selección no es exhaustiva y no constituye un concepto jurídico.
+- **Lectura:** la columna `lectura_texto` indica si fue completa. Las Leyes 1876 de 2017 y 2162 de 2021 se consultaron con lectura asistida y falta cotejar su texto literal; sus puntajes son provisionales.
+- **Limitaciones:** hay un solo evaluador, con apoyo de inteligencia artificial, y falta medir el acuerdo entre evaluadores. Aplica la declaración de interés de la sección 6.1.
+
 ## 7. Calidad y confidencialidad
 
 - Cada valor trae su base (`base_n`), el número de empresas sobre el que se calcula.

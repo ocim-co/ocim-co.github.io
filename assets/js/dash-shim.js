@@ -6,6 +6,7 @@
     ind: 'datos/indicadores_edit.csv',
     imim: 'datos/indice_imim.csv',
     conv: 'datos/calificacion_convocatorias.csv',
+    normas: 'datos/calificacion_normas.csv',
     idic: 'datos/idic_2024_departamentos.csv',
     univ: 'datos/universo_y_propiedad_industrial.csv',
     latam: 'datos/tasas_publicadas.csv',
