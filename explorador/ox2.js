@@ -21,8 +21,9 @@
     const sin = OX.find(r, 'Sin ACTI identificable'); const act = r.filter((d) => d.label !== 'Sin ACTI identificable' && okv(d));
     if (!okv(sin) || !act.length) return sinDatos(el);
     const t = act.sort((a, b) => b.value - a.value)[0]; const tot = act.reduce((s, d) => s + d.value, 0);
+    const im = (dash.data('imim').data || []).find((x) => x.encuesta === OX.st.enc && x.nivel === OX.st.niv && x.tamano === OX.st.tam);
     const dui = (OX.find(r, 'DUI') || {}).value || 0, mix = (OX.find(r, 'Mixto STI+DUI') || {}).value || 0;
-    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI están en modos basados en la práctica (DUI o mixto).';
+    el.textContent = 'En ' + G() + ', ' + pct(sin.value) + ' no tiene actividad de CTeI identificable. Entre las que sí, el modo más frecuente es «' + t.label + '» (' + pct(t.value) + ' del total). Sumando DUI y mixto, ' + f1(im && im.peso_dui_en_acti !== '' ? +im.peso_dui_en_acti : tot ? (100 * (dui + mix)) / tot : 0) + ' de cada 100 empresas con ACTI están en modos basados en la práctica (DUI o mixto).';
   });
 
   // 2. Actividades
@@ -132,16 +133,64 @@
   dash.draw('c-conv', (el) => {
     const d = dash.data('conv'); if (d.status !== 'ok') { el.textContent = '—'; return; }
     const rows = d.data.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100);
-    const hi = rows[0], lo = rows[rows.length - 1];
-    const sti3 = rows.filter((r) => +r.requisitos_sti_0_3 >= 3), m3 = sti3.length ? d3.mean(sti3, (r) => +r.alineacion_dui_0_100) : null;
-    const s0 = rows.filter((r) => +r.requisitos_sti_0_3 <= 1), m0 = s0.length ? d3.mean(s0, (r) => +r.alineacion_dui_0_100) : null;
-    el.textContent = 'El instrumento mejor alineado es «' + hi.instrumento + '» (' + hi.alineacion_dui_0_100 + ') y el menos, «' + lo.instrumento + '» (' + lo.alineacion_dui_0_100 + '). Los que exigen capacidades de investigación promedian ' + (m3 == null ? 's. d.' : f0(m3)) + ' de 100 en alineación, contra ' + (m0 == null ? 's. d.' : f0(m0)) + ' de los que casi no las exigen. Los primeros concentran los mayores recursos.';
+    const n = (k, r) => +r[k];
+    const media = (l) => (l.length ? f0(d3.mean(l, (r) => +r.alineacion_dui_0_100)) : 's. d.');
+    const alto = rows.filter((r) => n('requisitos_sti_0_3', r) >= 3), bajo = rows.filter((r) => n('requisitos_sti_0_3', r) <= 1);
+    const directo = (l) => l.filter((r) => n('accesibilidad_mipyme_0_3', r) >= 2).length;
+    const ap = rows.filter((r) => n('obj1_aprendizaje_en_empresa', r) >= 2), ambos = ap.filter((r) => n('obj3_puentes_dui_sti', r) >= 2);
+    const conR = rows.filter((r) => +r.recursos_millones_cop > 0), tot = d3.sum(conR, (r) => +r.recursos_millones_cop), ra = d3.sum(conR.filter((r) => n('requisitos_sti_0_3', r) >= 3), (r) => +r.recursos_millones_cop);
+    el.textContent = 'Los ' + alto.length + ' instrumentos con mayor exigencia científica promedian ' + media(alto) + ' de 100 en alineación y los ' + bajo.length + ' con exigencia nula o baja, ' + media(bajo) + '. La diferencia se observa en el acceso: la accesibilidad para una MiPyme es media o alta en ' + directo(alto) + ' de los primeros y en ' + directo(bajo) + ' de los segundos. De los ' + ap.length + ' instrumentos con dos o más puntos en aprendizaje en la empresa, ' + ambos.length + ' también los obtiene en puentes con la ciencia. Entre los ' + conR.length + ' con monto publicado, los de mayor exigencia científica suman el ' + f0(100 * ra / tot) + ' % de los recursos.';
   });
   dash.draw('tb-conv', (tb) => {
     tb.replaceChildren(); const d = dash.data('conv'); if (d.status !== 'ok') return;
     for (const r of d.data.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100)) {
       const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.instrumento));
-      [r.instrumento, r.entidad, r.alineacion_dui_0_100, r.requisitos_sti_0_3, r.accesibilidad_mipyme_0_3, r.lectura].forEach((v, i) => { const td = document.createElement('td'); if (i >= 2 && i <= 4) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
+      [r.instrumento, r.entidad, r.estado_2026_12_21, r.alineacion_dui_0_100, r.obj1_aprendizaje_en_empresa, r.obj2_conocimiento_interactivo, r.obj3_puentes_dui_sti, r.requisitos_sti_0_3, r.accesibilidad_mipyme_0_3, r.rol_mipyme, r.lectura, r.lectura_tdr].forEach((v, i) => { const td = document.createElement('td'); if (i >= 3 && i <= 8) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    }
+  });
+
+  // Normatividad
+  const G_SIS = 'Sistema y fomento de la CTeI', G_PRO = 'Desarrollo productivo y extensión';
+  const normaColor = (g) => (g === G_PRO ? '#27AE60' : g === G_SIS ? '#7C6BB5' : '#8E99AB');
+  const OBJ = [['Aprendizaje en la empresa', 'obj1_aprendizaje_en_empresa'], ['Conocimiento con usuarios', 'obj2_conocimiento_interactivo'], ['Puentes DUI-STI', 'obj3_puentes_dui_sti']];
+  const alinN = (r) => OBJ.reduce((s, o) => s + +r[o[1]], 0) / 9 * 100;
+  const porAlin = (l) => l.slice().sort((a, b) => alinN(b) - alinN(a));
+  dash.draw('ch-normas', (el) => {
+    if (!OX.ok(el, ['normas'])) return; el.replaceChildren();
+    OX.legend(el, [G_SIS, G_PRO].map((g) => [g, normaColor(g)]));
+    const host = document.createElement('div'); el.appendChild(host);
+    OX.hbars(host, porAlin(dash.data('normas').data).map((r) => ({ label: r.nombre_corto, value: +r.alineacion_dui_0_100, color: normaColor(r.grupo), tipExtra: 'orientación STI ' + r.orientacion_sti_0_3 + ' de 3, reconocimiento de la MiPyme ' + r.reconocimiento_mipyme_0_3 + ' de 3' })), { max: 100, fmt: f0, noBase: true, aria: 'Alineación DUI de normas' });
+  });
+  dash.draw('c-normas', (el) => {
+    const d = dash.data('normas'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const de = (g) => d.data.filter((r) => r.grupo === g), a = de(G_SIS), b = de(G_PRO);
+    const media = (l) => f0(d3.mean(l, alinN)), mip = (l) => l.filter((r) => +r.reconocimiento_mipyme_0_3 >= 2).length;
+    el.textContent = 'Las ' + a.length + ' normas del sistema y fomento de la CTeI promedian ' + media(a) + ' de 100 y las ' + b.length + ' de desarrollo productivo y extensión, ' + media(b) + '. Prevén al menos una medida dirigida a MiPymes o pequeños productores ' + mip(a) + ' de las primeras y ' + mip(b) + ' de las segundas. Según esta lectura, los elementos del modo DUI están presentes en la normatividad, sobre todo fuera de las normas propias del sector de CTeI.';
+  });
+  dash.draw('ch-normas-obj', (el) => {
+    if (!OX.ok(el, ['normas', 'conv'])) return; el.replaceChildren();
+    const n = dash.data('normas').data;
+    const series = [[G_SIS, n.filter((r) => r.grupo === G_SIS)], [G_PRO, n.filter((r) => r.grupo === G_PRO)], ['Convocatorias', dash.data('conv').data]];
+    OX.legend(el, series.map((s) => [s[0] + ' (' + s[1].length + ')', normaColor(s[0])]));
+    for (const [nom, k] of OBJ) {
+      const h = document.createElement('p'); h.className = 'ox-que'; h.style.margin = '12px 0 4px'; h.style.fontWeight = '600'; h.textContent = nom;
+      const host = document.createElement('div'); el.append(h, host);
+      OX.hbars(host, series.map((s) => ({ label: s[0], value: d3.mean(s[1], (r) => +r[k]), color: normaColor(s[0]) })), { max: 3, fmt: f1, noBase: true, aria: nom + ', puntaje promedio de 0 a 3' });
+    }
+  });
+  dash.draw('c-normas-obj', (el) => {
+    const d = dash.data('normas'), c = dash.data('conv'); if (d.status !== 'ok' || c.status !== 'ok') { el.textContent = '—'; return; }
+    const a = d.data.filter((r) => r.grupo === G_SIS), m = (l, k) => f1(d3.mean(l, (r) => +r[k]));
+    const al = OX.get('pol_alineacion') || [], dui = al.find((x) => x.label === 'MiPymes con ACTI' && x.group === 'DUI');
+    el.textContent = 'En las normas del sistema de CTeI, el puntaje menor corresponde al conocimiento con usuarios (' + m(a, OBJ[1][1]) + ' de 3) y el mayor, a los puentes con la ciencia (' + m(a, OBJ[2][1]) + '). ' + (dui && dui.value != null ? 'Según la EDIT, el modo DUI, basado en la práctica y la interacción, corresponde al ' + pct(dui.value) + ' de las MiPymes con actividades de CTeI del filtro elegido.' : '');
+  });
+  dash.draw('tb-normas', (tb) => {
+    tb.replaceChildren(); const d = dash.data('normas'); if (d.status !== 'ok') return;
+    for (const r of porAlin(d.data)) {
+      const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.nombre_corto));
+      [r.nombre_corto, r.grupo, r.alineacion_dui_0_100, r.obj1_aprendizaje_en_empresa, r.obj2_conocimiento_interactivo, r.obj3_puentes_dui_sti, r.orientacion_sti_0_3, r.reconocimiento_mipyme_0_3, r.lectura, r.articulos_calificados].forEach((v, i) => { const td = document.createElement('td'); if (i >= 2 && i <= 7) td.className = 'n'; td.textContent = v; tr.appendChild(td); });
+      const td = document.createElement('td'), a = document.createElement('a'); a.href = r.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Texto oficial'; a.setAttribute('aria-label', 'Texto oficial: ' + r.nombre_corto); td.appendChild(a); tr.appendChild(td);
       tb.appendChild(tr);
     }
   });

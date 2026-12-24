@@ -22,11 +22,11 @@
 
   /* 1. Waffle: de cada 100 MiPymes */
   /* 1. Dos niveles: empresas con y sin ACTI, y reparto por modo de las que sí tienen */
-  function dosNiveles(el, modo) {
+  function dosNiveles(el, modo, reparto) {
     el.replaceChildren();
     const v = ORDEN.map((m) => ({ m, v: (modo.find((r) => r.i === m) || {}).v || 0 }));
     const sin = v.find((d) => d.m === 'Sin ACTI identificable').v, con = 100 - sin;
-    const modos = v.filter((d) => d.m !== 'Sin ACTI identificable').sort((a, b) => b.v - a.v).map((d) => ({ ...d, p: con ? (100 * d.v) / con : 0 }));
+    const modos = v.filter((d) => d.m !== 'Sin ACTI identificable').sort((a, b) => b.v - a.v).map((d) => { const r = (reparto || []).find((x) => x.i === 'MiPymes con ACTI' && x.g === d.m); return { ...d, p: r ? r.v : con ? (100 * d.v) / con : 0 }; });
     const e = (t) => String(t);
     const corto = { 'Mixto STI+DUI': 'Mixto', STI: 'STI', DUI: 'DUI', 'Solo adquisición de tecnología': 'Adq.' };
     el.classList.add('dn');
@@ -89,7 +89,7 @@
     rows = rows.slice().sort((a, b) => b.alineacion_dui_0_100 - a.alineacion_dui_0_100);
     const W = ancho(el), apil = W < 600, lab = apil ? 0 : Math.min(380, W * 0.52), fila = apil ? 56 : 38, H = rows.length * fila + 30;
     const x = d3.scaleLinear().domain([0, 100]).range([lab + (apil ? 10 : 10), W - 40]);
-    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Alineación con el modo DUI de ocho instrumentos');
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Alineación con el modo DUI de ' + rows.length + ' instrumentos');
     const ej = svg.append('g').attr('class', 'g-ejes');
     [0, 25, 50, 75, 100].forEach((t) => { ej.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 24).attr('stroke-dasharray', '3 4'); ej.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(t); });
     const acc = (a) => (+a >= 3 ? '#2E86DE' : +a >= 2 ? '#27AE60' : +a >= 1 ? '#7C8AA0' : '#D64545');
@@ -144,7 +144,7 @@
     cifra('k-imim', f1(+mip.imim) + ' frente a ' + f1(+gr.imim));
 
     const dibujar = () => {
-      dosNiveles(document.getElementById('g-waffle'), R.modo.MiPymes);
+      dosNiveles(document.getElementById('g-waffle'), R.modo.MiPymes, R.alineacion);
       // Entre las que hacen ACTI, por tamaño
       const T = ['Micro', 'Pequeña', 'Mediana', 'Grande'];
       const M4 = ORDEN.slice(0, 4);
